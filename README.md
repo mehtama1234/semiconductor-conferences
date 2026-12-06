@@ -22,3 +22,18 @@ Do not treat conference-paper counts as market share, industrial adoption, or co
 ## Reader website (site/)
 
 `python3 scripts/course_story/build.py all <kokoro-model-folder>` rebuilds the reader site in `site/`: a landing page that answers "what do these conferences say about where the field is going?", every theme, subtheme, deep read, direction and comparison article rendered from `reports/` in one house style, slides (present view, presenter view with notes, PDF, PowerPoint), a narrated video with captions, a share page, the `publish/` folder of web-served files, and an end-to-end browser test. Run `build.py pages` alone after regenerating any report.
+
+## Website
+
+`site/index.html` is the conference's start page, built from the signal-desk-ui kit: one page for each theme, a sources page
+with every number, its source and where in it, and the kit's own CSS, one script and fonts in `site/sd-kit/`. It makes
+no network request. The older pages stay in `site/`; the start page lists `earlier-index.html` and the pages its menu links to under "Earlier notes".
+
+To rebuild it, with a signal-desk-ui checkout beside this one (run `npm ci` there once):
+
+```bash
+scripts/build_site_from_kit.sh ../signal-desk-ui
+```
+
+Open `site/index.html` in a browser; the folder also works from any static host. `site/site.json` records the kit
+commit and the export date.
