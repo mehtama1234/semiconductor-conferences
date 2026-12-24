@@ -124,7 +124,7 @@ def theme_article(theme, label, items, selected, root=None):
         lines += [f'### [{name(sub)}](../observed-subthemes/{sub}.md)', '',
                   f'{len(subset)} selected records in this theme. Start with [{subset[0]["title"]}](../observed-subthemes/{sub}.md).', '']
     lines += ['## Representative source-backed records', '',
-              'The papers below come from each conference in the sample. Where a dated correction is on record, this list uses it. A correction makes the current reading more accurate. It does not change the earlier recorded decision about the paper. It also does not mean that an outside reviewer has accepted the paper. Each paper link opens that paper's evidence card.', '',
+              'The papers below come from each conference in the sample. Where a dated correction is on record, this list uses it. A correction makes the current reading more accurate. It does not change the earlier recorded decision about the paper. It also does not mean that an outside reviewer has accepted the paper. Each paper link opens that paper\'s evidence card.', '',
               '## Paper cards: what changes and where it stops', '']
     for row in selected:
         lines += [f'- [{row["title"]}](../observed-subthemes/{row["subtheme_id"]}.md#paper-{row["paper_id"]}) — {row["conference_id"].upper()} {row["analysis_edition"]}.']
@@ -186,7 +186,7 @@ def build_observed(root, rows):
         lines += [''] + (editorial_text.splitlines() + [''] if editorial_text else explain(sub))
         lines += ['## Compare the results carefully', '',
                   'First find the inputs and the output quality that is required. Then find the resource that runs short: time, memory, communication, energy, circuit area, or correctness coverage (how much of the correct behaviour is checked). Ask which part of the method lowers that cost, and which new cost it adds. Compare two numbers only when the two experiments keep these conditions close enough to match.', '',
-                  'A conference description can explain the proposal and leave out the full experiment. A link to an author's preprint may have been coded from its abstract alone. The label for the kind of source does not show that every table was read. Where a location in the source is missing, the records below say so.', '',
+                  'A conference description can explain the proposal and leave out the full experiment. A link to an author\'s preprint may have been coded from its abstract alone. The label for the kind of source does not show that every table was read. Where a location in the source is missing, the records below say so.', '',
                   '## Complete captured evidence', '',
                   'These are evidence records. They do not replace the explanations above. Each record keeps its problem, proposed method, measurements, comparison conditions and source limits. A filled-in record does not show that its mechanism has been fully explained. It also does not show that anyone outside the project has checked it.', '']
         for row in items:
