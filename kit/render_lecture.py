@@ -195,13 +195,26 @@ def glyph(name):
     return p.read_text().strip() if p.exists() else f"<!-- missing glyph {esc(name)} -->"
 
 
-CHIPS = {"from the lecture": "t-le", "worked out": "t-wo", "our check": "t-oc", "assumed": "t-as", "missing": "t-mi",
-         "illustration": "t-il", "verified": "t-ve", "our reading": "t-oc", "our drawing": "t-oc",
-         "from the papers": "t-le", "from the catalog": "t-ve", "counted": "t-wo"}
+# House evidence labels: the only labels a figure may carry. Illustrative is for drawings without numbers.
+EVIDENCE = {"measured": ("Measured", "t-me"), "simulated": ("Simulated", "t-si"), "planning estimate": ("Planning estimate", "t-es"),
+            "assumed": ("Assumed", "t-as"), "not known": ("Not known", "t-mi"), "illustrative": ("Illustrative", "t-il")}
+# Earlier chip words with one clear house label. The others (from the lecture, worked out, our check, our reading,
+# verified) have no agreed house label yet: they still render, and the build prints a note once per word.
+LEGACY = {"illustration": "illustrative", "missing": "not known"}
+CHIPS = {"from the lecture": "t-le", "worked out": "t-wo", "our check": "t-oc", "verified": "t-ve", "our reading": "t-oc"}
+_warned = set()
 
 
 def chip(label):
-    return f'<span class="t {CHIPS.get(label.lower(), "")}">{esc(label)}</span>' if label else ""
+    if not label: return ""
+    key = LEGACY.get(label.lower(), label.lower())
+    if key in EVIDENCE:
+        text, cls = EVIDENCE[key]
+        return f'<span class="t {cls}" data-evidence="{esc(text)}">{esc(text)}</span>'
+    if key not in _warned:
+        _warned.add(key)
+        print(f"note: chip {label!r} is not a house evidence label (Measured, Simulated, Planning estimate, Assumed, Not known, Illustrative)", file=sys.stderr)
+    return f'<span class="t {CHIPS.get(key, "")}">{esc(label)}</span>'
 
 # ----------------------------------------------------------------------------- components
 
@@ -250,6 +263,7 @@ def ledger_html(block):
 
 def block_html(b, links=None):
     t = b["type"]
+    if t == "html": return b["html"]          # local: a block the course generator has already laid out with kit classes
     if t == "p": return f"<p>{inline(b['text'], links)}</p>"
     if t == "list": return "<ul>" + "".join(f"<li>{inline(i, links)}</li>" for i in b["items"]) + "</ul>"
     if t == "steps": return '<ol class="ck-steps">' + "".join(f"<li><div>{inline(i, links)}</div></li>" for i in b["items"]) + "</ol>"
@@ -261,7 +275,6 @@ def block_html(b, links=None):
         head = "".join(f'<th scope="col">{inline(c)}</th>' for c in b["head"])
         rows = "".join("<tr>" + "".join((f'<th scope="row" style="background:none;color:var(--ink);text-transform:none;letter-spacing:0;font:600 15px/1.4 var(--font-body)">{inline(c)}</th>' if j == 0 else f"<td>{inline(c)}</td>") for j, c in enumerate(r)) + "</tr>" for r in b["rows"])
         return f'<div class="ck-tw"><table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
-    if t == "html": return b["html"]          # local: a block the course generator has already laid out with kit classes
     if t == "figure": return panel_html({"panel": "Figure", "chip": "from the lecture", "svg": b["svg"], "caption": b["caption"]})
     return ""
 

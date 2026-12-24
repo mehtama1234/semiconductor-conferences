@@ -37,6 +37,7 @@ def build_pages() -> Kit:
         slides = C.slides(kit)
         if len(files) == len(slides):
             kit.presentation_index(list(zip(files, slides)))
+    relink_landing(kit)
     kit.manifest()
     from course_story import boards
     if boards.GLOSSED:
@@ -44,6 +45,31 @@ def build_pages() -> Kit:
         (kit.root / "analysis/clarity/glossed-terms.json").write_text(json.dumps(dict(sorted(boards.GLOSSED.items())), indent=1), encoding="utf-8")
     print(f"course story pages built · {md} Markdown notes rendered · {n} existing pages restyled")
     return kit
+
+
+def relink_landing(kit):
+    """Links to the site root's index.html point at this build's landing page (content.LANDING), because
+    site/index.html is the start page exported from the signal-desk-ui kit. The exported pages are left alone."""
+    landing = getattr(C, "LANDING", "index.html")
+    if landing == "index.html":
+        return
+    skip = set(getattr(C, "KIT_EXPORT", []))
+    root_index = (kit.site / "index.html").resolve()
+    for f in kit.site.rglob("*.html"):
+        rel = f.relative_to(kit.site).as_posix()
+        if rel in skip or rel.startswith("sd-kit/"):
+            continue
+        text = f.read_text(encoding="utf-8")
+
+        def fix(m, f=f):
+            href = m.group(2)
+            if (f.parent / href).resolve() != root_index:
+                return m.group(0)
+            return m.group(1) + href[: -len("index.html")] + landing + m.group(3)
+
+        new = re.sub(r'(href=")((?:\.\./)*index\.html)(")', fix, text)
+        if new != text:
+            f.write_text(new, encoding="utf-8")
 
 
 def make_qr(kit):

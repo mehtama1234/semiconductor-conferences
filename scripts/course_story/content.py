@@ -20,8 +20,13 @@ MARK = "Si"
 DECK = "semiconductor-atlas-slides"
 VIDEO = "semiconductor-atlas-story"
 MANIFEST = False
-STORY_PAGES = ["index.html", "course-map.html"]
-SKIP_RESTYLE = ["presentation/"]
+# site/index.html, the theme-N pages and sources.html are the start page exported from the signal-desk-ui kit
+# (scripts/build_site_from_kit.sh; the list is in site/site.json). This build never writes or restyles them, and
+# its own landing page is earlier-index.html, which the start page links under "Earlier notes".
+LANDING = "earlier-index.html"
+KIT_EXPORT = [p for p in (json.loads((SITE / "site.json").read_text(encoding="utf-8")).get("pages", []) if (SITE / "site.json").exists() else []) if p.endswith(".html")]
+STORY_PAGES = [LANDING, "course-map.html"]
+SKIP_RESTYLE = ["presentation/", "sd-kit/"] + KIT_EXPORT
 PUBLISH_EXCLUDE = [r"^styles\.css$", r"^reader\.css$"]
 LEGACY_DROP = ["nav.topbar"]
 SHORT_TITLES: dict[str, str] = {}
@@ -89,7 +94,7 @@ SOURCE_LINE = (f"Built from {N_REC} paper records coded from ISCA 2026, DAC 2026
 SHARE_CREDIT = "Say it is an independent reading of public ISCA, DAC and ICCAD programs and papers, not an official conference page, and that most records come from program descriptions."
 VIDEO_DESC = "The semiconductor conference atlas as a narrated video of about four minutes, with captions."
 NAV = [
-    ("The big picture", "index.html", ["index.html"]),
+    ("The big picture", LANDING, [LANDING]),
     ("Themes", "themes.html", ["themes.html", "themes/"]),
     ("Subthemes", "subthemes.html", ["subthemes.html", "subthemes/", "explorer.html"]),
     ("Deep reads", "deep-reads.html", ["deep-reads.html", "deep-reads/"]),
@@ -319,7 +324,7 @@ def landing(kit):
             f"This atlas sorts {N_REC} of their papers by the problem each one tackles, and explains each problem in plain words.")
     extra = ('<div class="rs-btns" style="margin-top:22px"><a class="ck-btn pri" href="themes.html">Start with the themes</a>'
              '<a class="ck-btn" href="#three">The story in three sentences</a></div>')
-    hero = boards.hero(me, "index.html", f"ISCA 2026 · DAC 2026 · ICCAD 2025 · {N_REC} papers", h1, lede, cards, extra, long=True)
+    hero = boards.hero(me, LANDING, f"ISCA 2026 · DAC 2026 · ICCAD 2025 · {N_REC} papers", h1, lede, cards, extra, long=True)
     parts = [R.strip_html([{"label": "Who it is for", "value": "engineers, researchers, students, technical leaders"},
                            {"label": "You need", "value": "a rough idea of what a processor and memory are"},
                            {"label": "Each term", "value": "is explained where it first appears"}], "The big picture")]
@@ -327,19 +332,19 @@ def landing(kit):
     parts.append('<section class="ck-sec" id="three">' + R.section_head("The whole story", "What is the whole story in three sentences?", "Each sentence stands on its own. The line under it gives the numbers behind it.") + f'<div class="ck-grid g3">{three}</div></section>')
     parts.append('<section class="ck-sec">' + R.section_head("The common thread", "Design is becoming a loop: measure, learn, decide, recheck",
                  "Many papers feed a check, a measurement or a physical limit back into the next design choice. The fair question is what each turn of the loop costs.")
-                 + V.scene_panel(V.d_wheel("home-wheel"), "Four steps and a meter", "our drawing", "A fast predictor is only useful if the final design still passes the slow, accurate check. A fair claim counts every simulation, the recheck included.")["html"] + "</section>")
+                 + V.scene_panel(V.d_wheel("home-wheel"), "Four steps and a meter", "Illustrative", "A fast predictor is only useful if the final design still passes the slow, accurate check. A fair claim counts every simulation, the recheck included.")["html"] + "</section>")
     parts.append('<section class="ck-sec">' + R.section_head("Why data movement matters", "More arithmetic units help only when the data arrives in time",
                  "An accelerator is a chip built to do one kind of work fast. Its compute units sit idle when memory cannot feed them.")
-                 + V.scene_panel(V.s_accel("home-accel"), "An accelerator, from memory to result", "our drawing", "Numbers travel from big, far memory (DRAM) through small, near buffers (SRAM) into a grid of units. Pale units are waiting.")["html"]
-                 + R.panel_html({"panel": "Try it: when memory, not arithmetic, sets the speed", "chip": "illustration", "chart": V.roofline_chart(),
+                 + V.scene_panel(V.s_accel("home-accel"), "An accelerator, from memory to result", "Illustrative", "Numbers travel from big, far memory (DRAM) through small, near buffers (SRAM) into a grid of units. Pale units are waiting.")["html"]
+                 + R.panel_html({"panel": "Try it: when memory, not arithmetic, sets the speed", "chip": "Assumed", "chart": V.roofline_chart(),
                                  "caption": "Worked out from one formula: speed = the smaller of peak and bandwidth × operations per byte. Peak 100 and bandwidth 10 are made-up units, not a real chip."}) + "</section>")
     th = [(t["label"], t["record_count"]) for t in THEMES]
     parts.append('<section class="ck-sec">' + R.section_head("Where the papers go", f"Accelerators, memory and reliability draw the most papers",
                  f"Together the top three themes hold {T1['record_count'] + T2['record_count'] + T3['record_count']} of {N_REC} papers. A count shows where this sample's papers went. It is not market share or importance.")
-                 + '<div class="ck-pagefig">' + R.panel_html({"panel": f"Papers in each of the {N_THEME} themes", "chip": "counted",
+                 + '<div class="ck-pagefig">' + R.panel_html({"panel": f"Papers in each of the {N_THEME} themes", "chip": "Measured",
                     "chart": V.bars("Papers per theme", f"{T1['label']} leads with {T1['record_count']}.", th, em=th[0][0]),
                     "caption": f"Counted from data/taxonomy-expanded-v1.json. Each of the {N_REC} records sits in one theme."})
-                 + R.panel_html({"panel": "Papers from each conference", "chip": "counted",
+                 + R.panel_html({"panel": "Papers from each conference", "chip": "Measured",
                     "chart": V.bars("Papers per conference", f"DAC 2026 gives {N_DAC} of {N_REC}.", [("DAC 2026", N_DAC), ("ICCAD 2025", N_ICCAD), ("ISCA 2026", N_ISCA)], em="DAC 2026"),
                     "caption": f"ICCAD 2026 papers were not public yet, so its {N_ICCAD} papers come from 2025. ISCA adds {N_ISCA} selected architecture papers."}) + "</div></section>")
     dirs = "".join(f'<a class="ck-row" href="{DIR_FILE[d]}"><span class="rs-n">{i}</span><b>{DIR_SHORT[d]}</b><span>{DIR_BY[d]["first_principle"]}</span></a>' for i, d in enumerate(DIR_ORDER, 1))
@@ -347,15 +352,15 @@ def landing(kit):
                  "None is proven. Each page names the paper that pushes back and the result that would disprove it.") + f'<div class="ck-rows">{dirs}</div></section>')
     parts.append('<section class="ck-sec">' + R.section_head("How sure we are", f"Only {N_FULL} of {N_REC} papers were read from a full paper or preprint",
                  "A program description gives the problem and the claimed method, but rarely the test conditions. So every direction here is a question to test.")
-                 + V.scene_panel(V.depth_ladder("home-depth", N_DESC, N_ABS, N_FULL, N_DEEP), "How deep the reading went", "counted", f"Counted from the source of each record: {N_DESC} program descriptions, {N_ABS} abstracts or reports, {N_FULL} full papers or preprints. {N_DEEP} papers have a deep-read page.")["html"] + "</section>")
+                 + V.scene_panel(V.depth_ladder("home-depth", N_DESC, N_ABS, N_FULL, N_DEEP), "How deep the reading went", "Measured", f"Counted from the source of each record: {N_DESC} program descriptions, {N_ABS} abstracts or reports, {N_FULL} full papers or preprints. {N_DEEP} papers have a deep-read page.")["html"] + "</section>")
     rows = "".join(f'<a class="ck-row" href="{h}"><span class="rs-n">{i + 1}</span><b>{q}</b><span>{re.sub("<[^>]+>", "", d).replace(" →", "")}</span></a>' for i, (_, k2, q, d) in enumerate(DOORS) for h in [re.search(r'href="([^"]+)"', d).group(1)])
     parts.append('<section class="ck-sec">' + R.section_head("Where next", "Which question do you have?") + f'<div class="ck-rows">{rows}</div></section>')
     parts.append('<section class="ck-sec"><div class="ck-grid g2"><article class="card"><h3>Built from the repository’s own paper records</h3><p>Every number here is counted from the coded records when the site is built. Each paper card keeps its source link, what the source shows and what it leaves open.</p></article>'
                  '<article class="card warn"><h3>Not an official conference page, and not a ranking</h3><p>A paper count is not market share, adoption or importance. The sample is selected, and most records come from short descriptions.</p></article></div></section>')
-    close = boards.close_band(me, "index.html", "The big picture, in one line", "Chip design is turning into a loop of propose, check, learn and try again; most of the evidence is still short descriptions.", None, ("themes.html", "The ten themes"), [("themes.html", "Start with the themes"), ("presentation/index.html", "Slides"), ("video/index.html", "Video")])
-    page = boards.shell(me, "index.html", f"{NAME} · what ISCA, DAC and ICCAD say about where chip design is going",
+    close = boards.close_band(me, LANDING, "The big picture, in one line", "Chip design is turning into a loop of propose, check, learn and try again; most of the evidence is still short descriptions.", None, ("themes.html", "The ten themes"), [("themes.html", "Start with the themes"), ("presentation/index.html", "Slides"), ("video/index.html", "Video")])
+    page = boards.shell(me, LANDING, f"{NAME} · what ISCA, DAC and ICCAD say about where chip design is going",
                         f"{QUESTION} {N_REC} papers from ISCA 2026, DAC 2026 and ICCAD 2025 sorted into {N_THEME} themes and {N_SUB} subthemes, with six directions to watch.", hero, "\n".join(parts), close)
-    (kit.site / "index.html").write_text(page, encoding="utf-8")
+    (kit.site / LANDING).write_text(page, encoding="utf-8")
 
 
 # ---------------------------------------------------------------- the restyled pages
