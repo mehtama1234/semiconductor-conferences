@@ -8,19 +8,19 @@ A subtheme is a group of closely related technical problems. A mechanism is the 
 
 ## Splitting a system into several dies adds boundaries data must cross
 
-A **die** is a piece of semiconductor carrying circuits. A package can connect several dies. When they are designed as parts of one larger system they are often called **chiplets**. A **three-dimensional (3D)** design stacks active layers or dies on top of each other.
+A **die** is a piece of semiconductor with circuits built on it. A **package** is the housing that holds dies and connects them to the rest of a system. A package can connect several dies. When they are designed as parts of one larger system they are often called **chiplets**. A **three-dimensional (3D)** design stacks active layers or dies on top of each other. An active layer is one that contains working circuits.
 
-Splitting lets different functions use different manufacturing processes. The cost is that communication must cross extra physical boundaries.
+Splitting a system into several dies lets different functions be made with different manufacturing processes. The cost is that communication must cross extra physical boundaries.
 
 ## Each boundary costs area, energy, time and heat
 
 - A link between dies uses area, energy and time.
-- The package must deliver current to, and remove heat from, every active part.
-- Stacked parts can sit far from a good cooling path.
+- The package must deliver current to every active part. It must also remove heat from every active part.
+- Stacked parts can sit far from the route by which heat leaves the package most easily.
 
 So moving computation between dies changes communication and temperature together. A system choice cannot be judged from the speed of one die alone.
 
-## The subthemes split, connect, cool, or design the package
+## The subthemes divide the system, connect the parts, control heat, or design the package
 
 - **Partitioning** decides which functions belong together.
 - **Interconnect** designs the communication between the parts.
@@ -34,30 +34,30 @@ One paper may address several of these.
 1. State die sizes, link rates, cooling, power assumptions, workload placement and the manufacturing assumptions used for cost.
 2. Compare the full system under the same temperature and performance limits.
 
-A thermal simulation supports a temperature prediction under its model. Reliability and yield of manufactured parts need their own evidence.
+A thermal simulation supports a temperature prediction under its model. Reliability of manufactured parts needs its own evidence. So does yield, which is the share of manufactured parts that work.
 
-## Follow the information crossing a die boundary
+## Data crossing a die boundary adds time and cost
 
-Splitting work across dies makes each part cheaper or faster, but adds a cost wherever data crosses between them.
+Splitting work across dies makes each part cheaper or faster. But it adds a cost wherever data crosses between them.
 
 **Partitioning** a computation assigns operations and storage to different physical parts. A producer on one die may need to send its result to a consumer on another. The consumer cannot use it until the bytes arrive. The connection also takes space and energy, and both ends need power and cooling.
 
 > **Worked example (illustrative, not from a paper).** Two stages run one after the other.
 >
 > - One implementation: 3 + 3 = **6 milliseconds**.
-> - Partitioned: each stage drops to 2 milliseconds, but a 3-millisecond transfer sits between them. The total is 2 + 3 + 2 = **7 milliseconds**.
+> - Partitioned: each stage drops to 2 milliseconds, but a 3-millisecond transfer is needed between them. The total is 2 + 3 + 2 = **7 milliseconds**.
 >
-> Overlapping different requests may raise throughput. It does not remove the dependency inside this request.
+> Working on different requests at the same time may raise throughput, which is the number of requests finished per second. It does not remove the dependency inside this request.
 
-So the starting question for chiplets is: which costs shrink inside each part, and which appear at the boundaries?
+So the first question to ask about chiplets is this: which costs shrink inside each part, and which costs appear at the boundaries?
 
-**Be careful:** linked articles keep their source-specific conditions and gaps. This parent synthesis does not establish a manufactured system.
+**Be careful:** linked articles keep the conditions and gaps of their own sources. This summary article does not establish a manufactured system.
 
-## A physical boundary needs more than a logical connection
+## A physical link between dies needs more than a logical connection
 
-A link between dies needs real hardware and rules, and a shorter link is not automatically faster for the application.
+A link between dies needs real hardware and rules. A shorter link is not automatically faster for the application.
 
-A circuit connection describes how signals should relate. Building it needs transmitters, receivers, wiring, timing rules, and a way to match requests with responses where needed.
+A circuit connection describes how signals should relate. Building it needs transmitters, receivers, wiring, timing rules, and, where needed, a way to match each request with its response.
 
 A package can:
 
@@ -66,39 +66,39 @@ A package can:
 
 These differ in distance, connection density, assembly needs and heat paths.
 
-Shorter distance alone does not mean lower application latency. A link may need buffering, conversion between interfaces, or coordination across different clocks. More bandwidth helps only when the workload offers enough independent transfers, and both ends can keep up.
+Latency is the delay before a result arrives. Shorter distance alone does not mean lower application latency. A link may need buffering, which means holding data while it waits. It may need conversion between interfaces. It may need coordination across different clocks. Bandwidth is the number of bytes a link can carry each second. More bandwidth helps only when the workload offers enough independent transfers. Both ends must also be able to send and receive at that rate.
 
-- The [interconnect chapter](../observed-subthemes/chiplet-interconnects.md) groups representation and network-design proposals.
+- The [interconnect chapter](../observed-subthemes/chiplet-interconnects.md) groups proposals about how data is represented and how the network between dies is designed.
 - The [advanced-packaging chapter](../observed-subthemes/advanced-packaging-and-interconnect.md) covers physical connection structures.
 
-**Be careful:** their results concern different parts of the path. A shared word such as "bandwidth" cannot rank them unless the transferred work and measurement boundary match.
+**Be careful:** their results concern different parts of the path that data takes. A shared word such as "bandwidth" cannot rank them. It can do so only if the transferred work and the boundary of what was measured are the same.
 
-## Partition according to communication, not component count alone
+## Choose a split by the data that crosses it, not only by how many parts it separates
 
-What matters at a cut is how much data crosses it and when, not how many wires it cuts.
+What matters at a cut is how much data crosses it and when. The number of wires it cuts is not what matters.
 
 Two partitions can cut the same number of logical connections, yet move very different amounts of data:
 
 - one cut may carry a control bit now and then;
-- another may carry a large tensor every step.
+- another may carry a large tensor, which is a large multi-dimensional table of numbers, every step.
 
-They may also sit on different dependency paths. Counting crossings can guide design, but traffic volume, burst timing and criticality decide the extra cost.
+They may also sit on different dependency paths. A dependency path is a chain of steps where each step waits for the one before. Counting crossings can guide design. But three things decide the extra cost: how much traffic crosses, when bursts of traffic happen, and whether the crossing lies on the path that sets the total time.
 
 > **Worked example (lower bound).** Move 100 million bytes over an interface sustaining 50 billion bytes per second.
 >
 > 100,000,000 ÷ 50,000,000,000 = 0.002 seconds = **2 milliseconds**.
 
-That excludes request setup, contention, protocol overhead outside the stated useful bandwidth, and any wait before the transfer starts. A peak physical signaling rate is not automatically the sustained useful byte rate.
+That time excludes request setup. It excludes contention, which is several transfers competing for the same link. It excludes protocol overhead outside the stated useful bandwidth. Protocol overhead is the extra data and time spent following the link's transfer rules. It excludes any wait before the transfer starts. A peak physical signaling rate is not automatically the useful byte rate that the link can keep up over time.
 
-[ChiPlanner's discussion](../observed-subthemes/chiplet-system-architecture.md#chiplanner-partition-with-an-estimate-of-the-physical-consequences) ties partitioning to rough placement and timing. Its description-level evidence leaves absolute timing and cost-model conditions open. The real question: do early estimates pick splits that stay good once the chip is laid out? Scoring well inside the splitting tool is not enough.
+[ChiPlanner's discussion](../observed-subthemes/chiplet-system-architecture.md#chiplanner-partition-with-an-estimate-of-the-physical-consequences) ties partitioning to a rough placement of the parts and a rough estimate of timing. Its evidence comes only from a description of the paper. That evidence leaves the absolute timing and the conditions of its cost model open. The question that matters is this: do early estimates pick splits that stay good once the chip is laid out? Scoring well inside the splitting tool is not enough.
 
-This links to the [physical-design theme](physical-design-and-manufacturing.md). Legal geometry, extracted effects, clock behavior and power delivery must all survive the partition. A good early partition stays a candidate until those checks are applied to the assembled result.
+This links to the [physical-design theme](physical-design-and-manufacturing.md). Legal geometry means shapes that obey the manufacturing rules. Extracted effects are the electrical effects calculated from the finished layout. Legal geometry, extracted effects, clock behavior and power delivery must all still be correct after the partition. A good early partition remains only a candidate until those checks are applied to the assembled result.
 
-## Phase-specific hardware adds a scheduling obligation
+## Separate hardware for each phase must be scheduled so the phases stay balanced
 
-Giving each phase its own hardware only pays if the phases stay balanced and the hand-off is counted.
+Giving each phase its own hardware gives a benefit only if the phases stay balanced and the hand-off between them is counted.
 
-Language-model prompt processing and later token generation can offer different amounts of parallel work and data reuse. Specializing hardware for each phase may make each more efficient on its own. The design must then pass the needed state between them, and balance demand.
+A language model first processes the prompt, which is the text it is given. It then generates its answer one token at a time. A token is a small piece of text. These two phases can offer different amounts of parallel work and data reuse. Specializing hardware for each phase may make each more efficient on its own. The design must then pass the needed state between the phases. It must also balance the demand on each phase.
 
 > **Worked example.** Under the same request mix:
 >
@@ -109,7 +109,7 @@ Language-model prompt processing and later token generation can offer different 
 
 The first phase's idle time, or its growing queue of waiting work, is part of the system's behavior. Different prompt and output lengths can change which phase is the limit.
 
-The manuscript-backed [DUET explanation](../observed-subthemes/chiplet-system-architecture.md#duet-give-different-inference-phases-different-hardware) keeps that boundary:
+The manuscript-backed [DUET explanation](../observed-subthemes/chiplet-system-architecture.md#duet-give-different-inference-phases-different-hardware) states these limits of the study:
 
 - the study assumes matched phase throughput, without an explicit multi-request scheduler;
 - it uses simulation and synthesis;
@@ -117,15 +117,15 @@ The manuscript-backed [DUET explanation](../observed-subthemes/chiplet-system-ar
 
 Its chiplet area scaling is not evidence from a fabricated package.
 
-**Be careful:** this DUET is the phase-specific hybrid-model architecture, not the bit-sparsity Duet in the architecture chapter. Similar names must not merge their mechanisms or results.
+**Be careful:** this DUET is the phase-specific hybrid-model architecture, not the bit-sparsity Duet in the architecture chapter. The two have similar names. Their mechanisms and results must be kept apart.
 
-The [systems theme](systems-applications-and-workloads.md) adds a further duty: judge queueing, admission, first response and generation pace together.
+The [systems theme](systems-applications-and-workloads.md) adds a further requirement. Queueing, admission, first response and generation pace must be judged together. Admission is the decision about which requests to accept.
 
-## Thermal feasibility is spatial and time-dependent
+## Whether a design stays within temperature limits depends on where heat is made and on time
 
-Temperature depends on where heat is made and how it escapes, not only on total power.
+Temperature depends on where heat is made and how the heat flows away, not only on total power.
 
-**Power** is the rate of energy use. The **temperature** depends on where heat is produced and how it flows through materials to the surroundings. Two designs with the same total power can have different hot spots. Grouping power-dense parts together can raise local temperature, even at fixed total power.
+**Power** is the rate of energy use. The **temperature** depends on where heat is produced and how it flows through materials to the surroundings. Two designs with the same total power can have different hot spots. A hot spot is a small area that is much hotter than the area around it. Grouping power-dense parts together can raise local temperature, even at fixed total power. Thermal resistance is the temperature rise for each watt of heat that flows along a path.
 
 > **Worked example (simplified steady state).** Temperature rise = power × thermal resistance.
 >
@@ -138,15 +138,15 @@ This does not describe a full stacked package. Real temperature fields depend on
 
 A predictor tested on one cooling setup or power map is not tested on another. A different stack or a sudden power change needs its own check.
 
-The [thermal chapter](../observed-subthemes/3d-stacking-and-thermal-management.md) separates prediction, reconstruction from observations, and control. LegoTherm's reduced models, learned predictors and analytical solvers there have different recorded scopes and error definitions.
+The [thermal chapter](../observed-subthemes/3d-stacking-and-thermal-management.md) separates three tasks: prediction, reconstruction of temperatures from observations, and control. LegoTherm's reduced models, learned predictors and analytical solvers there have different recorded scopes and error definitions.
 
 **Be careful:** a low average temperature error does not bound the error at the hottest spot. A faster prediction does not prove safe control.
 
-## Cooling and throttling belong in performance accounting
+## Slowing down to limit heat must be counted in performance
 
-If heat forces a slowdown, the slower rate is the real performance.
+If heat makes a design slow down, the slower rate is its real performance.
 
-A design may lower its clock frequency to stay within a temperature limit. That keeps it running, but cuts sustained work per second. Reporting performance before the thermal response settles hides this trade-off.
+A design may lower its clock frequency to stay within a temperature limit. This is called throttling. It keeps the design running. But it cuts the amount of work done per second over a long run. If performance is reported before the temperature and the response to it have settled, this trade-off is not shown.
 
 > **Worked example (illustrative ten-second run).**
 >
@@ -156,47 +156,47 @@ A design may lower its clock frequency to stay within a temperature limit. That 
 
 A fair comparison states start-up conditions, cooling, workload length, and the temperature rule that changes operation.
 
-Moving work to a cooler region can also move its data, break reuse, or overload another connection. The thermal benefit must be weighed with those costs.
+Moving work to a cooler region can also require moving its data. It can stop data from being reused where it is already stored. It can send more traffic over another connection than that connection can carry. The thermal benefit must be weighed together with those costs.
 
 **Be careful:** temperature simulation supports a prediction under its model. It does not, alone, establish long-term reliability of manufactured parts.
 
-## Assembly and testing change the cost denominator
+## Assembly and testing change the cost of each working package
 
 Count the cost per working package delivered, not per package attempted.
 
-Smaller, separately made parts can be tested and selected before assembly. But the package brings its own cost and failures. A useful cost model states:
+Smaller, separately made parts can be tested and selected before assembly. But the package brings its own cost and its own failures. A useful cost model states:
 
 - die cost;
-- screening;
+- screening, which is testing dies to reject faulty ones;
 - assembly;
-- rework, where possible;
+- rework, which is repairing a faulty assembly, where that is possible;
 - final acceptance criteria.
 
 > **Worked example (deliberately simplified, not a chiplet cost forecast).** Each attempt costs 100 units, and 80% are accepted. If failed attempts cannot be recovered and every attempt costs the same:
 >
 > Cost per accepted output = 100 ÷ 0.8 = **125 units**.
 
-Recovery, linked failures, different die populations and test coverage all change this.
+Recovery of failed attempts, failures that are linked to each other, different groups of dies and test coverage all change this.
 
-**Be careful:** do not multiply generic die-yield numbers to predict package yield without justified independence and assembly assumptions. A passed test covers only the properties it checks, under its conditions. Connectivity testing, functional testing, thermal behavior and lifetime qualification each address different failure mechanisms.
+**Be careful:** do not multiply generic die-yield numbers to predict package yield, unless there is a justified reason to treat failures as independent and justified assumptions about assembly. A passed test covers only the properties it checks, under its conditions. Connectivity testing, functional testing, thermal behavior and lifetime qualification each address different failure mechanisms.
 
-## Keep the comparison at the complete-system boundary
+## Compare complete systems, not single parts
 
 Each local gain needs one more condition before it counts for the whole system.
 
 | Local claim | Additional condition needed |
 | --- | --- |
 | A specialized die executes faster | Transfer and phase scheduling preserve the end-to-end benefit |
-| A package offers more link bandwidth | Useful traffic can exploit it without endpoint or queue limits |
-| An early partition has better timing | Physical implementation and extracted analysis retain the result |
+| A package offers more link bandwidth | Useful traffic can use it without being limited by the ends of the link or by queues |
+| An early partition has better timing | The result still holds after physical implementation and analysis of the finished layout |
 | A thermal estimator is faster | Critical-location and transient errors are acceptable for its use |
 | Smaller parts reduce one manufacturing cost | Assembly, testing, failures, and accepted-system cost remain favorable |
 
-These conditions link the papers without pretending they are already integrated. The [tooling theme](design-methodology-and-tooling.md) covers preparation and search budgets. The [memory theme](memory-interconnect-and-storage.md) covers data availability and progress. Both still apply when resources are reorganized inside a package instead of across servers.
+These conditions link the papers. They do not claim that the papers' methods are already combined. The [tooling theme](design-methodology-and-tooling.md) covers preparation and search budgets. The [memory theme](memory-interconnect-and-storage.md) covers data availability and progress. Both still apply when resources are reorganized inside a package instead of across servers.
 
 ## Long-term hypotheses with explicit tests
 
-Three readings are worth testing; each names what would weaken it.
+Three readings are worth testing. Each one names what would weaken it.
 
 | Hypothesis | Test | What would weaken it |
 | --- | --- | --- |
@@ -204,7 +204,7 @@ Three readings are worth testing; each names what would weaken it.
 | Phase specialization helps only when communication and phase demand fit the resource split | Vary request mixes, hand-off sizes and concurrency, including imbalance | Idle capacity, transfers or scheduling use up the local gain |
 | Thermal limits change the ranking of high-density designs | Compare sustained useful work under equal declared cooling and temperature limits, not just initial performance | Rankings stay the same across realistic power maps and durations |
 
-These are bounded interpretations, not established ISCA–DAC–ICCAD time trends or evidence of commercial adoption. Matched editions, workloads, technology assumptions, cooling, cost models and source depth are still needed.
+These are limited interpretations. They are not established ISCA–DAC–ICCAD time trends. They are not evidence of commercial adoption. Matched editions, workloads, technology assumptions, cooling, cost models and source depth are still needed.
 
 **Be careful:** this overview is not the end of the work. Full sources, deeper write-ups, checks on made chips and independent review are still open.
 

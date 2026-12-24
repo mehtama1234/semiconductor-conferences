@@ -37,38 +37,38 @@
 <p>This article explains the subject first. Then it links to the 78 papers on it in the selected research sample.</p>
 <p>A subtheme is a group of closely related technical problems. A mechanism is the specific change that a paper proposes. The explanation below describes the subject. The linked paper records say what evidence each paper has.</p>
 <p><a href="../guide/reading-guide-v1.html">Definitions used in the paper records</a></p>
-<div class="rs-sh"><h2 class="rs-h2">Reliability, security and power all limit useful work</h2></div>
+<div class="rs-sh"><h2 class="rs-h2">Reliability, security and power each limit how much useful work a system does</h2></div>
 <ul>
 <li><strong>Reliability</strong> asks whether a system keeps producing correct results under faults, such as flipped bits or failing parts.</li>
-<li><strong>Security</strong> asks what an adversary can observe or change.</li>
+<li><strong>Security</strong> asks what an adversary, meaning an attacker, can observe or change.</li>
 <li><strong>Power</strong> is the rate of energy use. It affects electrical supply and temperature.</li>
 </ul>
-<p>They sit together here because protections and operating limits change how much useful work a system can do.</p>
-<div class="rs-sh"><h2 class="rs-h2">Every protection costs something, <i>so name the threat first</i></h2></div>
+<p>This article covers the three together for one reason. Protections and operating limits change how much useful work a system can do.</p>
+<div class="rs-sh"><h2 class="rs-h2">Every protection has a cost, <i>so the threat must be named first</i></h2></div>
 <ul>
-<li><strong>Detecting</strong> a wrong value needs extra information, repeated work, or a check against a constraint.</li>
+<li><strong>Detecting</strong> a wrong value needs extra information, repeated work, or a check against a constraint. A constraint is a rule that a correct value must follow.</li>
 <li><strong>Correcting</strong> it needs enough information to tell the possible errors apart.</li>
-<li><strong>Isolation</strong> may restrict sharing.</li>
+<li><strong>Isolation</strong> keeps parts of a system apart. It may restrict sharing.</li>
 <li><strong>Recovery</strong> may stop work and restart it.</li>
 </ul>
-<p>So the benefit depends on which error or attack is being considered, and on the cost of the added work.</p>
-<div class="rs-sh"><h2 class="rs-h2">The subthemes protect against different things</h2></div>
+<p>So the benefit depends on which error or attack is being considered. It also depends on the cost of the added work.</p>
+<div class="rs-sh"><h2 class="rs-h2">Each subtheme protects against a different kind of problem</h2></div>
 <ul>
 <li><strong>Fault tolerance</strong> keeps or recovers computation after faults.</li>
-<li><strong>Side-channel</strong> work studies information leaked through timing, power or shared resources, even when direct access is blocked.</li>
+<li><strong>Side-channel</strong> work studies information that can be learned from timing, power or shared resources. This can happen even when direct access is blocked.</li>
 <li><strong>Privacy-preserving computation</strong> changes how protected inputs are processed.</li>
 <li><strong>Energy</strong> methods change when or how hardware runs.</li>
 </ul>
 <p>Progress in one category does not show protection in another.</p>
-<div class="rs-sh"><h2 class="rs-h2">A fair test states the fault or attacker and measures work with protection on</h2></div>
+<div class="rs-sh"><h2 class="rs-h2">A fair test states the possible faults or attacker actions, <i>and measures work with protection switched on</i></h2></div>
 <ol>
 <li>State which faults can occur, or which actions an attacker can take.</li>
-<li>Measure undetected failures, false alarms, recovery time, and performance with protection switched on.</li>
-<li>Include energy per correct completed job.</li>
-<li>If faults are injected, say where and how.</li>
+<li>Measure undetected failures, false alarms, recovery time, and performance with the protection switched on.</li>
+<li>Include the energy used per correct completed job.</li>
+<li>If faults are injected on purpose, say where and how.</li>
 </ol>
-<p>Results from that experiment apply to the tested fault model, until broader evidence exists.</p>
-<div class="rs-sh"><h2 class="rs-h2">Begin with the result that must remain valid</h2></div>
+<p>A fault model is a statement of what can go wrong. Results from that experiment apply to the tested fault model. This holds until broader evidence exists.</p>
+<div class="rs-sh"><h2 class="rs-h2">Saving energy, <i>tolerating faults and resisting attacks are separate requirements on the same result</i></h2></div>
 <p>Saving energy, tolerating faults and resisting attacks are three separate requirements on the same result.</p>
 <table>
 <thead>
@@ -92,15 +92,15 @@
 </tr>
 </tbody>
 </table>
-<p>These are related, but not interchangeable descriptions of "robustness".</p>
+<p>These goals are related. They are not interchangeable descriptions of "robustness".</p>
 <p>Two examples show why one check cannot prove both:</p>
 <ul>
-<li>A computation returns the right number, but leaks a secret through how long it takes. It is functionally correct, yet fails confidentiality.</li>
+<li>A computation returns the right number. But how long it takes reveals a secret. It is functionally correct. It still fails confidentiality, which means keeping the secret hidden.</li>
 <li>A confidential computation returns corrupted data after an uncorrected hardware fault.</li>
 </ul>
-<p><strong>Be careful:</strong> the examples below are teaching constructions. Linked chapters keep their source locations and limits. This parent discussion does not establish a reproduced protection or a general security guarantee.</p>
-<div class="rs-sh"><h2 class="rs-h2">Power and energy require different accounting</h2></div>
-<p>Lower power can still mean more energy per job, because energy also depends on time.</p>
+<p><strong>Be careful:</strong> the examples below are teaching constructions. Linked chapters keep their source locations and limits. This overview discussion does not establish a reproduced protection or a general security guarantee.</p>
+<div class="rs-sh"><h2 class="rs-h2">Power and energy are counted differently, <i>and lower power can still use more energy</i></h2></div>
+<p>Lower power can still mean more energy per job. This is because energy also depends on time.</p>
 <p><strong>Power</strong> is energy used per unit of time. At constant power, energy = power × elapsed time.</p>
 <blockquote>
 <p><strong>Worked example.</strong></p>
@@ -110,15 +110,15 @@
 </ul>
 <p>The lower-power run uses more energy for the same job.</p>
 </blockquote>
-<p>When power changes over time, add up each interval, or integrate the measured power trace. State the boundary being measured:</p>
+<p>When power changes over time, add up the energy used in each time interval. Another way is to integrate the measured power trace.</p><p>The power trace is the record of power over time, and integrating it sums that record over the whole run. State which parts of the system the measurement covers:</p>
 <ul>
 <li>accelerator-only power is not whole-node power;</li>
 <li>whole-node power is not facility power;</li>
 <li>a configured power allowance is not actual consumption.</li>
 </ul>
 <p>The <a href="../subthemes/energy-and-thermal-efficiency.html#lit-silicon-one-gpus-temperature-can-affect-other-gpus-progress">Lit Silicon discussion</a> keeps its power-cap policies, measured and predicted ratios, and throughput<span class="ck-gloss"> (how much work is finished per second)</span> definition separate.</p>
-<p><strong>Be careful:</strong> its preprint-backed evidence must not be rewritten as complete-training or facility energy savings. A fair comparison also needs the same amount of useful completed work.</p>
-<div class="rs-sh"><h2 class="rs-h2">Synchronization can make a local slowdown harmless—or costly</h2></div>
+<p><strong>Be careful:</strong> its preprint-backed evidence must not be restated as complete-training or facility energy savings. A fair comparison also needs the same amount of useful completed work.</p>
+<div class="rs-sh"><h2 class="rs-h2">When workers wait for each other, <i>slowing one down costs time only once it becomes the slowest</i></h2></div>
 <p>When workers wait for each other, slowing one down costs nothing until it becomes the slowest.</p>
 <blockquote>
 <p><strong>Worked example.</strong> Two workers must both finish before a shared next step. Worker A takes 8 milliseconds; B takes 10.</p>
@@ -127,16 +127,16 @@
 <li>Lower it further so A takes 12: A is now the slowest, and completion moves to <strong>12</strong>.</li>
 </ul>
 </blockquote>
-<p>So a power controller needs more than average utilization. It needs:</p>
+<p>So a power controller needs more than average utilization, which is how busy the hardware is on average. It needs:</p>
 <ul>
-<li>the relevant dependency;</li>
+<li>the relevant dependency, meaning which work waits for which;</li>
 <li>the current workload;</li>
 <li>how the system responds to its action.</li>
 </ul>
-<p>Measurements can go stale, and changing settings can itself cost time. A policy that helps in one phase may hurt in another.</p>
-<p>The <a href="systems-applications-and-workloads.html">systems theme</a> adds queueing and service targets. The <a href="chiplets-3d-and-packaging.html">chiplet theme</a> adds sustained thermal limits.</p>
+<p>Measurements can become out of date. Changing settings can itself cost time. A policy that helps in one phase of a workload may hurt in another.</p>
+<p>The <a href="systems-applications-and-workloads.html">systems theme</a> adds waiting in queues and service targets. The <a href="chiplets-3d-and-packaging.html">chiplet theme</a> adds temperature limits that hold over long periods.</p>
 <p><strong>Be careful:</strong> temperature prediction, cooler operation and longer lifetime are three different evidence claims. A short favorable power trace does not establish all three.</p>
-<div class="rs-sh"><h2 class="rs-h2">Define the fault before interpreting the protection</h2></div>
+<div class="rs-sh"><h2 class="rs-h2">A protection result means something only for the faults it was tested against</h2></div>
 <p>A protection result means something only for the faults it was tested against.</p>
 <p>A fault model states:</p>
 <ul>
@@ -145,27 +145,27 @@
 <li>how long the effect lasts;</li>
 <li>whether faults can happen together.</li>
 </ul>
-<p>Testing one flipped bit does not show protection against bigger faults. A failing chip, a burst across several words, or a lasting defect each need their own test.</p>
+<p>Testing one flipped bit does not show protection against bigger faults. A failing chip needs its own test. So does a burst of errors across several stored words. So does a lasting defect.</p>
 <p>Three outcomes need separate counts and timing:</p>
 <ol>
 <li><strong>Detection:</strong> noticing something is wrong.</li>
 <li><strong>Correction:</strong> rebuilding an allowed value.</li>
-<li><strong>Recovery:</strong> restoring usable operation, perhaps by retrying or restarting.</li>
+<li><strong>Recovery:</strong> restoring usable operation, for example by retrying or restarting.</li>
 </ol>
 <p>An error that is detected but not corrected is not a correct completed result.</p>
 <blockquote>
 <p><strong>Worked example: parity.</strong> Store one extra bit so the total number of ones is even.</p>
 <ul>
 <li>Flip one bit: parity changes, so the error is detected.</li>
-<li>Flip two bits: parity is unchanged, so the error escapes.</li>
+<li>Flip two bits: parity is unchanged, so the error is not detected.</li>
 <li>Even for one flipped bit, parity does not say which bit was wrong.</li>
 </ul>
 <p>Enough redundancy to detect an error is less than enough to correct it.</p>
 </blockquote>
-<p>The expanded <a href="../subthemes/memory-hierarchy-and-persistence.html#explanation-isca-2026-program-004">Cerberus explanation</a> and <a href="../subthemes/memory-hierarchy-and-persistence.html#explanation-dac-2026-research676">CLUE-ECC explanation</a> link code boundaries to where faults occur.</p>
+<p>The expanded <a href="../subthemes/memory-hierarchy-and-persistence.html#explanation-isca-2026-program-004">Cerberus explanation</a> and <a href="../subthemes/memory-hierarchy-and-persistence.html#explanation-dac-2026-research676">CLUE-ECC explanation</a> link the boundaries of each code, meaning where its protection starts and ends, to where faults occur.</p>
 <p><strong>Be careful:</strong> their current evidence does not make those protections universal or independently reproduced. A code that protects one part of a transfer path does not protect errors introduced elsewhere.</p>
-<div class="rs-sh"><h2 class="rs-h2">Replication still needs independence and a decision rule</h2></div>
-<p>Running copies helps only if they fail independently and a sound rule decides between them.</p>
+<div class="rs-sh"><h2 class="rs-h2">Running copies helps only if they fail independently and a sound rule picks the answer</h2></div>
+<p>Running copies helps only if the copies fail independently. A sound rule must also decide between them.</p>
 <ul>
 <li>Running a calculation <strong>twice</strong> can detect a mismatch. But if both copies make the same error, they still agree.</li>
 <li><strong>Three copies with majority voting</strong> can hide one disagreeing output, under a suitable fault model.</li>
@@ -178,7 +178,7 @@
 </blockquote>
 <p>The reduction relies on independence and on the assumed voting behavior. It does not hold for one common event that corrupts all three.</p>
 <p><strong>Be careful:</strong> these are mathematical examples, not measured reliability estimates for this corpus.</p>
-<p>Fault-injection results should say where errors were introduced, and whether that matches the physical cause of interest. A fault overwritten before anyone sees it differs from one the protection corrected. Count these separately:</p>
+<p>Fault injection means adding errors on purpose to test a protection. Fault-injection results should say where errors were introduced.</p><p>They should also say whether that matches the physical cause being studied. A fault can be overwritten before it is ever used.</p><p>That is different from a fault that the protection corrected. Count these separately:</p>
 <ul>
 <li>silent corruption;</li>
 <li>detected failures;</li>
@@ -186,27 +186,27 @@
 <li>retries;</li>
 <li>incomplete jobs.</li>
 </ul>
-<div class="rs-sh"><h2 class="rs-h2">Security needs an adversary and a protected property</h2></div>
-<p>A security claim names who the attacker is and exactly what stays protected.</p>
-<p>A threat model states what an attacker can access, observe, alter and repeat, and which components are trusted. Blocking direct reads of secret values does not necessarily hide access timing or shared-resource behavior.</p>
+<div class="rs-sh"><h2 class="rs-h2">A security claim must name the attacker and exactly what stays protected</h2></div>
+<p>A security claim names who the attacker is. It also names exactly what stays protected.</p>
+<p>A threat model states what an attacker can access, observe, alter and repeat. It also states which components are trusted. Blocking direct reads of secret values does not always hide the timing of accesses or the behavior of shared resources.</p>
 <p>A <strong>side channel<span class="ck-gloss"> (a leak of secrets through power use, timing or other physical signs)</span></strong> is an observation outside the intended data interface that can reveal something about the protected computation.</p>
 <blockquote>
 <p><strong>Example (conceptual).</strong> Two secret-dependent operations return identical public output, but take different times.</p>
 <p>Whether that difference leaks anything useful depends on the observer. It depends on what they can measure, on noise and repeats, and on what else they know.</p>
 </blockquote>
-<p>Equal functional output alone does not settle confidentiality.</p>
+<p>Identical output alone does not show that the secret stays hidden.</p>
 <p>The <a href="../subthemes/side-channel-and-hardware-security.html">side-channel chapter</a> and <a href="../subthemes/hardware-and-system-security.html">hardware/system-security chapter</a> protect different boundaries under different attack assumptions. Their broad labels cannot show that a defense covers every observer or attack. Deeper source recovery and explicit threat-model comparison are still needed.</p>
-<p>Encryption, likewise, does not give every property at once. These are separate duties:</p>
+<p>Encryption also does not give every protection at once. These are separate tasks:</p>
 <ul>
 <li>hiding message contents;</li>
 <li>detecting unauthorized changes;</li>
-<li>preventing replay;</li>
+<li>preventing replay, meaning an attacker sending an old valid message again;</li>
 <li>hiding access patterns.</li>
 </ul>
-<p>A speed result for one encryption computation comes with its settings, its correctness conditions and its supported operations. Those must travel with it before it is applied elsewhere.</p>
-<div class="rs-sh"><h2 class="rs-h2">Protection costs belong in the completed-result denominator</h2></div>
-<p>Judge a protection by energy per acceptable result, including failures, not by cost per attempt.</p>
-<p>A protection can add metadata, checks, redundant runs, isolation or recovery work. Its normal-case overhead and its failure-case cost answer different questions. A low average recovery cost can hide rare long outages. A good fault-free benchmark says little about progress during repeated errors.</p>
+<p>A speed result for one encryption computation comes with its settings, its correctness conditions and its supported operations. Those conditions must be reported with the result before it is applied elsewhere.</p>
+<div class="rs-sh"><h2 class="rs-h2">A protection's cost should be counted per acceptable completed result</h2></div>
+<p>Judge a protection by the energy used per acceptable result, including failures. Do not judge it by the cost per attempt.</p>
+<p>A protection can add metadata (extra stored information about the data), checks, redundant runs, isolation or recovery work. Its extra cost in normal operation and its cost when failures happen answer different questions.</p><p>The average recovery cost can be low even when rare outages last a long time. A good result on a benchmark without faults says little about how much work gets done during repeated errors.</p>
 <blockquote>
 <p><strong>Worked example (simple repeat-until-success model, independent attempts).</strong></p>
 <ul>
@@ -215,9 +215,9 @@
 </ul>
 <p>The protected design costs more per attempt, yet less per acceptable result.</p>
 </blockquote>
-<p>Real systems need measured success conditions and retry policies. Silent corruption may hide when a retry is even needed.</p>
-<p>So reliability, security and efficiency must meet at one defined output requirement. Neither discarded work nor an undetected wrong answer should inflate useful throughput.</p>
-<div class="rs-sh"><h2 class="rs-h2">What each result can establish</h2></div>
+<p>Real systems need measured success conditions and retry policies. Silent corruption is a wrong result that no check notices. It may hide the fact that a retry is needed at all.</p>
+<p>So reliability, security and efficiency must all be judged against one defined output requirement. Throughput is the amount of useful work completed per unit of time. Discarded work should not increase the counted useful throughput. An undetected wrong answer should not increase it either.</p>
+<div class="rs-sh"><h2 class="rs-h2">Each reported observation supports a narrower claim than the one often drawn from it</h2></div>
 <p>Each reported observation supports a narrower claim than the one people often draw from it.</p>
 <table>
 <thead>
@@ -253,9 +253,9 @@
 </tr>
 </tbody>
 </table>
-<p>The <a href="verification-and-validation.html">verification theme</a> explains the shared evidence rules: checks are conditional, agreement may share mistakes, and a timeout is unresolved. The <a href="physical-design-and-manufacturing.html">physical-design theme</a> explains why power delivery and geometry can change the conditions a protection operates under.</p>
-<div class="rs-sh"><h2 class="rs-h2">Long-term hypotheses and disconfirming tests</h2></div>
-<p>Three readings are worth testing; each names what would weaken it.</p>
+<p>The <a href="verification-and-validation.html">verification theme</a> explains the shared evidence rules. Checks hold only under their conditions.</p><p>Two checks that agree may share the same mistakes. A check that times out has not given an answer.</p><p>The <a href="physical-design-and-manufacturing.html">physical-design theme</a> explains why power delivery and geometry can change the conditions a protection operates under.</p>
+<div class="rs-sh"><h2 class="rs-h2">Three long-term hypotheses, <i>and the tests that would weaken each</i></h2></div>
+<p>Three interpretations are worth testing. The table names what would weaken each one.</p>
 <table>
 <thead>
 <tr>
@@ -282,8 +282,8 @@
 </tr>
 </tbody>
 </table>
-<p>These are bounded interpretations, not demonstrated ISCA–DAC–ICCAD time trends. They still need comparable editions, workloads, fault populations, attacker capabilities, source depth and measurement boundaries.</p>
-<p><strong>Be careful:</strong> this expanded parent discussion does not complete individual-paper writing, source reconciliation, independent review, or scientific acceptance.</p>
+<p>These are limited interpretations. They are not demonstrated ISCA–DAC–ICCAD trends over time. They still need comparable editions, workloads, fault populations, attacker capabilities, source depth and measurement boundaries.</p>
+<p><strong>Be careful:</strong> this expanded overview discussion does not complete individual-paper writing, source reconciliation, independent review, or scientific acceptance.</p>
 <p class="rs-k">Subthemes and how to study them</p><div class="rs-sh"><h2 class="rs-h2">The subthemes in this theme, <i>and how to read them</i></h2></div>
 <p>Each link opens a subtheme page with its paper records. Explanatory depth varies from paper to paper.</p><p>Some papers have a long explanation of their own. Others have only a short note or an evidence card.</p><p>Every page still shows where in the source each fact came from, and which test conditions are still unknown.</p>
 <h3><a href="../subthemes/side-channel-and-hardware-security.html">Side channel and hardware security</a></h3>

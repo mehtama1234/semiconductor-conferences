@@ -37,46 +37,46 @@
 <p>This article explains the subject first. Then it links to the 59 papers on it in the selected research sample.</p>
 <p>A subtheme is a group of closely related technical problems. A mechanism is the specific change that a paper proposes. The explanation below describes the subject. The linked paper records say what evidence each paper has.</p>
 <p><a href="../guide/reading-guide-v1.html">Definitions used in the paper records</a></p>
-<div class="rs-sh"><h2 class="rs-h2">Chip design is a long chain of choices that software helps make</h2></div>
-<p>A designer states what a circuit must do and which limits it must meet. Here, <strong>electronic design automation (EDA<span class="ck-gloss"> (electronic design automation: the software that designs and checks chips)</span>)</strong> is the software that turns it into a circuit, then a physical layout.</p>
-<p>There are many choices along the way:</p>
+<div class="rs-sh"><h2 class="rs-h2">Chip design is a long series of choices, <i>and software helps make them</i></h2></div>
+<p>A designer states what a circuit must do and which limits it must meet. Here, <strong>electronic design automation (EDA<span class="ck-gloss"> (electronic design automation: the software that designs and checks chips)</span>)</strong> is the software that turns that statement into a circuit, and then into a physical layout.</p><p>A <strong>layout</strong> is the exact shape and position of every part on the chip.</p>
+<p>The software makes many choices along the way:</p>
 <ol>
 <li>how to represent the logic;</li>
 <li>which circuit elements to use;</li>
 <li>where to place them;</li>
 <li>how to connect them.</li>
 </ol>
-<p>Each choice can affect correctness, area, timing and power.</p>
-<div class="rs-sh"><h2 class="rs-h2">A learned model can propose or predict, <i>and these are different jobs</i></h2></div>
-<p>A learned model uses patterns in past examples or evaluations to suggest a new choice.</p>
+<p>Each choice can affect whether the circuit is correct. It can affect how much chip area the circuit uses. It can affect its timing, which means whether its signals arrive in time. It can also affect how much power it uses.</p>
+<div class="rs-sh"><h2 class="rs-h2">A learned model can propose a choice or predict a result, <i>and these are different jobs</i></h2></div>
+<p>A learned model is a program that finds patterns in past examples or past evaluations. It uses those patterns to suggest a new choice.</p>
 <ul>
-<li>A <strong>language model</strong> may write hardware-description code, or change a design program.</li>
-<li>A <strong>predictor</strong> may guess which candidate is worth an expensive evaluation.</li>
+<li>A <strong>language model</strong> is a learned model trained on text. It may write hardware-description code, which is text that describes a circuit. It may also change a design program.</li>
+<li>A <strong>predictor</strong> may guess which candidate design is worth an expensive evaluation.</li>
 </ul>
-<p>Writing code does not show that the code meets the specification. Predicting a good timing score does not show that the built circuit meets timing.</p>
-<div class="rs-sh"><h2 class="rs-h2">Each check answers a different question, <i>so record which one failed</i></h2></div>
+<p>The <strong>specification</strong> is the written statement of what the circuit must do. Writing code does not show that the code meets the specification. Predicting a good timing score does not show that the built circuit meets timing.</p>
+<div class="rs-sh"><h2 class="rs-h2">Each check answers a different question, <i>so record which check failed</i></h2></div>
 <ul>
-<li><strong>Synthesis</strong> turns a behavioral or logical description into circuit elements.</li>
-<li><strong>Simulation</strong> runs a model on selected inputs.</li>
-<li><strong>Formal verification</strong> checks a stated property mathematically, within a defined model.</li>
+<li><strong>Synthesis</strong> turns a description of what the circuit does, or of its logic, into circuit elements.</li>
+<li><strong>Simulation</strong> runs a model of the circuit on selected inputs.</li>
+<li><strong>Formal verification</strong> uses mathematics to check that a stated property holds, within a defined model.</li>
 </ul>
-<p>A design method should record which check rejected a candidate, what it reported, and how that changed the next attempt. A weak test can accept a wrong design and make the search look successful.</p>
-<div class="rs-sh"><h2 class="rs-h2">A fair test counts every model call, <i>check and retry</i></h2></div>
+<p>A design method should record which check rejected a candidate. It should record what that check reported. It should also record how the report changed the next attempt. A weak test can accept a wrong design. The search then looks successful when it is not.</p>
+<div class="rs-sh"><h2 class="rs-h2">A fair test counts every model call, <i>every check and every retry</i></h2></div>
 <ol>
-<li>Give competing methods the same design tasks.</li>
-<li>Count the whole time and computing budget: model calls, training, checking and retries.</li>
-<li>Report valid completed designs and their measured quality.</li>
+<li>Give the competing methods the same design tasks.</li>
+<li>Count the whole time and computing budget. This includes model calls, training, checking and retries.</li>
+<li>Report how many valid designs were completed, and their measured quality.</li>
 <li>Test on new circuits that were not used to tune the method.</li>
 </ol>
-<p>The long-term question: can better choices be made with less total engineering and evaluation effort, while keeping the design correct?</p>
-<div class="rs-sh"><h2 class="rs-h2">Separate proposing a design from establishing its properties</h2></div>
-<p>What a model outputs is a proposal; only a check turns it into a result.</p>
-<p>A learned model can produce four kinds of output, each with a different meaning:</p>
+<p>The long-term question is this: can better choices be made with less total engineering and evaluation effort, while the design stays correct?</p>
+<div class="rs-sh"><h2 class="rs-h2">A model's proposal is not proof that the design has the required properties</h2></div>
+<p>What a model outputs is only a proposal. Only a check turns it into a result.</p>
+<p>A learned model can produce four kinds of output. Each kind means something different:</p>
 <table>
 <thead>
 <tr>
 <th>Model output</th>
-<th>What it really is</th>
+<th>What it actually is</th>
 </tr>
 </thead>
 <tbody>
@@ -98,19 +98,19 @@
 </tr>
 </tbody>
 </table>
-<p>None becomes a validated result just because the model sounds confident.</p>
+<p>None of them becomes a validated result because the model states it with confidence.</p>
 <blockquote>
-<p><strong>Worked example.</strong> A task asks for a four-bit counter that returns to zero after fifteen and resets when asked. Generated code might:</p>
+<p><strong>Worked example.</strong> A task asks for a four-bit counter that returns to zero after fifteen and resets when asked. A counter is a circuit that holds a number and increases it step by step. Generated code might:</p>
 <ul>
-<li>compile, but ignore reset;</li>
-<li>count correctly in a short simulation, but mishandle simultaneous inputs;</li>
-<li>behave correctly, but exceed an area limit.</li>
+<li>compile, which means the tools accept and translate it, but ignore the reset request;</li>
+<li>count correctly in a short simulation, but handle inputs that arrive at the same time wrongly;</li>
+<li>behave correctly, but use more chip area than the limit allows.</li>
 </ul>
-<p>Syntax, behavior and physical limits are separate conditions for acceptance.</p>
+<p>Correct syntax means the code follows the rules of its language. Correct syntax, correct behavior and staying within physical limits are separate conditions. A design must meet each of them to be accepted.</p>
 </blockquote>
-<p><strong>Be careful:</strong> the calculations and examples here are explanatory constructions, not paper results. This theme links recorded proposals without upgrading their evidence. Several linked branches still have only description-level sources and shallow treatments; those limits stay part of the reading path.</p>
-<div class="rs-sh"><h2 class="rs-h2">Identify the learned decision before comparing methods</h2></div>
-<p>Name the job the model does first, because each job needs its own check.</p>
+<p><strong>Be careful:</strong> the calculations and examples here were made up to explain the ideas. They are not results from the papers.</p><p>This theme links to recorded proposals. It does not treat their evidence as stronger than it is.</p><p>Several linked groups of papers still have only description-level sources and brief explanations. Those limits remain part of what a reader must take into account.</p>
+<div class="rs-sh"><h2 class="rs-h2">Name the job the learned model does before comparing methods</h2></div>
+<p>First name the job the model does. Each job needs its own check.</p>
 <table>
 <thead>
 <tr>
@@ -137,44 +137,44 @@
 </tr>
 <tr>
 <td>Proof assistant</td>
-<td>A candidate lemma or proof step</td>
+<td>A candidate lemma (a smaller statement used inside a proof) or proof step</td>
 <td>Validity under the actual formal model and assumptions</td>
 </tr>
 </tbody>
 </table>
-<p>This stops unrelated accuracy scores from looking comparable. A predictor with lower average error and a generator with more valid outputs do not improve the same quantity. Their effects can meet in one design process, but only with compatible inputs, checks and cost accounting.</p>
-<p>The <a href="../subthemes/learned-eda-and-optimization.html">learned EDA chapter</a> applies this split across electrical prediction, inverse design, algorithm selection and proof suggestions.</p>
-<p><strong>Be careful:</strong> its recorded proposals raise questions worth investigating. They are not a shared, experimentally established improvement.</p>
-<div class="rs-sh"><h2 class="rs-h2">Feedback is useful only when the checker observes the requirement</h2></div>
-<p>Feedback helps only if the check actually looks at the property that matters.</p>
-<p>A generated candidate is checked, and the result shapes the next attempt. Feedback can report:</p>
+<p>Naming the job keeps readers from comparing accuracy scores that measure unrelated things. A predictor with lower average error and a generator with more valid outputs do not improve the same quantity.</p><p>Both can be used in one design process. Their effects can be combined there only if their inputs, checks and cost accounting are compatible.</p>
+<p>The <a href="../subthemes/learned-eda-and-optimization.html">learned EDA chapter</a> uses this separation of jobs for predicting electrical properties, for inverse design, for choosing which algorithm to run and for suggesting proof steps. Inverse design means starting from a wanted result and working out a design that gives it.</p>
+<p><strong>Be careful:</strong> its recorded proposals raise questions worth investigating. They do not show a common improvement that experiments have established.</p>
+<div class="rs-sh"><h2 class="rs-h2">Feedback is useful only when the check examines the requirement</h2></div>
+<p>Feedback helps only if the check examines the property that matters.</p>
+<p>A generated candidate is checked. The check result is then used to make the next attempt. Feedback can report:</p>
 <ul>
 <li>invalid syntax;</li>
 <li>a failed functional test;</li>
 <li>a timing violation;</li>
-<li>a physical rule violation.</li>
+<li>a violation of a physical layout rule.</li>
 </ul>
-<p>These are not interchangeable error messages. A useful repair fixes the cause while keeping properties that already held.</p>
+<p>These error messages mean different things. One cannot stand in for another. A useful repair fixes the cause of the error. It also keeps the properties that were already correct.</p>
 <blockquote>
 <p><strong>Worked example (illustrative layout rule: spacing must be at least four units).</strong></p>
 <ul>
 <li>Moving a wire raises one spacing from three units to the required four.</li>
-<li>The same move cuts another spacing from five to three.</li>
-<li>One violation disappears; another appears. Counting the first repair as "done" hides the new problem.</li>
+<li>The same move reduces another spacing from five to three.</li>
+<li>One violation is removed. Another violation is created. If the first repair is counted as "done", the new violation goes unreported.</li>
 </ul>
-<p>Connectivity and circuit behavior need their own checks too.</p>
+<p>The wire connections and the circuit's behavior also need their own checks.</p>
 </blockquote>
-<p><a href="../subthemes/llm-assisted-design-flows.html#paper-dac-2026-research2145">Drcagent's captured record</a> raises this through rule-informed repair. Its current explanation does not establish full closure, transfer to other processes, or final layout quality. The <a href="../subthemes/llm-assisted-design-flows.html#generated-code-needs-several-kinds-of-checking">Verilog-generation discussion</a> likewise separates accepted text, simulated behavior, finished synthesis and hardware quality.</p>
-<p>Feedback also changes which candidates survive. Optimizing again and again against one visible test can exploit gaps in that test. So:</p>
+<p><a href="../subthemes/llm-assisted-design-flows.html#paper-dac-2026-research2145">Drcagent's captured record</a> raises this issue. Its method repairs layouts using information about the layout rules.</p><p>Its current explanation does not show full closure, which means removing every violation. It does not show that the method works for other processes.</p><p>It does not show the final layout quality. Verilog is a hardware-description language.</p><p>The <a href="../subthemes/llm-assisted-design-flows.html#generated-code-needs-several-kinds-of-checking">Verilog-generation discussion</a> also keeps these things separate: text the tools accept, behavior in simulation, completed synthesis and hardware quality.</p>
+<p>Feedback also changes which candidates are kept. A method may be improved again and again against one test that it can see. It can then produce designs that pass that test only because the test misses some cases. So the evaluation should:</p>
 <ol>
-<li>hold back independently designed checks;</li>
-<li>try unfamiliar requirements.</li>
+<li>hold back checks that were designed independently;</li>
+<li>try requirements the method has not seen before.</li>
 </ol>
-<p>Passing the same tests that guided every edit is useful, but weaker than independent confirmation of the intended behavior.</p>
-<div class="rs-sh"><h2 class="rs-h2">Hard constraints must not disappear inside a reward</h2></div>
-<p>A requirement that must hold has to reject a candidate outright, not just lower its score.</p>
-<p>A search can give promising candidates a numerical <strong>reward</strong>. If invalid behavior only gets a small penalty, an attractive score elsewhere can outweigh it.</p><p>When correctness is required, a faster wrong circuit is no substitute for a slower correct one. The process must reject invalid candidates, or keep them marked unresolved.</p>
-<p>Power, performance and area also trade off against each other.</p>
+<p>Passing the same tests that guided every edit is useful. It is weaker evidence than an independent check of the intended behavior.</p>
+<div class="rs-sh"><h2 class="rs-h2">A requirement that must hold should reject a candidate, <i>not only lower its score</i></h2></div>
+<p>If a requirement must hold, a candidate that breaks it has to be rejected. Lowering its score is not enough.</p>
+<p>A search can give promising candidates a <strong>reward</strong>, which is a number that says how good the candidate looks. Suppose wrong behavior lowers the reward only a little.</p><p>Then a high score on another measure can still make the total reward high. When correctness is required, a faster circuit that is wrong cannot be used in place of a slower circuit that is correct.</p><p>The process must reject invalid candidates, or keep them marked as not yet resolved.</p>
+<p>Power, performance and area also trade off against each other. Improving one can make another worse.</p>
 <blockquote>
 <p><strong>Worked example.</strong></p>
 <table>
@@ -200,40 +200,40 @@
 </table>
 <ul>
 <li>Neither is better on both measures.</li>
-<li>If delay must be at most 10, only B is feasible of the two.</li>
+<li>If delay must be at most 10, only B of the two meets the limit, so only B is feasible.</li>
 </ul>
 </blockquote>
-<p>A <strong>Pareto<span class="ck-gloss"> (Pareto front: the designs that no other design beats on every cost at once)</span> comparison</strong> lists the trade-offs among the candidates evaluated. It does not set the user's constraints, or prove that no better design exists.</p>
-<p><a href="../subthemes/llm-assisted-design-flows.html#paper-dac-2026-research865">Paretopilot's recorded proposal</a> guides high-level synthesis choices. Its current source conditions do not show a universally better search. Compare feasible outcomes with the same objectives, evaluated inputs and full budget, not a favorable summary of the candidates.</p>
-<div class="rs-sh"><h2 class="rs-h2">Prediction quality must survive selection and transfer</h2></div>
-<p>A predictor must be tested on the kind of new design it will meet, and on the winners it picks.</p>
-<p>A model trained on one circuit family can exploit similarities within that family. Testing close variants shows it can fill gaps inside that family. It says little about a new topology, technology or operating condition. So state which changes the evaluation actually tests.</p>
-<p>The split between training and test data must match the claimed transfer:</p>
+<p>A <strong>Pareto<span class="ck-gloss"> (Pareto front: the designs that no other design beats on every cost at once)</span> comparison</strong> shows the trade-offs among the candidates that were evaluated. It does not decide the user's limits. It does not prove that no better design exists.</p>
+<p>High-level synthesis turns a description written in a programming language into a circuit design. <a href="../subthemes/llm-assisted-design-flows.html#paper-dac-2026-research865">Paretopilot's recorded proposal</a> guides the choices made in high-level synthesis. The conditions in its current source do not show that its search is better in every case.</p><p>Compare designs that meet the limits, using the same goals, the same evaluated inputs and the full budget. Do not compare a summary that shows only the favorable candidates.</p>
+<div class="rs-sh"><h2 class="rs-h2">A predictor must stay accurate on new designs and on the candidates it selects</h2></div>
+<p>A predictor must be tested on the kind of new design it will be used on. It must also be tested on the winning candidates it picks.</p>
+<p>A model trained on one family of similar circuits can rely on features those circuits share. Testing it on close variants shows that it can predict designs that lie between its examples inside that family.</p><p>That test says little about a new topology, which is a different way of connecting the parts. It also says little about a new technology or a new operating condition.</p><p>So state which changes the evaluation actually tests.</p>
+<p>The training data is used to build the model. The test data is used to measure it. The way the data is divided between these sets must match the claim about which new designs the model works on:</p>
 <ul>
 <li>Putting near-duplicate variants in both sets makes the test easier than real use on a new design.</li>
-<li>A deliberately harder split answers a different question. Do not compare it silently with an easier one.</li>
+<li>A deliberately harder split answers a different question. Do not compare it with an easier split without saying so.</li>
 </ul>
-<p>Search also picks out unusual predictions. A candidate predicted to have very low delay may owe part of that to an optimistic error.</p><p>Accurate predictions on random candidates do not show accurate ranking of the chosen winners. Re-check winners with a more trustworthy method, and record when their ranking or feasibility changes.</p>
-<p>The <a href="design-methodology-and-tooling.html">tooling theme</a> explains why a small delay error near a limit can change acceptance. Learned prediction belongs inside that decision accounting, with exact fallback and rejected candidates, not replaced by one average-error score.</p>
-<div class="rs-sh"><h2 class="rs-h2">Retrieval and multiple roles do not create independent evidence</h2></div>
+<p>A search also selects candidates whose predictions are unusual. A candidate predicted to have very low delay may look that good partly because the prediction error is in its favor.</p><p>Accurate predictions on randomly chosen candidates do not show that the chosen winners are ranked accurately. Re-check the winners with a more trustworthy method.</p><p>Record when their ranking changes, or when they stop being feasible.</p>
+<p>The <a href="design-methodology-and-tooling.html">tooling theme</a> explains why a small error in predicted delay, close to a limit, can change whether a design is accepted. Learned prediction should be judged as part of that record of decisions.</p><p>That record includes falling back to exact calculation, and it includes the rejected candidates. One average-error score cannot replace that record.</p>
+<div class="rs-sh"><h2 class="rs-h2">Retrieval and multiple model roles do not create independent evidence</h2></div>
 <p>Several model roles that share the same sources can share the same mistake.</p>
-<p><strong>Retrieval</strong> gives a model selected reference material. It can make rules or examples available. But the references may be incomplete, out of date for the target, or wrongly applied. Record:</p>
+<p><strong>Retrieval</strong> means looking up selected reference material and giving it to the model. It can make rules or examples available. But the references may be incomplete. They may be out of date for the target. They may also be applied wrongly. So record:</p>
 <ul>
 <li>what was retrieved;</li>
 <li>which version applies;</li>
-<li>whether the evaluation supplied task-specific help that a new deployment would have to recreate.</li>
+<li>whether the evaluation gave help specific to the task, which a new use of the method would have to provide again.</li>
 </ul>
-<p>Splitting work among named model roles can organize generation, criticism and repair. It does not make their judgments independent if they share a mistaken reference, checker or assumption. A second fluent explanation of the same candidate is not a separate functional or physical check.</p>
-<p>The <a href="verification-and-validation.html">verification theme</a> sets the boundary:</p>
+<p>Work can be split among named model roles that generate, criticize and repair. That does not make their judgments independent if they share a mistaken reference, checker or assumption.</p><p>A second well-written explanation of the same candidate is not a separate check of its function or of its physical properties.</p>
+<p>The <a href="verification-and-validation.html">verification theme</a> states these limits:</p>
 <ul>
-<li>disagreement needs diagnosis;</li>
-<li>agreement can share a common error;</li>
-<li>a proof depends on its model and assumptions.</li>
+<li>when checks disagree, the cause must be found;</li>
+<li>when checks agree, they can still share the same error;</li>
+<li>a proof holds only for its model and its assumptions.</li>
 </ul>
-<p>For <a href="../subthemes/learned-eda-and-optimization.html#paper-dac-2026-research523">Legend's learned lemma proposal</a>, a suggested statement must be proved before it supports a proof.</p>
+<p>For <a href="../subthemes/learned-eda-and-optimization.html#paper-dac-2026-research523">Legend's learned lemma proposal</a>, a suggested statement must itself be proved before it can be used in a proof.</p>
 <p><strong>Be careful:</strong> the captured record does not independently establish the method's soundness or success rate.</p>
-<div class="rs-sh"><h2 class="rs-h2">Count accepted designs and the effort needed to obtain them</h2></div>
-<p>Report how many attempts end as accepted designs, and everything spent to get there.</p>
+<div class="rs-sh"><h2 class="rs-h2">Count the accepted designs and all the effort spent to get them</h2></div>
+<p>Report how many attempts end as accepted designs. Also report everything that was spent to get them.</p>
 <blockquote>
 <p><strong>Worked example.</strong> 100 generated candidates:</p>
 <table>
@@ -260,7 +260,7 @@
 </table>
 <p>Final acceptance is 20% of attempts, not 80%.</p>
 </blockquote>
-<p>Reporting only the survivors hides where the work went, and which stage is still the bottleneck.</p>
+<p>If only the designs that passed are reported, the reader cannot see where the work was spent. The reader also cannot see which stage still limits how many designs are accepted.</p>
 <p>Total cost includes:</p>
 <ul>
 <li>preparing data and references;</li>
@@ -268,10 +268,10 @@
 <li>model calls and tool runs;</li>
 <li>retries and human investigation.</li>
 </ul>
-<p>A one-second model call followed by a 100-second physical evaluation is not a one-second attempt. Running in parallel changes elapsed time and resource use in different ways.</p>
-<p>Repeated use can spread the preparation cost, but only while the prepared model and references still apply. Record how many new tasks share that cost, what breaks reuse, and what happens when a tool or process changes.</p><p>A reusable method is stronger evidence than a hand-repaired demonstration, but it still needs stated limits.</p>
-<div class="rs-sh"><h2 class="rs-h2">Long-term hypotheses to test rather than assume</h2></div>
-<p>Three readings are worth testing; each names what would weaken it.</p>
+<p>A one-second model call followed by a 100-second physical evaluation is not a one-second attempt. Running steps in parallel, which means at the same time, changes elapsed time and resource use in different ways.</p>
+<p>If the method is used many times, the preparation cost is divided among more tasks. This holds only while the prepared model and references still apply.</p><p>Record how many new tasks share that cost. Record what stops the method from being reused.</p><p>Record what happens when a tool or process changes. A method that can be reused is stronger evidence than a demonstration that people repaired by hand.</p><p>It still needs stated limits.</p>
+<div class="rs-sh"><h2 class="rs-h2">Three long-term ideas to test, <i>not to assume</i></h2></div>
+<p>Three possible interpretations are worth testing. For each one, the table says what result would weaken it.</p>
 <table>
 <thead>
 <tr>
@@ -282,23 +282,23 @@
 </thead>
 <tbody>
 <tr>
-<td>Learned guidance helps most when it cuts expensive evaluations while keeping final acceptance</td>
-<td>Compare with non-learned search, at equal checking and preparation budgets</td>
-<td>Saved evaluations are offset by data generation, rejected candidates, or lower valid-output quality</td>
+<td>Learned guidance helps most when it reduces expensive evaluations while keeping final acceptance</td>
+<td>Compare with search that uses no learned model, at equal checking and preparation budgets</td>
+<td>The evaluations saved are cancelled out by the cost of making data, by rejected candidates, or by lower quality of the valid outputs</td>
 </tr>
 <tr>
-<td>Structured feedback improves transfer more than extra unconstrained generation</td>
-<td>Remove or change feedback parts, keeping model access, tools and compute</td>
-<td>Gains come from stronger checkers or privileged task examples, not better use of feedback</td>
+<td>Structured feedback helps the method work on new tasks more than extra generation without limits does</td>
+<td>Remove or change parts of the feedback, while keeping model access, tools and computing power the same</td>
+<td>The gains come from stronger checkers or from task examples that a real user would not have, not from better use of feedback</td>
 </tr>
 <tr>
-<td>Trustworthy automation needs clear boundaries between proposing, checking and accepting</td>
-<td>An independent user replays it with the same declared requirements and tools</td>
+<td>Trustworthy automation needs clear separation between proposing, checking and accepting</td>
+<td>An independent user runs it again with the same declared requirements and tools</td>
 <td>Acceptance still depends on hidden intervention, or a checker misses the claimed property</td>
 </tr>
 </tbody>
 </table>
-<p>These are bounded interpretations, not measured ISCA–DAC–ICCAD growth trends or evidence of autonomous design closure. Comparable editions, tasks, data access, budgets and review standards are still needed.</p>
+<p>These are interpretations with stated limits. They are not measured ISCA–DAC–ICCAD growth trends.</p><p>They are not evidence that a design can be brought to meet all its requirements without human help (autonomous design closure). Comparable conference editions, tasks, data access, budgets and review standards are still needed.</p>
 <p><strong>Be careful:</strong> this overview is not the end of the work. The paper write-ups below, the search for full sources, the label clean-up and independent review are still open.</p>
 <p class="rs-k">Subthemes and how to study them</p><div class="rs-sh"><h2 class="rs-h2">The subthemes in this theme, <i>and how to read them</i></h2></div>
 <p>Each link opens a subtheme page with its paper records. Explanatory depth varies from paper to paper.</p><p>Some papers have a long explanation of their own. Others have only a short note or an evidence card.</p><p>Every page still shows where in the source each fact came from, and which test conditions are still unknown.</p>
