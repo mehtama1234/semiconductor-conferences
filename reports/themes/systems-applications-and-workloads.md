@@ -6,42 +6,42 @@ A subtheme is a group of closely related technical problems. A mechanism is the 
 
 [Definitions used in the paper records](../reading-guide-v1.md)
 
-## Start from the work a user needs done
+## A system is judged by the work it must do and the limits it runs under
 
 A **workload** is the work asked of a system: its operations, input sizes, arrival times and required output quality.
 
-A deployment adds limits such as memory size, battery energy, network access or response deadlines. The same algorithm can face very different limits when requests arrive together, or inputs change over time.
+A **deployment** is the actual place and setup where a system runs. A deployment adds limits. These limits include memory size, battery energy, network access and response deadlines. An **algorithm** is a fixed series of steps for a calculation. The same algorithm can face very different limits when requests arrive together. It can also face very different limits when its inputs change over time.
 
-## Average speed hides the slow requests that miss deadlines
+## An average speed does not show the slow requests that miss deadlines
 
-Requests compete for processors, memory and communication paths. A request may wait even when its own computation is short.
+A **request** is one piece of work that a user or a program asks the system to do. Requests share processors, memory and communication paths. When a part is busy with one request, another request must wait for it. So a request may wait even when its own computation is short.
 
 - **Throughput** is work completed per unit of time.
 - **Response latency** is the time one request takes.
-- **Tail latency** describes the unusually slow requests. It matters when deadlines apply.
+- **Tail latency** is the time taken by the unusually slow requests. It matters when deadlines apply, because a slow request can miss its deadline.
 
-Batching can raise throughput while making each request wait longer.
+**Batching** means collecting several requests and processing them together. Batching can raise throughput. It can also make each request wait longer.
 
 ## The subthemes differ in where the system runs and what limits it
 
-- **Edge** systems run near the data or the users, often short of power or memory.
-- **Cloud** systems share remote resources.
-- **Distributed** systems coordinate work across machines.
-- **Application-specific** systems use the structure of fields such as robotics, sensing or scientific computing.
+- **Edge** systems run near the data or the users. They often have little power or memory.
+- **Cloud** systems run on remote computers that many users share.
+- **Distributed** systems split work across several machines and coordinate it.
+- **Application-specific** systems are built around the known structure of the work in one field, such as robotics, sensing or scientific computing.
 
-The workload decides which resource is the limit, and which output errors are acceptable.
+The workload decides which resource limits the system. It also decides which output errors are acceptable.
 
-## A fair test states the demand and checks targets as it changes
+## A fair test states the expected demand and checks the targets as demand changes
 
-1. Specify request patterns, concurrency, input sizes, quality targets, hardware and network conditions.
-2. Include scheduling, loading, communication and recovery costs.
+1. State the request patterns and the **concurrency** (how many requests are active at the same time). Also state the input sizes, the quality targets, the hardware and the network conditions.
+2. Count the costs of scheduling, loading, communication and recovery.
 3. Measure whether the service meets its target as demand changes.
 
-All selected records in this theme come from DAC. So they cannot show a three-conference pattern by themselves.
+All selected records in this theme come from DAC. So these records alone cannot show a pattern across the three conferences.
 
-## Follow a request from arrival to a usable result
+## A request passes through several stages before its result can be used
 
-A request spends time in several stages, so speeding up one stage speeds up the whole far less.
+A request spends time in several stages. Speeding up one stage cuts only that stage's time. So the total time falls by much less.
 
 A request:
 
@@ -51,7 +51,7 @@ A request:
 4. runs its computation;
 5. produces an output.
 
-Some applications need one more step. A robot must apply the command. A database must make an update recoverable. A user must receive the answer over a network. Measuring only the arithmetic leaves out part of what the application needs done.
+Some applications need one more step. A robot must carry out the command. A database must store an update so that it can be recovered after a failure. A user must receive the answer over a network. Measuring only the arithmetic leaves out part of the work the application needs done.
 
 > **Worked example (illustrative fixed wait)**. A request waits 20 milliseconds, transfers data for 10, computes for 30 and returns its result in 5.
 >
@@ -59,17 +59,17 @@ Some applications need one more step. A robot must apply the command. A database
 > - Make computation three times faster: 20 + 10 + 10 + 5 = **45 milliseconds**.
 > - That is about **1.44×** faster overall, not 3×.
 
-Queueing may also change once service gets faster. So this is a teaching example, not a prediction under any load.
+**Queueing** is waiting in line for a resource. The amount of queueing may also change once service gets faster. So this is a teaching example. It does not predict the time under any particular amount of demand.
 
-**Be careful:** this theme's coded records are all DAC records. Links below to ISCA-backed explanations in neighboring themes give cross-theme context. They do not turn the sample into a balanced three-conference comparison. Numerical examples not marked as paper results are teaching calculations.
+**Be careful:** this theme's coded records are all DAC records. Some links below go to explanations in related themes that are based on ISCA papers. Those links give context from other themes. They do not make the sample a balanced comparison of the three conferences. Numerical examples that are not marked as paper results are teaching calculations.
 
-## Define the unit of useful work
+## Every rate must say which unit of useful work it counts
 
-Requests differ in size, so every rate must say what it counts.
+Requests differ in size. So every rate must say what it counts.
 
-Requests are not equal units:
+Requests are not equal units. A **language model** is a program that reads and writes text. The text given to it is called the **prompt**. A **token** is a short piece of text, such as a word or part of a word.
 
-- One language-model request may have a short prompt and a long answer; another the reverse.
+- One language-model request may have a short prompt and a long answer. Another may have a long prompt and a short answer.
 - One image may need different processing from another.
 
 So two queues of ten requests each can hold very different amounts of work.
@@ -82,11 +82,11 @@ A rate must name its unit. Possible units include:
 - processed frames per second;
 - successfully completed tasks.
 
-None can stand in for another without the workload and a conversion rule. Even equal output counts can hide unequal output quality.
+One of these units cannot replace another unless the workload and a conversion rule are known. Systems can produce the same number of outputs and still differ in output quality.
 
-Here, **offline processing** starts with all the work available. It usually aims for the shortest total completion time. **Online service** also faces arrival times, waiting and response limits. A fast offline batch does not show good online service when requests arrive irregularly or need different amounts of work.
+Here, **offline processing** starts with all the work already available. It usually aims for the shortest total completion time. **Online service** receives requests over time. So it must also deal with arrival times, waiting and response limits. A fast offline batch does not show good online service when requests arrive irregularly. It also does not show good online service when requests need different amounts of work.
 
-## Throughput and response time can move in opposite directions
+## Higher throughput can come with longer response times
 
 Finishing more requests per second can still make each request wait longer.
 
@@ -96,76 +96,76 @@ Finishing more requests per second can still make each request wait longer.
 > - But a request that starts with the batch waits **40 milliseconds** for its result.
 > - That is before counting the wait for the batch to form.
 >
-> The reciprocal rate is not its response time.
+> The reciprocal rate (one divided by the rate) is not its response time.
 
-A larger batch can make hardware more efficient, by sharing setup or reusing weights. It can also:
+A larger batch can make hardware more efficient. It can do this by sharing setup work across requests. It can also do this by reusing **weights** (the stored numbers a model uses in its calculations). A larger batch can also:
 
 - need more memory;
-- delay admission;
+- delay **admission** (the moment a request is accepted for processing);
 - lengthen the time until any one request finishes.
 
-So report both completed work and the spread of request times.
+So a report should give both the amount of completed work and the spread of request times.
 
-Two neighboring records show this:
+Two records in related chapters show this:
 
-- The memory chapter's [lossless-weight-compression explanation](../observed-subthemes/memory-hierarchy-and-persistence.md#explanation-isca-2026-program-008) keeps a manuscript case where throughput improves while median time per output token rises.
-- The [robotics discussion of ActionFlow](../observed-subthemes/robotics-and-edge-ai.md#pipelining-throughput-is-not-a-timestamp) separates a frame rate from an observation-to-command timestamp. It also keeps a timing-unit discrepancy in the source.
+- The memory chapter's [lossless-weight-compression explanation](../observed-subthemes/memory-hierarchy-and-persistence.md#explanation-isca-2026-program-008) records a case from the manuscript. In that case throughput improves while the median time per output token rises. The **median** is the middle value when all values are sorted.
+- The [robotics discussion of ActionFlow](../observed-subthemes/robotics-and-edge-ai.md#pipelining-throughput-is-not-a-timestamp) separates a frame rate (frames processed per second) from an observation-to-command timestamp (the recorded time from an observation to the command based on it). It also records a discrepancy in the timing units used in the source.
 
-**Be careful:** these records set a shared measurement duty. They are not a directly comparable speed ranking.
+**Be careful:** these records show what every measurement in this area should report. Their results cannot be compared directly as a speed ranking.
 
-## A deadline claim needs a population and a failure rule
+## A deadline target must say which requests count and what counts as a miss
 
 A service target means something only if it says which requests count and what counts as missing it.
 
-A **service-level objective** sets a target for a defined group. For example: at least 99% of admitted requests finish within 100 milliseconds. It should state whether these count:
+A **service-level objective** is a target for a defined group of requests. For example: at least 99% of admitted requests finish within 100 milliseconds. The objective should state whether these requests count:
 
 - rejected requests;
 - cancelled requests;
 - retries;
 - requests still unfinished when measurement ends.
 
-Leaving out difficult work can improve reported latency without improving the service.
+Leaving out difficult work can improve the reported latency. The service itself does not improve.
 
 > **Worked example.** 980 of 1,000 admitted requests finish within the target.
 >
 > - Attainment: 980 ÷ 1,000 = **98%**.
 > - That fails the illustrative 99% requirement, even if the average response is fast.
 
-Reporting only completed requests can hide those still waiting. A percentile also needs a documented calculation and enough observations. A short run cannot show behavior over every future burst.
+A report that counts only completed requests leaves out the requests that are still waiting. A **percentile** is the value below which a stated share of the measurements falls. A percentile also needs a documented calculation and enough observations. A short measurement run cannot show how the system behaves in every future **burst** (a short period when many requests arrive at once).
 
-The manuscript-backed [eLLM discussion](../observed-subthemes/datacenter-and-cloud-systems.md#ellm-let-temporary-activations-and-saved-attention-data-share-capacity) records how its latency thresholds and goodput are defined. Its **goodput** (useful completed work) uses one particular attainment rule, not a universal definition. The same discussion keeps online service apart from offline decode and total-throughput results.
+The [eLLM discussion](../observed-subthemes/datacenter-and-cloud-systems.md#ellm-let-temporary-activations-and-saved-attention-data-share-capacity) is based on the paper's manuscript. It records how the paper defines its latency thresholds and its goodput. Its **goodput** (useful completed work) uses one particular rule for deciding when a request meets its target. That rule is not a universal definition. The same discussion keeps online service results separate from offline decode results and total-throughput results. **Decode** is the stage in which a language model produces its output tokens one at a time.
 
-## Load changes the value of an optimization
+## The benefit of a speed-up depends on how much demand the system faces
 
-When requests arrive faster than the server can handle, no speed-up elsewhere stops the queue growing.
+When requests arrive faster than the server can handle them, the queue keeps growing. A speed-up in another part of the system does not stop this.
 
 > **Worked example.** A server can sustain 100 equal requests per second. Requests keep arriving at 110 per second.
 >
 > - Once the server is at capacity, waiting work grows by about 110 − 100 = **10 requests per second**. This assumes no rejection or cancellation.
 > - A tenfold faster routing decision cannot fix this, if routing was not the limiting work.
 
-Average arrivals below capacity still allow temporary queues.
+Temporary queues can still form when the average arrival rate is below capacity.
 
 > **Worked example.** 100 requests arrive together. Each takes 10 milliseconds on a server that handles one at a time.
 >
 > - Completion times range from **10** to 100 × 10 = **1,000 milliseconds**.
 > - The same 100 requests, spread far enough apart, avoid the queue entirely.
 
-So arrival timing belongs in the workload definition, next to input size.
+So the workload definition should include arrival timing as well as input size.
 
-Routing and scaling act on this changing state:
+Routing and scaling decisions are made while this queue state keeps changing:
 
 - A **router** chooses where a request goes.
 - A **scaler** changes the available resources.
 
-Measurements can go stale before a decision takes effect. Starting a new copy of a service (a replica) may need allocation, loading and start-up. The method must say what happens during that delay, and when no available choice can meet the target.
+A measurement can become out of date before a decision based on it takes effect. Starting a new copy of a service (a replica) may need allocation, loading and start-up. The method must say what happens during that delay. It must also say what happens when no available choice can meet the target.
 
-- The [HW-Router discussion](../observed-subthemes/datacenter-and-cloud-systems.md#hw-router-choose-using-current-queues-as-well-as-model-capability) keeps its overload evaluation, quality definition and differing timing boundaries.
-- The [sMoE discussion](../observed-subthemes/datacenter-and-cloud-systems.md#smoe-scale-individual-experts-without-ignoring-the-rest-of-the-request) notes the full-paper conditions still missing.
+- The [HW-Router discussion](../observed-subthemes/datacenter-and-cloud-systems.md#hw-router-choose-using-current-queues-as-well-as-model-capability) records its evaluation under overload and its definition of quality. It also records its differing timing boundaries (the start and end points of each time measurement).
+- The [sMoE discussion](../observed-subthemes/datacenter-and-cloud-systems.md#smoe-scale-individual-experts-without-ignoring-the-rest-of-the-request) notes which test conditions from the full paper are still missing.
 
-**Be careful:** they address related allocation decisions, but with different source depth. Their service guarantees are not interchangeable.
+**Be careful:** both address related decisions about how to allocate resources. Their sources were read to different depths. Their service guarantees cannot be swapped for one another.
 
-## Changing the model changes the comparison
+## A cheaper, changed computation is a different claim from a faster one
 
 Running a cheaper, changed computation is a different claim from running the same computation faster.
 
@@ -174,33 +174,33 @@ A system may cut cost by:
 - choosing a smaller model;
 - skipping selected work;
 - returning an answer early;
-- lowering numerical precision.
+- lowering numerical precision (storing each number with fewer digits).
 
 These can change output quality as well as run time.
 
-If a benchmark score stays similar, check what the score measures and which cases it averages. A small overall difference can hide a large regression on a hard or important subset. A model used as a judge gives evidence under its judging procedure. It is not a universal correctness test.
+A **benchmark** is a fixed set of test tasks with a scoring rule. If a benchmark score stays similar, check what the score measures. Also check which cases it averages. The overall difference can be small even when quality drops a lot on a hard or important subset of cases. Such a drop is called a **regression**. Some evaluations use a model to grade the outputs. A model used as a judge gives evidence under its own judging procedure. It is not a universal test of correctness.
 
-The [SPADE explanation](../observed-subthemes/sparse-and-irregular-compute.md#explanation-dac-2026-research680) separates similarity to a dense-generated output from perceptual quality. The [architecture theme](architecture-and-accelerators.md) makes the matching split between exact recovery and acceptable approximation. A systems result must tie its latency and cost to the output requirement actually tested.
+The [SPADE explanation](../observed-subthemes/sparse-and-irregular-compute.md#explanation-dac-2026-research680) separates similarity to a dense-generated output (the output of the full, unreduced computation) from perceptual quality (how good the output appears to a person). The [architecture theme](architecture-and-accelerators.md) makes the same kind of distinction, between exact recovery of a result and an acceptable approximation. A systems result must state which output requirement was actually tested when its latency and cost were measured.
 
-## In a control system, the age of information matters
+## In a control system, the time when information was collected matters
 
 For a robot, a correct answer that arrives late can still be the wrong action.
 
-A robot's command depends on an earlier observation. Even an answer identical to a reference can suit the current physical state less if it comes later. The delay can include sensing, admission, processing, communication and actuation.
+A robot's command is computed from an earlier observation. The physical situation can change after that observation. So an answer identical to a reference answer can fit the current physical state less well if it arrives later. The delay can include sensing, admission, processing, communication and **actuation** (the robot physically carrying out the command).
 
 > **Worked example (illustrative, constant speed).** An object moves at 1 meter per second. During a 100-millisecond delay it moves 1 × 0.1 = **10 centimeters**.
 
-This does not set a general safe deadline. Acceleration, uncertainty, obstacles and the controller's compensation all matter. It shows only that the same numbers at different times are not automatically the same physical behavior.
+This example does not set a general safe deadline. Acceleration, uncertainty, obstacles and the controller's compensation all matter. The example shows only that the same numbers produced at different times do not automatically give the same physical behavior.
 
-The [robotics chapter](../observed-subthemes/robotics-and-edge-ai.md) separates numerical behavior, information timing and physical outcome. It also separates training experiments from decisions on a deployed robot.
+The [robotics chapter](../observed-subthemes/robotics-and-edge-ai.md) keeps numerical behavior, information timing and physical outcome separate. It also separates training experiments from decisions on a deployed robot.
 
-**Be careful:** its simulations, hardware measurements and missing physical conditions stay separate evidence tiers. This synthesis does not turn them into validated robot safety claims.
+**Be careful:** the chapter keeps its simulations, hardware measurements and missing physical conditions as separate levels of evidence. This summary does not turn them into validated claims about robot safety.
 
-## Resource efficiency requires an explicit denominator
+## An efficiency figure must name the quantity it divides by
 
-Efficiency needs a stated unit of useful work and a stated boundary of what is counted.
+An efficiency figure compares useful work with the resources used. It needs a stated unit of useful work. It also needs a stated boundary that says which parts of the system are counted.
 
-**Power** is energy used per unit of time. Energy per completed task also depends on how long the task takes, and which parts of the system are included.
+**Power** is energy used per unit of time. Energy per completed task also depends on how long the task takes. It also depends on which parts of the system are included.
 
 > **Worked example.**
 >
@@ -209,21 +209,21 @@ Efficiency needs a stated unit of useful work and a stated boundary of what is c
 >
 > Lower power does not necessarily mean less energy per task.
 
-Likewise, fewer servers can cut cost while raising interference between tenants. Better total utilization can hide worse response time for one application. The neighboring [Vistara explanation](../observed-subthemes/memory-hierarchy-and-persistence.md#explanation-isca-2026-program-045) links capacity-driven consolidation to per-container placement and service conditions. Extra capacity is worth something only if the result still does the required work and tolerates the required failures.
+Using fewer servers can cut cost. It can also raise interference between **tenants** (separate users or applications that share the same machines). Interference here means that one tenant's work slows down another tenant's work. **Utilization** is the share of available capacity that is in use. Total utilization can improve while one application gets a worse response time. The [Vistara explanation](../observed-subthemes/memory-hierarchy-and-persistence.md#explanation-isca-2026-program-045) in a related chapter connects capacity-driven **consolidation** (moving work onto fewer machines) to where each container is placed and to its service conditions. A **container** is a packaged program that runs separately from other programs on a shared machine. Extra capacity has value only if the result still does the required work. The result must also still tolerate the required failures.
 
 Within the declared boundary, count:
 
 - preparation;
 - transfers;
 - retries;
-- idle capacity kept for bursts;
+- idle capacity kept ready for bursts;
 - any computation done elsewhere.
 
-If billing units differ from physical resource use, report both, rather than calling them the same efficiency measure.
+Billing units are the units a provider charges for. If billing units differ from physical resource use, report both. Do not call them the same efficiency measure.
 
-## Connect component evidence to application evidence
+## A faster component does not by itself show a faster application
 
-A faster component still leaves an application question open.
+A **component** is one part of a system. A faster component still leaves open questions about the whole application. In the table below, a **kernel** is a small program that runs one calculation on a processor.
 
 | Component observation | Application question still unanswered |
 | --- | --- |
@@ -233,25 +233,25 @@ A faster component still leaves an application question open.
 | A batch produces more outputs per second | How old is each input when its output becomes usable? |
 | A device draws fewer watts | What energy and complete-system cost are paid per acceptable result? |
 
-These questions link to the [memory theme](memory-interconnect-and-storage.md), [tooling theme](design-methodology-and-tooling.md) and [verification theme](verification-and-validation.md). A system inherits capacity limits, preparation costs and correctness assumptions from its parts.
+These questions connect to the [memory theme](memory-interconnect-and-storage.md), [tooling theme](design-methodology-and-tooling.md) and [verification theme](verification-and-validation.md). A system takes on the capacity limits, preparation costs and correctness assumptions of its parts.
 
-**Be careful:** the table is a checklist for compatible evidence. It is not proof that separately proposed methods have been integrated.
+**Be careful:** the table is a checklist for evidence that fits together. It is not proof that separately proposed methods have been combined into one working system.
 
-## Long-term hypotheses and disconfirming tests
+## Three ideas to test over time, and what would count against each
 
-Three readings are worth testing; each names what would weaken it.
+Three possible readings of the evidence are worth testing. Each row names what would weaken its reading.
 
 | Hypothesis | Test | What would weaken it |
 | --- | --- | --- |
 | Workload-aware allocation helps more when request sizes, arrival rates or model choices vary a lot | Compare adaptive and fixed policies at equal hardware and output requirements, including transitions and observation overhead | A fixed policy already meets the targets, or adapting costs more than it saves |
-| Capacity-saving methods increasingly trade each request's pace for total service capacity | Test across input lengths, admission policies and latency thresholds, keeping cases with no trade-off | Matched systems keep improving both, without shifting quality or excluding hard requests |
+| Capacity-saving methods increasingly give up each request's speed to gain total service capacity | Test across input lengths, admission policies and latency thresholds, keeping cases with no trade-off | Matched systems keep improving both, without shifting quality or excluding hard requests |
 | For interactive and physical applications, speed-ups must target when useful information is ready, not just execution rate | Test timestamped inputs and outputs together with task outcomes | Timing changes do not affect usefulness under the application's real constraints |
 
-These are bounded interpretations, not demonstrated cross-edition trends. They still need equivalent collection across ISCA, DAC and ICCAD, matched evidence depth, and clearly defined workload populations.
+These are limited interpretations. They are not demonstrated trends across conference editions. Testing them still needs papers collected in the same way from ISCA, DAC and ICCAD. It also needs evidence read to matching depth. It also needs clearly defined groups of workloads.
 
-**Be careful:** this theme's DAC-only coded sample cannot show conference-wide prevalence, or a three-conference direction, by itself.
+**Be careful:** this theme's coded sample contains only DAC records. By itself it cannot show how common a topic is across a conference. By itself it also cannot show a direction shared by the three conferences.
 
-The cloud and robotics chapters give substantive source-specific discussions. Many individual records and other systems branches are still shallow or missing conditions. This parent writeup does not complete their rewriting, source reconciliation, independent comprehension review, or scientific acceptance.
+The cloud and robotics chapters give detailed discussions based on specific sources. Many individual records and other systems subthemes still have only brief explanations or lack test conditions. This overview article does not complete their rewriting. It does not complete the checking of their sources against each other. It does not complete an independent review of whether readers understand them. It does not give them scientific acceptance.
 
 ## Subthemes and how to study them
 

@@ -6,45 +6,45 @@ A subtheme is a group of closely related technical problems. A mechanism is the 
 
 [Definitions used in the paper records](../reading-guide-v1.md)
 
-## A correct connection can still arrive too late once it becomes a wire
+## A logically correct connection can still deliver its signal too late once it is built as a wire
 
-A circuit description lists components and their connections. Manufacturing needs real shapes in specified material layers.
+A circuit description lists the parts of a circuit and how they connect. To manufacture a chip, the factory needs real shapes drawn in specified layers of material.
 
-1. **Placement** chooses where each component sits.
-2. **Routing** chooses each wire's path and layer.
+1. **Placement** chooses where each component sits on the chip.
+2. **Routing** chooses the path and the layer for each wire.
 
-Wires take up space, resist current and store electric charge. Their length and surroundings change how fast a signal switches. So a logically correct connection can still arrive too late.
+Wires take up space. They resist the flow of current. They also store electric charge. A wire's length and the shapes around it change how fast a signal on it switches. So a connection can be logically correct and still deliver its signal too late.
 
-## Every physical fix pushes on another part of the design
+## Every physical fix has a cost in another part of the design
 
-- Moving two communicating components closer shortens a wire, but can crowd another region.
-- Adding a buffer can improve signal timing, but adds area and power.
-- Manufacturing rules limit widths, spacing and overlaps.
+- Moving two components that exchange signals closer together shortens the wire between them. It can also crowd another region of the chip.
+- Adding a buffer can improve signal timing. A buffer is a small circuit that strengthens a signal. It adds area and uses power.
+- Manufacturing rules limit the width of shapes, the spacing between them and how they overlap.
 - Changes in fabrication can change how transistors and wires behave.
 
-An optimizer must meet all these conditions together. Improving one score while quietly breaking another does not count.
+An optimizer is a program that searches for a better design. It must meet all these conditions at the same time. A change that improves one score while quietly breaking another condition does not count as an improvement.
 
-## The subthemes build geometry, estimate timing, or model manufacturing
+## The subthemes either build the chip's shapes, estimate timing, or model manufacturing
 
-- **Placement and routing** methods build the geometry.
+- **Placement and routing** methods build the geometry, meaning the actual shapes and their positions.
 - **Timing analysis** estimates whether signals switch in time.
-- **Process models** estimate how fabricated devices behave.
+- **Process models** estimate how the manufactured devices behave.
 - **Manufacturing and yield** methods study defects and variation. Yield is the fraction of manufactured chips that meet requirements.
 
-A faster estimator and a better final layout are different contributions. They need different evidence.
+A layout is the complete set of shapes that will be manufactured. A faster estimator and a better final layout are different contributions. They need different evidence.
 
-## A fair test uses the same circuits and rules, and counts violations
+## A fair test uses the same circuits and rules for every method, and counts rule violations
 
-1. Use the same circuit set, manufacturing rules, timing requirements and implementation tools.
-2. Record violations as well as successful outputs.
-3. Check the chosen designs with an accurate enough final evaluation, and count all search time.
-4. If a method uses a cheaper approximation, check whether its errors change which design is chosen.
+1. Use the same set of circuits, the same manufacturing rules, the same timing requirements and the same implementation tools.
+2. Record rule violations as well as successful outputs.
+3. Check the chosen designs with a final evaluation that is accurate enough. Count all the time spent searching.
+4. A method may use a cheaper approximation. If it does, check whether the approximation's errors change which design is chosen.
 
-## Follow a logical connection into a physical implementation
+## The physical version of a connection decides how fast and how well it works
 
-A logical connection says what links to what; the physical version decides how fast and how well it works.
+A logical connection says what links to what. The physical version decides how fast and how well the connection works.
 
-A **logical circuit** says which outputs depend on which inputs. A **physical implementation** gives sizes and locations to transistors, cells, wires, and connections between material layers. "These two terminals are connected" says nothing about the resistance, capacitance or travel time of the real connection.
+A **logical circuit** says which outputs depend on which inputs. A **physical implementation** gives sizes and locations to transistors, cells, wires, and connections between material layers. A cell is a small prebuilt circuit block, such as a logic gate. "These two terminals are connected" says nothing about the resistance, capacitance or travel time of the real connection. Capacitance is how much electric charge the connection stores.
 
 > **Example.** Two placed cells are joined by a wire.
 >
@@ -52,18 +52,18 @@ A **logical circuit** says which outputs depend on which inputs. A **physical im
 > - But each cell also connects to others.
 > - The shorter route may pass through a region already full of other wires.
 
-So the task is not to shorten one distance on its own. It is to build legal geometry that implements the circuit and meets timing, power and other stated limits.
+So the task is not to shorten one distance on its own. The task is to build legal geometry that implements the circuit and meets timing, power and other stated limits. Legal geometry means shapes that follow all the manufacturing rules.
 
 **Be careful:** the examples below are teaching constructions, not measurements from the linked papers. Most physical-design branches still have incomplete source conditions. Connecting their mechanisms does not replace missing manuscripts or final implementation results.
 
-## Placement creates demand; routing must find space for it
+## Placement decides how many wires each region must hold; routing must find room for them
 
-Where parts are placed decides how many wires must squeeze through each region.
+Where parts are placed decides how many wires must pass through each region.
 
 - **Placement** gives each component a location.
-- **Routing** gives each wire a real path and layer, including jumps between layers.
+- **Routing** gives each wire a real path and layer, including connections from one layer to another.
 
-Early placement may estimate wire length with a simple distance. Final routing may need detours around obstacles or crowded areas, so that estimate is optimistic.
+Early placement may estimate wire length with a simple distance measure. Final routing may need to go around obstacles or crowded areas. So that early estimate can be shorter than the final wire.
 
 > **Worked example (simplified: one track per connection)**. A corridor has room for 8 parallel tracks. 10 connections need to cross it.
 >
@@ -71,37 +71,37 @@ Early placement may estimate wire length with a simple distance. Final routing m
 > - They need another route, another layer if one exists, or a placement change.
 > - A low average wire length does not remove this local shortage.
 
-Extra layers or different spacing are not always available. The technology and design rules limit both. A route that looks short in a drawing can break rules on minimum spacing, width, enclosure or allowed layer changes. The final result must meet the real rule set, not the optimizer's simplified geometry.
+Extra layers or different spacing are not always available. The technology and design rules limit both. A route that looks short in a drawing can break rules on minimum spacing, width, enclosure or allowed layer changes. Enclosure is how far one shape must extend around another. The final result must meet the real set of rules. Meeting the optimizer's simplified version of the shapes is not enough.
 
 The [placement and routing chapter](../observed-subthemes/placement-routing-and-floorplanning.md) and [routing chapter](../observed-subthemes/physical-design-and-routing.md) group proposals for these decisions. Their labels name the stage being changed.
 
 **Be careful:** they do not show that every proposed placement can be fully routed, or accepted for manufacturing.
 
-## Timing depends on both data and clock arrival
+## Whether data is on time depends on when both the data and the clock arrive
 
-A signal is on time only relative to when the clock arrives, and the clock travels too.
+A signal is on time only when compared with the moment the clock arrives. The clock signal also takes time to travel.
 
-A synchronous circuit stores values at clock events. In a simplified maximum-delay check, data must arrive early enough before the receiving clock event.
+A synchronous circuit stores values at clock events. A clock event is a moment, set by a shared clock signal, at which storage elements save their inputs. A maximum-delay check asks whether data arrives too late. In a simplified maximum-delay check, data must arrive early enough before the clock event at the receiving storage element.
 
-**Slack** = allowed arrival time − actual (or estimated) arrival time.
+**Slack** = allowed arrival time − actual (or estimated) arrival time. Slack is the spare time that is left.
 
 > **Worked example.** Required: 100 picoseconds. Arrival: 103.
 >
 > - Slack = 100 − 103 = **−3 picoseconds**.
 > - Negative slack is a violation, under this simplified setup.
 
-Clock signals also travel through real wires and buffers, so they arrive at different places at different times. That difference changes how much time data has to travel between storage elements. A change that helps one maximum-delay check can hurt a minimum-delay check. So fixing one path is not complete **timing closure** (meeting every timing check at once).
+Clock signals also travel through real wires and buffers. So they arrive at different places at different times. That difference changes how much time data has to travel between storage elements. A minimum-delay check asks whether data arrives too early, before the previous value has been safely stored. A change that helps one maximum-delay check can hurt a minimum-delay check. So fixing one path is not complete **timing closure** (meeting every timing check at once).
 
 - The [DCTS discussion](../observed-subthemes/placement-routing-and-timing.md#the-clock-also-has-to-arrive-on-time) links clock layout and buffer sizing. Its record still lacks complete final wiring and comparison conditions.
-- The [manuscript-backed timing-reuse explanation](../observed-subthemes/compiler-and-runtime-optimization.md#explanation-dac-2026-research2566), in the tooling theme, shows why arrival estimates must keep their electrical context and error direction.
+- The [manuscript-backed timing-reuse explanation](../observed-subthemes/compiler-and-runtime-optimization.md#explanation-dac-2026-research2566) is in the tooling theme. It shows why arrival-time estimates must keep their electrical context. It also shows why they must keep the direction of their error, meaning whether they tend to be too early or too late.
 
 A faster timing calculation and a faster built circuit are different contributions.
 
-## Cell sizing moves costs between connected components
+## Changing one cell's size changes the delay of the cells connected to it
 
 Making one cell stronger can slow the cell that drives it.
 
-A stronger driver may charge its load faster. It can also take more area, use more energy, and present a bigger load to the cell before it. So swapping a small cell for a larger one changes more than that cell's own delay.
+A cell's load is the wiring and inputs that it must charge. A stronger driver may charge its load faster. It can also take more area and use more energy. It also presents a bigger load to the cell before it. So swapping a small cell for a larger one changes more than that cell's own delay.
 
 > **Worked example (illustrative chain, not a device model).**
 >
@@ -109,13 +109,13 @@ A stronger driver may charge its load faster. It can also take more area, use mo
 > - The extra load adds **3** units to the first cell's delay. Net saving: 4 − 3 = **1** unit, not 4.
 > - Suppose the new size shifts placement and adds **2** units of wiring delay. The total is −4 + 3 + 2 = **1 unit worse**.
 
-[HyPAS's recorded method](../observed-subthemes/placement-routing-and-timing.md#paper-dac-2026-research1317) argues for choosing placement and sizing together. Its current evidence does not establish complete prediction error, repair cost or final gain. Optimizing jointly opens up more choices, but makes credit harder to assign. An evaluation must separate the combined result from each part's contribution.
+[HyPAS's recorded method](../observed-subthemes/placement-routing-and-timing.md#paper-dac-2026-research1317) argues for choosing placement and sizing together. Its current evidence does not establish complete prediction error, repair cost or final gain. Optimizing both together gives more possible choices. It also makes it harder to tell which part caused an improvement. An evaluation must separate the combined result from each part's contribution.
 
-## Power delivery changes the conditions used for timing
+## The power network may not deliver the voltage that timing analysis assumes
 
 Timing analysis assumes a supply voltage that the power network may not actually deliver.
 
-The supply network has electrical resistance.
+The supply network is the set of wires that carries power to the cells. It has electrical resistance.
 
 > **Worked example (simple resistive model).**
 >
@@ -124,29 +124,29 @@ The supply network has electrical resistance.
 >
 > Real networks spread current over many paths, and change with switching activity. This is only a basic illustration.
 
-Placing many cells that switch at once in one area concentrates demand. Enlarging drivers to fix timing can raise it further. If delay analysis assumes a supply the network cannot provide, the timing gain may not survive real operation.
+Many cells in one area that switch at the same time draw a large current from the same part of the network. Enlarging drivers to fix timing can raise that current further. Delay analysis may assume a supply that the network cannot provide. Then the timing gain may disappear when the chip actually runs.
 
-The [IR-drop-aware placement record](../observed-subthemes/placement-routing-and-timing.md#paper-dac-2026-research2297) links placement, supply-network changes and voltage analysis. Its description does not establish all activity assumptions or final power-integrity checks. A useful comparison says which switching patterns and operating conditions were tested, and which lie outside the model.
+The voltage lost across the network's resistance is called IR drop. The [IR-drop-aware placement record](../observed-subthemes/placement-routing-and-timing.md#paper-dac-2026-research2297) links placement, supply-network changes and voltage analysis. Its description does not establish all of its assumptions about switching activity. It also does not establish final power-integrity checks, which test whether every cell gets a steady enough supply. A useful comparison says which switching patterns and operating conditions were tested. It also says which ones lie outside the model.
 
-## Extraction connects geometry back to electrical analysis
+## Extraction turns the shapes back into electrical values for analysis
 
-Two layouts with the same connections can behave differently, so geometry must be turned back into electrical numbers.
+Two layouts with the same connections can behave differently. So the shapes must be turned back into electrical numbers.
 
-**Extraction** estimates electrical properties of the physical geometry, such as wire resistance and capacitance. These affect signal delay, coupling between wires, and energy.
+**Extraction** estimates electrical properties of the physical geometry, such as wire resistance and capacitance. These affect signal delay, coupling between wires, and energy. Coupling is when a signal on one wire disturbs a nearby wire.
 
-A fast learned or simplified extractor lets you evaluate more candidates. Judge its error where it changes decisions:
+An extractor can be learned from data or simplified. A fast extractor lets you evaluate more candidate designs. Judge its error where the error changes decisions:
 
 - choosing a different route;
 - accepting a path that only looks valid;
 - missing an interaction.
 
-A small average error does not show the critical region is accurate enough.
+A small average error does not show that the error is small enough in the critical region.
 
-This links physical design to the [AI-assisted EDA theme](ai-assisted-eda.md) and [tooling theme](design-methodology-and-tooling.md). Prediction, search and final checking need compatible definitions. A design chosen with a cheap model still needs a more trustworthy evaluation. Otherwise the process tends to select the model's optimistic mistakes.
+This links physical design to the [AI-assisted EDA theme](ai-assisted-eda.md) and [tooling theme](design-methodology-and-tooling.md). Prediction, search and final checking need compatible definitions. A design chosen with a cheap model still needs a more trustworthy evaluation. Otherwise the process tends to select designs that look good only because of the model's errors.
 
-## Manufacturing checks and yield answer different questions
+## Each manufacturing check answers a different question, and none of them alone predicts yield
 
-Each manufacturing check answers its own question, and none alone predicts yield.
+Each manufacturing check answers its own question. No single check predicts yield on its own.
 
 | Check | What it determines |
 | --- | --- |
@@ -156,10 +156,12 @@ Each manufacturing check answers its own question, and none alone predicts yield
 | Inspection | Whether manufactured material shows observable deviations |
 | Functional testing | Whether produced devices show the specified behavior |
 
-- [G-Matcher's explanation](../observed-subthemes/manufacturing-and-yield.md#searching-for-known-problematic-geometry) separates faster pattern search from evidence that unknown patterns are safe.
-- The [clip-wise optimization discussion](../observed-subthemes/manufacturing-and-yield.md#scheduling-the-computation-that-produces-a-mask) separates sharing computation among regions from making the simulator more accurate. Improvements in separate regions must also hold at their boundaries when joined.
+Lithography is the manufacturing step that prints the patterns onto the material.
 
-**Yield** is the fraction of manufactured devices that meet the acceptance requirements. A higher inspection-classifier score is not automatically higher yield. A process or design change needs evidence that more acceptable devices result, under comparable production conditions.
+- [G-Matcher's explanation](../observed-subthemes/manufacturing-and-yield.md#searching-for-known-problematic-geometry) separates faster pattern search from evidence that unknown patterns are safe.
+- The [clip-wise optimization discussion](../observed-subthemes/manufacturing-and-yield.md#scheduling-the-computation-that-produces-a-mask) separates two things. One is sharing computation among regions. The other is making the simulator more accurate. Improvements made in separate regions must also hold at the edges where the regions are joined.
+
+**Yield** is the fraction of manufactured devices that meet the acceptance requirements. An inspection classifier is a program that labels inspected items as defective or not. A higher score for that classifier does not by itself mean higher yield. A process or design change needs evidence that more acceptable devices result, under comparable production conditions.
 
 Rare defects also change what a classifier result means.
 
@@ -169,16 +171,16 @@ Rare defects also change what a classifier result means.
 > - It also flags 99 good items. Flags total 90 + 99 = 189.
 > - **Precision** = 90 ÷ 189 ≈ **47.6%** of flags are real defects.
 >
-> A high detection rate can still leave a large investigation burden.
+> A high detection rate can still leave many flagged items that people must investigate.
 
 The [inspection discussion](../observed-subthemes/manufacturing-and-yield.md#rare-defects-and-incomplete-labels) keeps two differences visible:
 
 - synthetic training examples versus real evaluation defects;
 - incomplete labels versus established ground truth.
 
-Test splits should reflect transfer across wafers, time periods or conditions, not just nearby images from the same source.
+A wafer is the thin disk of material on which many chips are made. The test data should check whether the method still works on other wafers, other time periods or other conditions. Nearby images from the same source are not enough.
 
-## What a complete physical result must preserve
+## Each claimed gain counts as a finished physical result only with its companion evidence
 
 Each claimed gain needs companion evidence before it counts as a finished result.
 
@@ -190,21 +192,21 @@ Each claimed gain needs companion evidence before it counts as a finished result
 | Faster physical estimation | Decision-relevant errors and validation of selected candidates |
 | Better inspection scores | Real defect ground truth, false alarms, and separate yield evidence |
 
-The full flow also includes failed candidates and repair. A ten-minute optimizer run is not a ten-minute route to a finished layout if it needs ninety minutes of clean-up. Fixing geometry can change electrical behavior, and fixing electrical behavior can need new geometry. Done means the chosen result meets every applicable requirement together, under stated conditions.
+The full flow also includes failed candidates and repair. A ten-minute optimizer run does not produce a finished layout in ten minutes if its output needs ninety minutes of clean-up. Fixing geometry can change electrical behavior. Fixing electrical behavior can need new geometry. A result is done only when it meets every applicable requirement at the same time, under stated conditions.
 
-## Long-term hypotheses and disconfirming evidence
+## Three long-term hypotheses, and the evidence that would weaken each
 
-Three readings are worth testing; each names what would weaken it.
+Three interpretations are worth testing. The table names what would weaken each one.
 
 | Hypothesis | Test | What would weaken it |
 | --- | --- | --- |
 | Considering placement, wiring, timing and supply demand together, early, reduces later repair | Compare with step-by-step optimization, using the same final checks and total budget | Early models are inaccurate enough to cause extra rework, or staged methods do as well more cheaply |
-| Faster estimation helps most when paired with decision-aware validation | Measure ranking changes, false feasibility calls and final accepted outputs, not just average error | The cheap model cannot safely filter candidates, or exact fallback eats the saving |
+| Faster estimation helps most when paired with decision-aware validation | Measure ranking changes, false feasibility calls and final accepted outputs, not just average error | The cheap model cannot safely filter candidates, or falling back to the exact method uses up the time saved |
 | Manufacturing learning needs evidence across the design-to-production boundary | Do predicted or detected patterns match verified physical or electrical effects, under independent conditions? | Gains stay inside simulation or image scores, without the claimed production outcome |
 
-These are bounded interpretations, not established ISCA–DAC–ICCAD time trends. Comparable processes, rule sets, circuits, operating assumptions, tool budgets, source depth and editions are still needed.
+These are limited interpretations. They are not established ISCA–DAC–ICCAD trends over time. Comparable processes, rule sets, circuits, operating assumptions, tool budgets, source depth and editions are still needed.
 
-**Be careful:** this parent synthesis does not complete the deeper work still needed below. That work is individual-paper writing, manufacturing validation, source recovery, and independent review.
+**Be careful:** this overview article does not complete the deeper work still needed below. That work is individual-paper writing, manufacturing validation, source recovery, and independent review.
 
 ## Subthemes and how to study them
 

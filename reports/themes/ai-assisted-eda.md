@@ -6,124 +6,124 @@ A subtheme is a group of closely related technical problems. A mechanism is the 
 
 [Definitions used in the paper records](../reading-guide-v1.md)
 
-## Chip design is a long chain of choices that software helps make
+## Chip design is a long series of choices, and software helps make them
 
-A designer states what a circuit must do and which limits it must meet. Here, **electronic design automation (EDA)** is the software that turns it into a circuit, then a physical layout.
+A designer states what a circuit must do and which limits it must meet. Here, **electronic design automation (EDA)** is the software that turns that statement into a circuit, and then into a physical layout. A **layout** is the exact shape and position of every part on the chip.
 
-There are many choices along the way:
+The software makes many choices along the way:
 
 1. how to represent the logic;
 2. which circuit elements to use;
 3. where to place them;
 4. how to connect them.
 
-Each choice can affect correctness, area, timing and power.
+Each choice can affect whether the circuit is correct. It can affect how much chip area the circuit uses. It can affect its timing, which means whether its signals arrive in time. It can also affect how much power it uses.
 
-## A learned model can propose or predict, and these are different jobs
+## A learned model can propose a choice or predict a result, and these are different jobs
 
-A learned model uses patterns in past examples or evaluations to suggest a new choice.
+A learned model is a program that finds patterns in past examples or past evaluations. It uses those patterns to suggest a new choice.
 
-- A **language model** may write hardware-description code, or change a design program.
-- A **predictor** may guess which candidate is worth an expensive evaluation.
+- A **language model** is a learned model trained on text. It may write hardware-description code, which is text that describes a circuit. It may also change a design program.
+- A **predictor** may guess which candidate design is worth an expensive evaluation.
 
-Writing code does not show that the code meets the specification. Predicting a good timing score does not show that the built circuit meets timing.
+The **specification** is the written statement of what the circuit must do. Writing code does not show that the code meets the specification. Predicting a good timing score does not show that the built circuit meets timing.
 
-## Each check answers a different question, so record which one failed
+## Each check answers a different question, so record which check failed
 
-- **Synthesis** turns a behavioral or logical description into circuit elements.
-- **Simulation** runs a model on selected inputs.
-- **Formal verification** checks a stated property mathematically, within a defined model.
+- **Synthesis** turns a description of what the circuit does, or of its logic, into circuit elements.
+- **Simulation** runs a model of the circuit on selected inputs.
+- **Formal verification** uses mathematics to check that a stated property holds, within a defined model.
 
-A design method should record which check rejected a candidate, what it reported, and how that changed the next attempt. A weak test can accept a wrong design and make the search look successful.
+A design method should record which check rejected a candidate. It should record what that check reported. It should also record how the report changed the next attempt. A weak test can accept a wrong design. The search then looks successful when it is not.
 
-## A fair test counts every model call, check and retry
+## A fair test counts every model call, every check and every retry
 
-1. Give competing methods the same design tasks.
-2. Count the whole time and computing budget: model calls, training, checking and retries.
-3. Report valid completed designs and their measured quality.
+1. Give the competing methods the same design tasks.
+2. Count the whole time and computing budget. This includes model calls, training, checking and retries.
+3. Report how many valid designs were completed, and their measured quality.
 4. Test on new circuits that were not used to tune the method.
 
-The long-term question: can better choices be made with less total engineering and evaluation effort, while keeping the design correct?
+The long-term question is this: can better choices be made with less total engineering and evaluation effort, while the design stays correct?
 
-## Separate proposing a design from establishing its properties
+## A model's proposal is not proof that the design has the required properties
 
-What a model outputs is a proposal; only a check turns it into a result.
+What a model outputs is only a proposal. Only a check turns it into a result.
 
-A learned model can produce four kinds of output, each with a different meaning:
+A learned model can produce four kinds of output. Each kind means something different:
 
-| Model output | What it really is |
+| Model output | What it actually is |
 | --- | --- |
 | A proposed circuit | A candidate |
 | A predicted delay | An estimate |
 | A chosen search action | A suggestion of what to try next |
 | A suggested proof statement | An obligation to check |
 
-None becomes a validated result just because the model sounds confident.
+None of them becomes a validated result because the model states it with confidence.
 
-> **Worked example.** A task asks for a four-bit counter that returns to zero after fifteen and resets when asked. Generated code might:
+> **Worked example.** A task asks for a four-bit counter that returns to zero after fifteen and resets when asked. A counter is a circuit that holds a number and increases it step by step. Generated code might:
 >
-> - compile, but ignore reset;
-> - count correctly in a short simulation, but mishandle simultaneous inputs;
-> - behave correctly, but exceed an area limit.
+> - compile, which means the tools accept and translate it, but ignore the reset request;
+> - count correctly in a short simulation, but handle inputs that arrive at the same time wrongly;
+> - behave correctly, but use more chip area than the limit allows.
 >
-> Syntax, behavior and physical limits are separate conditions for acceptance.
+> Correct syntax means the code follows the rules of its language. Correct syntax, correct behavior and staying within physical limits are separate conditions. A design must meet each of them to be accepted.
 
-**Be careful:** the calculations and examples here are explanatory constructions, not paper results. This theme links recorded proposals without upgrading their evidence. Several linked branches still have only description-level sources and shallow treatments; those limits stay part of the reading path.
+**Be careful:** the calculations and examples here were made up to explain the ideas. They are not results from the papers. This theme links to recorded proposals. It does not treat their evidence as stronger than it is. Several linked groups of papers still have only description-level sources and brief explanations. Those limits remain part of what a reader must take into account.
 
-## Identify the learned decision before comparing methods
+## Name the job the learned model does before comparing methods
 
-Name the job the model does first, because each job needs its own check.
+First name the job the model does. Each job needs its own check.
 
 | Learned role | Output supplied to the design process | Required check |
 | --- | --- | --- |
 | Generator | Code, geometry, or candidate parameters | Required behavior and implementation constraints |
 | Predictor | Estimated delay, power, area, or another property | Error under the relevant target conditions and decisions |
 | Search controller | Which candidate or tool to try next | Final valid solution at a stated total budget |
-| Proof assistant | A candidate lemma or proof step | Validity under the actual formal model and assumptions |
+| Proof assistant | A candidate lemma (a smaller statement used inside a proof) or proof step | Validity under the actual formal model and assumptions |
 
-This stops unrelated accuracy scores from looking comparable. A predictor with lower average error and a generator with more valid outputs do not improve the same quantity. Their effects can meet in one design process, but only with compatible inputs, checks and cost accounting.
+Naming the job keeps readers from comparing accuracy scores that measure unrelated things. A predictor with lower average error and a generator with more valid outputs do not improve the same quantity. Both can be used in one design process. Their effects can be combined there only if their inputs, checks and cost accounting are compatible.
 
-The [learned EDA chapter](../observed-subthemes/learned-eda-and-optimization.md) applies this split across electrical prediction, inverse design, algorithm selection and proof suggestions.
+The [learned EDA chapter](../observed-subthemes/learned-eda-and-optimization.md) uses this separation of jobs for predicting electrical properties, for inverse design, for choosing which algorithm to run and for suggesting proof steps. Inverse design means starting from a wanted result and working out a design that gives it.
 
-**Be careful:** its recorded proposals raise questions worth investigating. They are not a shared, experimentally established improvement.
+**Be careful:** its recorded proposals raise questions worth investigating. They do not show a common improvement that experiments have established.
 
-## Feedback is useful only when the checker observes the requirement
+## Feedback is useful only when the check examines the requirement
 
-Feedback helps only if the check actually looks at the property that matters.
+Feedback helps only if the check examines the property that matters.
 
-A generated candidate is checked, and the result shapes the next attempt. Feedback can report:
+A generated candidate is checked. The check result is then used to make the next attempt. Feedback can report:
 
 - invalid syntax;
 - a failed functional test;
 - a timing violation;
-- a physical rule violation.
+- a violation of a physical layout rule.
 
-These are not interchangeable error messages. A useful repair fixes the cause while keeping properties that already held.
+These error messages mean different things. One cannot stand in for another. A useful repair fixes the cause of the error. It also keeps the properties that were already correct.
 
 > **Worked example (illustrative layout rule: spacing must be at least four units).**
 >
 > - Moving a wire raises one spacing from three units to the required four.
-> - The same move cuts another spacing from five to three.
-> - One violation disappears; another appears. Counting the first repair as "done" hides the new problem.
+> - The same move reduces another spacing from five to three.
+> - One violation is removed. Another violation is created. If the first repair is counted as "done", the new violation goes unreported.
 >
-> Connectivity and circuit behavior need their own checks too.
+> The wire connections and the circuit's behavior also need their own checks.
 
-[Drcagent's captured record](../observed-subthemes/llm-assisted-design-flows.md#paper-dac-2026-research2145) raises this through rule-informed repair. Its current explanation does not establish full closure, transfer to other processes, or final layout quality. The [Verilog-generation discussion](../observed-subthemes/llm-assisted-design-flows.md#generated-code-needs-several-kinds-of-checking) likewise separates accepted text, simulated behavior, finished synthesis and hardware quality.
+[Drcagent's captured record](../observed-subthemes/llm-assisted-design-flows.md#paper-dac-2026-research2145) raises this issue. Its method repairs layouts using information about the layout rules. Its current explanation does not show full closure, which means removing every violation. It does not show that the method works for other processes. It does not show the final layout quality. Verilog is a hardware-description language. The [Verilog-generation discussion](../observed-subthemes/llm-assisted-design-flows.md#generated-code-needs-several-kinds-of-checking) also keeps these things separate: text the tools accept, behavior in simulation, completed synthesis and hardware quality.
 
-Feedback also changes which candidates survive. Optimizing again and again against one visible test can exploit gaps in that test. So:
+Feedback also changes which candidates are kept. A method may be improved again and again against one test that it can see. It can then produce designs that pass that test only because the test misses some cases. So the evaluation should:
 
-1. hold back independently designed checks;
-2. try unfamiliar requirements.
+1. hold back checks that were designed independently;
+2. try requirements the method has not seen before.
 
-Passing the same tests that guided every edit is useful, but weaker than independent confirmation of the intended behavior.
+Passing the same tests that guided every edit is useful. It is weaker evidence than an independent check of the intended behavior.
 
-## Hard constraints must not disappear inside a reward
+## A requirement that must hold should reject a candidate, not only lower its score
 
-A requirement that must hold has to reject a candidate outright, not just lower its score.
+If a requirement must hold, a candidate that breaks it has to be rejected. Lowering its score is not enough.
 
-A search can give promising candidates a numerical **reward**. If invalid behavior only gets a small penalty, an attractive score elsewhere can outweigh it. When correctness is required, a faster wrong circuit is no substitute for a slower correct one. The process must reject invalid candidates, or keep them marked unresolved.
+A search can give promising candidates a **reward**, which is a number that says how good the candidate looks. Suppose wrong behavior lowers the reward only a little. Then a high score on another measure can still make the total reward high. When correctness is required, a faster circuit that is wrong cannot be used in place of a slower circuit that is correct. The process must reject invalid candidates, or keep them marked as not yet resolved.
 
-Power, performance and area also trade off against each other.
+Power, performance and area also trade off against each other. Improving one can make another worse.
 
 > **Worked example.**
 >
@@ -133,52 +133,52 @@ Power, performance and area also trade off against each other.
 > | B | 100 | 8 |
 >
 > - Neither is better on both measures.
-> - If delay must be at most 10, only B is feasible of the two.
+> - If delay must be at most 10, only B of the two meets the limit, so only B is feasible.
 
-A **Pareto comparison** lists the trade-offs among the candidates evaluated. It does not set the user's constraints, or prove that no better design exists.
+A **Pareto comparison** shows the trade-offs among the candidates that were evaluated. It does not decide the user's limits. It does not prove that no better design exists.
 
-[Paretopilot's recorded proposal](../observed-subthemes/llm-assisted-design-flows.md#paper-dac-2026-research865) guides high-level synthesis choices. Its current source conditions do not show a universally better search. Compare feasible outcomes with the same objectives, evaluated inputs and full budget, not a favorable summary of the candidates.
+High-level synthesis turns a description written in a programming language into a circuit design. [Paretopilot's recorded proposal](../observed-subthemes/llm-assisted-design-flows.md#paper-dac-2026-research865) guides the choices made in high-level synthesis. The conditions in its current source do not show that its search is better in every case. Compare designs that meet the limits, using the same goals, the same evaluated inputs and the full budget. Do not compare a summary that shows only the favorable candidates.
 
-## Prediction quality must survive selection and transfer
+## A predictor must stay accurate on new designs and on the candidates it selects
 
-A predictor must be tested on the kind of new design it will meet, and on the winners it picks.
+A predictor must be tested on the kind of new design it will be used on. It must also be tested on the winning candidates it picks.
 
-A model trained on one circuit family can exploit similarities within that family. Testing close variants shows it can fill gaps inside that family. It says little about a new topology, technology or operating condition. So state which changes the evaluation actually tests.
+A model trained on one family of similar circuits can rely on features those circuits share. Testing it on close variants shows that it can predict designs that lie between its examples inside that family. That test says little about a new topology, which is a different way of connecting the parts. It also says little about a new technology or a new operating condition. So state which changes the evaluation actually tests.
 
-The split between training and test data must match the claimed transfer:
+The training data is used to build the model. The test data is used to measure it. The way the data is divided between these sets must match the claim about which new designs the model works on:
 
 - Putting near-duplicate variants in both sets makes the test easier than real use on a new design.
-- A deliberately harder split answers a different question. Do not compare it silently with an easier one.
+- A deliberately harder split answers a different question. Do not compare it with an easier split without saying so.
 
-Search also picks out unusual predictions. A candidate predicted to have very low delay may owe part of that to an optimistic error. Accurate predictions on random candidates do not show accurate ranking of the chosen winners. Re-check winners with a more trustworthy method, and record when their ranking or feasibility changes.
+A search also selects candidates whose predictions are unusual. A candidate predicted to have very low delay may look that good partly because the prediction error is in its favor. Accurate predictions on randomly chosen candidates do not show that the chosen winners are ranked accurately. Re-check the winners with a more trustworthy method. Record when their ranking changes, or when they stop being feasible.
 
-The [tooling theme](design-methodology-and-tooling.md) explains why a small delay error near a limit can change acceptance. Learned prediction belongs inside that decision accounting, with exact fallback and rejected candidates, not replaced by one average-error score.
+The [tooling theme](design-methodology-and-tooling.md) explains why a small error in predicted delay, close to a limit, can change whether a design is accepted. Learned prediction should be judged as part of that record of decisions. That record includes falling back to exact calculation, and it includes the rejected candidates. One average-error score cannot replace that record.
 
-## Retrieval and multiple roles do not create independent evidence
+## Retrieval and multiple model roles do not create independent evidence
 
 Several model roles that share the same sources can share the same mistake.
 
-**Retrieval** gives a model selected reference material. It can make rules or examples available. But the references may be incomplete, out of date for the target, or wrongly applied. Record:
+**Retrieval** means looking up selected reference material and giving it to the model. It can make rules or examples available. But the references may be incomplete. They may be out of date for the target. They may also be applied wrongly. So record:
 
 - what was retrieved;
 - which version applies;
-- whether the evaluation supplied task-specific help that a new deployment would have to recreate.
+- whether the evaluation gave help specific to the task, which a new use of the method would have to provide again.
 
-Splitting work among named model roles can organize generation, criticism and repair. It does not make their judgments independent if they share a mistaken reference, checker or assumption. A second fluent explanation of the same candidate is not a separate functional or physical check.
+Work can be split among named model roles that generate, criticize and repair. That does not make their judgments independent if they share a mistaken reference, checker or assumption. A second well-written explanation of the same candidate is not a separate check of its function or of its physical properties.
 
-The [verification theme](verification-and-validation.md) sets the boundary:
+The [verification theme](verification-and-validation.md) states these limits:
 
-- disagreement needs diagnosis;
-- agreement can share a common error;
-- a proof depends on its model and assumptions.
+- when checks disagree, the cause must be found;
+- when checks agree, they can still share the same error;
+- a proof holds only for its model and its assumptions.
 
-For [Legend's learned lemma proposal](../observed-subthemes/learned-eda-and-optimization.md#paper-dac-2026-research523), a suggested statement must be proved before it supports a proof.
+For [Legend's learned lemma proposal](../observed-subthemes/learned-eda-and-optimization.md#paper-dac-2026-research523), a suggested statement must itself be proved before it can be used in a proof.
 
 **Be careful:** the captured record does not independently establish the method's soundness or success rate.
 
-## Count accepted designs and the effort needed to obtain them
+## Count the accepted designs and all the effort spent to get them
 
-Report how many attempts end as accepted designs, and everything spent to get there.
+Report how many attempts end as accepted designs. Also report everything that was spent to get them.
 
 > **Worked example.** 100 generated candidates:
 >
@@ -190,7 +190,7 @@ Report how many attempts end as accepted designs, and everything spent to get th
 >
 > Final acceptance is 20% of attempts, not 80%.
 
-Reporting only the survivors hides where the work went, and which stage is still the bottleneck.
+If only the designs that passed are reported, the reader cannot see where the work was spent. The reader also cannot see which stage still limits how many designs are accepted.
 
 Total cost includes:
 
@@ -199,21 +199,21 @@ Total cost includes:
 - model calls and tool runs;
 - retries and human investigation.
 
-A one-second model call followed by a 100-second physical evaluation is not a one-second attempt. Running in parallel changes elapsed time and resource use in different ways.
+A one-second model call followed by a 100-second physical evaluation is not a one-second attempt. Running steps in parallel, which means at the same time, changes elapsed time and resource use in different ways.
 
-Repeated use can spread the preparation cost, but only while the prepared model and references still apply. Record how many new tasks share that cost, what breaks reuse, and what happens when a tool or process changes. A reusable method is stronger evidence than a hand-repaired demonstration, but it still needs stated limits.
+If the method is used many times, the preparation cost is divided among more tasks. This holds only while the prepared model and references still apply. Record how many new tasks share that cost. Record what stops the method from being reused. Record what happens when a tool or process changes. A method that can be reused is stronger evidence than a demonstration that people repaired by hand. It still needs stated limits.
 
-## Long-term hypotheses to test rather than assume
+## Three long-term ideas to test, not to assume
 
-Three readings are worth testing; each names what would weaken it.
+Three possible interpretations are worth testing. For each one, the table says what result would weaken it.
 
 | Hypothesis | Test | What would weaken it |
 | --- | --- | --- |
-| Learned guidance helps most when it cuts expensive evaluations while keeping final acceptance | Compare with non-learned search, at equal checking and preparation budgets | Saved evaluations are offset by data generation, rejected candidates, or lower valid-output quality |
-| Structured feedback improves transfer more than extra unconstrained generation | Remove or change feedback parts, keeping model access, tools and compute | Gains come from stronger checkers or privileged task examples, not better use of feedback |
-| Trustworthy automation needs clear boundaries between proposing, checking and accepting | An independent user replays it with the same declared requirements and tools | Acceptance still depends on hidden intervention, or a checker misses the claimed property |
+| Learned guidance helps most when it reduces expensive evaluations while keeping final acceptance | Compare with search that uses no learned model, at equal checking and preparation budgets | The evaluations saved are cancelled out by the cost of making data, by rejected candidates, or by lower quality of the valid outputs |
+| Structured feedback helps the method work on new tasks more than extra generation without limits does | Remove or change parts of the feedback, while keeping model access, tools and computing power the same | The gains come from stronger checkers or from task examples that a real user would not have, not from better use of feedback |
+| Trustworthy automation needs clear separation between proposing, checking and accepting | An independent user runs it again with the same declared requirements and tools | Acceptance still depends on hidden intervention, or a checker misses the claimed property |
 
-These are bounded interpretations, not measured ISCA–DAC–ICCAD growth trends or evidence of autonomous design closure. Comparable editions, tasks, data access, budgets and review standards are still needed.
+These are interpretations with stated limits. They are not measured ISCA–DAC–ICCAD growth trends. They are not evidence that a design can be brought to meet all its requirements without human help (autonomous design closure). Comparable conference editions, tasks, data access, budgets and review standards are still needed.
 
 **Be careful:** this overview is not the end of the work. The paper write-ups below, the search for full sources, the label clean-up and independent review are still open.
 

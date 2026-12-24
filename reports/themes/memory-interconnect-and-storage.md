@@ -8,7 +8,7 @@ A subtheme is a group of closely related technical problems. A mechanism is the 
 
 ## Capacity, bandwidth and latency are three different limits
 
-A computation reads inputs and writes outputs. Those values take up bytes in memory or storage.
+A computation reads inputs and writes outputs. Those values take up space in memory or storage. The space is measured in bytes. A byte is a small, fixed unit of data.
 
 - **Capacity** is how many bytes can be held.
 - **Bandwidth** is how many bytes can be moved per second.
@@ -16,74 +16,74 @@ A computation reads inputs and writes outputs. Those values take up bytes in mem
 
 Enough capacity does not guarantee a fast transfer. High bandwidth does not guarantee a short wait for one request.
 
-## Moving data sets a floor on how long a job takes
+## The time to move the data is a lower limit on how long a job takes
 
 > **The rule.** A job must move **B** bytes. Its connection sustains **W** bytes per second. The transfers alone take at least **B ÷ W** seconds, however fast the arithmetic is.
 
-This simple bound assumes the job gets the stated bandwidth. Shared requests, protocol work and dependencies can make it slower.
+This simple lower limit assumes the job really gets the stated bandwidth. Several things can make the job slower. Other requests can share the connection. The protocol, which is the set of rules each transfer follows, adds its own work. Dependencies can force waits: a dependency means one step must wait for the result of an earlier step.
 
-Keeping a value near its next user can cut transfers. But nearby memory is small, so keeping one value there may push out another useful one.
+A value can be kept in memory close to the part of the chip that will use it next. This can reduce transfers. But this nearby memory is small. So keeping one value there may force another useful value out of it.
 
-## The subthemes move data, move work, or change the path
+## The subthemes change where data is kept, where computation happens, or how parts are connected
 
-- **Memory hierarchy** work decides which values sit in faster or slower memory.
-- **Near-memory or processing-in-memory** work moves some computation toward the stored data.
-- **Interconnect** work changes the paths between components.
+- **Memory hierarchy** work decides which values are kept in faster or slower memory. A memory hierarchy is the set of memories in a system, from faster ones to slower ones.
+- **Near-memory or processing-in-memory** work moves some computation closer to the stored data.
+- **Interconnect** work changes the paths that carry data between components.
 - **Storage** work must also ask whether a value survives power loss and whether updates stay consistent.
 
-Each can cut one transfer while adding scheduling, copying or coordination work somewhere else.
+Each kind of change can remove one transfer but add other work elsewhere: scheduling, copying or coordination.
 
-## A fair test measures the whole job, including moving the data
+## A fair test measures the whole job, including the time to move the data
 
-1. Measure the whole job, including placing and migrating data.
+1. Measure the whole job, including placing data and migrating it, which means moving it from one memory to another.
 2. Vary whether the input fits in each memory, and how many other jobs share the connection.
-3. For approximate search, hold answer quality fixed. For a service, measure slow requests as well as the average.
+3. Approximate search returns answers that are close to the best answer but not always exact. For approximate search, hold answer quality fixed. A service is a program that answers requests. For a service, measure slow requests as well as the average.
 
-Fewer remote bytes is useful evidence about one cost. The final claim needs completion time or energy under the full conditions.
+Fewer remote bytes is useful evidence about one cost. Remote bytes are bytes fetched from a memory that is farther away. The final claim needs completion time or energy under the full conditions.
 
-## Follow a read before comparing memory systems
+## A single read passes through several steps, and each step can take time
 
-A single read passes through several steps, and each one can cost time.
+A read is a request for one stored value. It passes through several steps, and each one can cost time. Knowing these steps comes before comparing memory systems.
 
 A program asks for a value by its **address**, the number that names a storage location. Then:
 
-1. The system checks the access is allowed, and finds where the current value lives.
-2. A nearby cached copy may answer the request. Otherwise the request travels to another memory or storage device.
-3. The returned bytes must reach the right consumer.
+1. The system checks that the access is allowed, and finds where the current value is stored.
+2. A cache is a small, fast memory that holds copies of values. A nearby cached copy may answer the request. Otherwise the request is sent to another memory or storage device.
+3. The returned bytes must reach the right consumer, which is the part of the program that uses them.
 4. A dependent operation cannot use them before they arrive.
 
-Address translation, queueing, routing, fetching, checking and signalling completion can each take time. Steps for independent requests can overlap. Steps for one dependent request cannot be overlapped at will. Moving the bytes elsewhere changes both the physical route and the work done along it.
+Address translation turns the address the program uses into a physical location. Address translation, queueing, routing, fetching, checking and signalling completion can each take time. Steps for independent requests can happen at the same time. A dependent request needs the result of an earlier request. Its steps cannot freely run at the same time as the steps it waits for. Storing the bytes in a different place changes the physical route they travel. It also changes the work done along that route.
 
-**Be careful:** the examples below are teaching calculations, not measurements of the linked papers. The paper links lead to individual explanations with source locations and evidence limits. This synthesis connects mechanisms; it does not certify a combined implementation.
+**Be careful:** the examples below are teaching calculations, not measurements of the linked papers. The paper links lead to individual explanations with source locations and evidence limits. This summary connects the mechanisms to each other. It does not show that a design combining them works.
 
-## Capacity, latency, and bandwidth change different decisions
+## Capacity, latency, and bandwidth each answer a different question
 
 Each of the three limits answers a different question.
 
 | Limit | The question it answers |
 | --- | --- |
-| Capacity | Can the needed data stay resident? |
+| Capacity | Can the needed data stay in memory the whole time? |
 | Latency | How long does one request wait? |
 | Bandwidth | How much data can cross an interface per second? |
 
-A system can have room to spare and fast links, yet still be slow. A chain of small reads, each waiting for the one before, is enough to do it.
+A system can have more than enough capacity and fast links, and still be slow. A chain of small reads, where each read waits for the one before, is enough to make it slow.
 
 > **Worked example.** One request fetches 64 bytes and takes 100 nanoseconds.
 >
 > - If each request must wait for the previous value, at most ten million requests finish per second.
 > - That is 10 million × 64 = **640 million useful bytes per second**.
-> - A nominal 20-billion-byte-per-second connection does not change this limit.
-> - Independent requests can overlap. With these sizes and this latency, an idealized model needs at least **32 requests in flight**. That is the minimum to sustain 20 billion bytes per second.
+> - A connection with a nominal 20-billion-byte-per-second rate does not change this limit. Nominal means the rate stated for the connection.
+> - Independent requests can be in progress at the same time. With these sizes and this latency, an idealized model needs at least **32 requests in flight**, which means in progress at once. That is the minimum to sustain 20 billion bytes per second.
 
-Protocol traffic, queueing and implementation limits can raise that number, or stop the rate being reached.
+Protocol traffic, queueing and implementation limits can raise that number. They can also stop the rate from being reached.
 
-So one sequential pointer walk cannot show the bandwidth a parallel matrix workload gets. And a large-transfer benchmark cannot show small-read response time. The experiment must match both the access size and how independent the requests are.
+A pointer walk is a chain of reads in which each read gives the address of the next one. So one sequential pointer walk cannot show the bandwidth a parallel matrix workload gets. Also, a benchmark that makes large transfers cannot show the response time for small reads. The experiment must match both the access size and how independent the requests are.
 
 ### More capacity can help even when each new access is slower
 
-Adding slower memory can beat the real alternatives, but cannot beat the arithmetic of capacity.
+Adding slower memory can do better than the real alternatives. It cannot change the arithmetic limit set by capacity.
 
-A service must keep 300 GB of data, but local memory holds 240 GB. Its options pay different costs:
+A service must keep 300 GB of data, but local memory holds 240 GB. Each of its options has a different cost:
 
 - add slower memory;
 - fetch missing data from storage;
@@ -98,65 +98,65 @@ The fair comparison is against the real alternative, not an imaginary system wit
 > - If 180 GB is actively used, ideal placement keeps it all local.
 > - If 280 GB becomes active, at least 280 − 240 = **40 GB** cannot be local at once.
 
-No better predictor removes that gap. It can only choose which accesses pay the extra cost, and when data moves.
+No better predictor removes that shortfall. A predictor can only choose which accesses take the extra cost, and when data moves.
 
 [Vistara's manuscript-backed explanation](../observed-subthemes/memory-hierarchy-and-persistence.md#explanation-isca-2026-program-045) separates two experiments:
 
 - adding capacity;
 - replacing local memory, at fixed total capacity.
 
-The second exposes access-cost regressions that the first can hide. Its discussion also keeps a reported throughput regression and unresolved table inconsistencies.
+The second experiment reveals regressions in access cost that the first experiment can hide. A regression is a result that is worse than before. Its discussion also keeps a reported regression in throughput, which is the amount of work done per second. It also keeps inconsistencies in the paper's tables that are not resolved.
 
-**Be careful:** this is stronger evidence than a claim that all addressable memory acts like local memory. It is not a universal service result.
+**Be careful:** this is stronger evidence than a claim that all addressable memory acts like local memory. It is not a result that holds for every service.
 
-## Placement is a decision with an upfront cost
+## Moving data costs time first and saves time only later
 
-Moving data pays off only if enough later accesses benefit from the move.
+Moving data saves time overall only if enough later accesses benefit from the move.
 
-A **placement policy** chooses where data should live. Here, **migration** is the work of moving it while keeping its contents and accesses correct. Copying bytes is only part of that. Readers and writers must never see a half-moved page, or update a copy about to be thrown away.
+A **placement policy** chooses where data should be stored. Here, **migration** is the work of moving it while keeping its contents and accesses correct. Copying bytes is only part of that. A page is a fixed-size block of memory. Readers and writers must never see a page that is only partly moved. They must also never update a copy that is about to be discarded.
 
 > **Worked example (illustrative).** Moving a page costs 10 microseconds. Each later access saves 100 nanoseconds.
 >
 > - Break-even: 10,000 nanoseconds ÷ 100 = **100 qualifying accesses**.
 > - Fewer accesses lose time, under this simple accounting.
 
-Contention, tracking, pushing out useful data, or a later move back can make it worse. Count only accesses that would really have reached the slower tier, not ones a processor cache already serves.
+Several things can make the result worse. Contention is other work competing for the same resources. Tracking is the work of recording accesses. Moving data can force useful data out of fast memory. And the data may later have to move back. A tier is one level of memory. Count only accesses that would really have reached the slower tier. Do not count accesses that a processor cache already answers.
 
-A policy based on past accesses predicts future benefit; it does not know it. A sudden change in active data can cause repeated moves. So measure:
+A policy based on past accesses predicts future benefit. It does not know that benefit in advance. A sudden change in active data can cause repeated moves. So measure:
 
 - correct and incorrect placement decisions;
 - migration traffic;
 - how long the policy takes to adapt.
 
-[Ctxmem](../observed-subthemes/memory-hierarchy-and-persistence.md#explanation-dac-2026-research1028) works on a related boundary: software handling versus device-side movement. Its description does not establish the full implementation. Handling work asynchronously can free the processor for other tasks, while the original consumer still waits.
+[Ctxmem](../observed-subthemes/memory-hierarchy-and-persistence.md#explanation-dac-2026-research1028) works on a related choice. The choice is between handling in software and movement done on the device side. Its description does not establish the full implementation. Asynchronous handling means the processor does not stop to wait for the work to finish. It can free the processor for other tasks. The original consumer still waits for its data.
 
 **Be careful:** asynchronous handling is not permission to read data that is not there yet, or to skip access checks.
 
-## Compression changes capacity and the path to a usable value
+## Compression saves space but adds a decoding step before a value can be used
 
-Compression frees space, but decoding joins the path to every value.
+Compression stores data in fewer bytes. Decoding then becomes a required step before each value can be used.
 
-Compressed storage can shrink a value, but the next computation may need it decoded. So the decoder becomes part of the dependency path. Random access may need metadata marking where valid decoding can start. Storing blocks that decode independently shortens that path, at some cost in compression.
+Compressed storage can shrink a value, but the next computation may need it in decoded form. So the computation must wait for the decoder to finish. Random access means reading any value directly, without reading the values before it. It may need metadata, which is extra stored information, to mark where valid decoding can start. Data can be stored in blocks that each decode on their own. This shortens the wait, but the data is compressed less well.
 
-> **Worked example.** An 80-GB device holds 30 GB of weights and 10 GB of fixed workspace. Each admitted request needs 1 GB of state.
+> **Worked example.** An 80-GB device holds 30 GB of weights and 10 GB of fixed workspace. Each admitted request needs 1 GB of state. State is the data a request keeps while it runs.
 >
 > - Room for requests: 80 − 30 − 10 = **40 requests**.
 > - Shrink the weights to 20 GB: 80 − 20 − 10 = **50 requests**.
 > - That is 25% more requests, not the one-third cut in weight bytes.
 
-Longer requests, extra workspace or allocator overhead change this bound.
+Longer requests, extra workspace or allocator overhead change this bound. The allocator is the part of the system that hands out memory.
 
-More capacity does not decide response time. More requests at once can raise total work per second while making each request wait longer. [The lossless-weight-compression explanation](../observed-subthemes/memory-hierarchy-and-persistence.md#explanation-isca-2026-program-008) keeps exactly this distinction in its recovered serving results. It also notes a conflicting batch count in the manuscript, and separates whole-model serving from a single-projection comparison.
+More capacity does not decide response time. More requests at once can raise the total work done per second. At the same time, each request can wait longer. Lossless compression means the original data can be recovered exactly. [The lossless-weight-compression explanation](../observed-subthemes/memory-hierarchy-and-persistence.md#explanation-isca-2026-program-008) keeps exactly this distinction in the serving results recovered from the paper. It also notes a conflicting batch count in the manuscript. A batch is a group of requests processed together. It also keeps whole-model serving results separate from a single-projection comparison.
 
-This links memory design to [architecture and accelerators](architecture-and-accelerators.md). A smaller format helps only if the machine can deliver usable operands fast enough, with the required numerical behavior.
+This connects memory design to [architecture and accelerators](architecture-and-accelerators.md). Operands are the values that an arithmetic operation works on. A smaller format helps only if the machine can deliver usable operands fast enough. The operands must also have the required numerical behavior.
 
-**Be careful:** exact decoding proves the encoded values are recovered. It does not prove an earlier quantization step was correct, or that every application metric improves.
+**Be careful:** exact decoding proves the encoded values are recovered. It does not prove an earlier quantization step was correct, or that every application metric improves. Quantization is a step that stores numbers with less precision.
 
-## An interconnect must make progress, not just move bits quickly
+## An interconnect must let every request finish, not only move bits quickly
 
-Faster links cannot fix a design where requests block each other forever.
+Faster links cannot fix a design in which requests wait for each other forever.
 
-An **interconnect** carries requests and responses between components. Finite buffers hold work waiting for its next step. If requests fill every buffer, responses cannot get space. Then generating requests faster makes things worse.
+An **interconnect** carries requests and responses between components. A buffer is a limited storage space. Buffers hold work waiting for its next step. If requests fill every buffer, responses cannot get space. Then generating requests faster makes things worse.
 
 > **Example of a dependency cycle (abstract).**
 >
@@ -164,22 +164,22 @@ An **interconnect** carries requests and responses between components. Finite bu
 > - Operation B holds Y and waits for X.
 > - Neither can finish or release its resource. More link bandwidth does not help.
 
-A design needs rules that prevent the cycle or guarantee a way out. The rules must cover every supported mix of traffic, not just one isolated one-way transfer.
+A design needs rules that prevent the cycle, or rules that guarantee the cycle can be broken. The rules must cover every supported mix of traffic, not just one isolated one-way transfer.
 
-[OpenSUN's explanation](../observed-subthemes/memory-hierarchy-and-persistence.md#explanation-dac-2026-research1061) records a specific warning from its artifact documentation, about high-throughput mutual host-memory access. That warning is not a locally reproduced failure, and the abstract cycle above is not its reconstructed internal cause. It is still a reason to keep the supported traffic boundary in mind when reading about the platform.
+[OpenSUN's explanation](../observed-subthemes/memory-hierarchy-and-persistence.md#explanation-dac-2026-research1061) records a specific warning from its artifact documentation. The artifact is the code and data released with the paper. The warning is about high-throughput mutual host-memory access. That warning is not a failure that was reproduced here. The abstract cycle above is not a reconstruction of the warning's internal cause. It is still a reason to remember which kinds of traffic the platform supports when reading about it.
 
-Being able to address memory does not settle two further questions:
+Being able to reach memory by its address does not answer two further questions:
 
 - **Coherence:** are cached copies of one location handled consistently?
 - **Ordering:** which orders of observations across operations are allowed?
 
-A writer that stores data, then sets a ready flag, needs the right synchronization contract. Only then can a reader trust the flag as proof the data is complete. Physical connectivity alone does not give that proof.
+A ready flag is a stored value that says the data is complete. A writer that stores data, then sets a ready flag, needs the right synchronization contract. A synchronization contract is the agreed set of rules about the order in which writes become visible. Only then can a reader trust the flag as proof the data is complete. Physical connectivity alone does not give that proof.
 
-## Recovery changes what completion means
+## A durable update must still be correct after a failure
 
-A durable update promises more than a successful read: after a failure, recovery must give an allowed state.
+A durable update must meet a stronger requirement than a successful read. After a failure, recovery must produce an allowed state.
 
-A successful read means the consumer got the required value under the access rules. A durable update must also survive a specified failure. Data sitting in a volatile cache may be visible now, and gone after power loss.
+A successful read means the consumer got the required value under the access rules. A durable update must also survive a specified failure. A volatile cache loses its contents when power is lost. Data held there may be visible now, and gone after power loss.
 
 > **Example (conceptual, not taken from a paper in this sample)**. An update changes a stored record and an index pointing to it.
 >
@@ -188,48 +188,48 @@ A successful read means the consumer got the required value under the access rul
 
 So the system must specify ordering, all-or-nothing (atomic) updates, and recovery rules. Faster writes alone cannot provide them.
 
-**Error correction** answers another question: can damaged encoded data be detected or rebuilt, within a stated fault model? [Cerberus](../observed-subthemes/memory-hierarchy-and-persistence.md#explanation-isca-2026-program-004) and [CLUE-ECC](../observed-subthemes/memory-hierarchy-and-persistence.md#explanation-dac-2026-research676) explain why code boundaries and fault location matter.
+**Error correction** answers another question. Can damaged encoded data be detected or rebuilt? The answer holds only within a stated fault model, which is a list of the kinds of damage the method is built to handle. [Cerberus](../observed-subthemes/memory-hierarchy-and-persistence.md#explanation-isca-2026-program-004) and [CLUE-ECC](../observed-subthemes/memory-hierarchy-and-persistence.md#explanation-dac-2026-research676) explain why code boundaries and fault location matter.
 
 **Be careful:** correcting some bit errors does not make a multi-write transaction atomic or durable. And a recoverable update protocol does not prove protection against every physical fault.
 
-The chapter historically named "memory hierarchy and persistence" includes several mechanisms outside crash durability. Its title is a navigation label, not evidence that every paper in it addresses persistence. Classification reconciliation remains open.
+Persistence means that data survives a crash or power loss. The chapter historically named "memory hierarchy and persistence" includes several mechanisms that are not about surviving crashes. Its title is only a label for finding papers. It is not evidence that every paper in it addresses persistence. The work of settling how papers are sorted into chapters is still open.
 
-## Connect the mechanisms through explicit tradeoffs
+## Every memory change has a benefit and a cost, and both must stay in the report
 
-Every memory fix has a benefit and a cost that must stay visible.
+Every memory fix has a benefit. It also has a cost that the report must keep showing.
 
 | Proposed change | Possible benefit | Cost or obligation that must remain visible |
 | --- | --- | --- |
-| Add a slower memory tier | Keep more data resident and avoid storage accesses or additional machines | Active-set capacity, placement mistakes, migration, response-time limits |
+| Add a slower memory tier | Keep more data in memory and avoid storage accesses or additional machines | Active-set capacity, placement mistakes, migration, response-time limits |
 | Compress stored values | Free capacity and reduce selected transfers | Decoding, metadata, access granularity, quality boundary |
-| Move computation or fault handling toward data | Reduce host work or traffic over one interface | Remaining consumer wait, permissions, completion visibility, new device bottlenecks |
+| Move computation or fault handling toward data | Reduce host work or traffic over one interface | Remaining consumer wait, permissions, completion visibility, new speed limits in the device |
 | Increase concurrent communication | Overlap independent waits | Buffer capacity, congestion, fairness, and guaranteed progress |
 | Add recovery or correction mechanisms | Survive specified failures | Protected boundary, redundancy, update ordering, unsupported faults |
 
-These are not independent fixes whose reported ratios can be multiplied:
+These fixes are not independent. So their reported ratios cannot be multiplied together:
 
-- Compression can change which pages are hot, and what migration costs.
+- Compression can change which pages are used most often, and what migration costs.
 - Migration uses the same links as application requests.
-- More requests at once can hide latency, until queues clog.
+- More requests at once can overlap their waiting times, until the queues fill up.
 - Recovery metadata can add writes and ordering rules that a bandwidth benchmark leaves out.
 
-## Long-term hypotheses and how to challenge them
+## Three long-term hypotheses to test, and what would weaken each
 
-Three readings are worth testing; each names what would weaken it.
+A hypothesis is an idea that has not yet been tested. Three hypotheses are worth testing. Each row names a result that would weaken it.
 
 | Hypothesis | Test | What would weaken it |
 | --- | --- | --- |
-| Usable capacity becomes a joint property of devices and system software, as memory locations diversify | Do matched systems keep needing placement, migration and admission changes to use device capacity? | Simple static placement does as well, without real restrictions |
+| Usable capacity becomes a joint property of devices and system software, as the kinds of memory locations become more varied | Do matched systems keep needing placement, migration and admission changes to use device capacity? | Simple static placement does as well, without real restrictions |
 | Representation and placement should be judged together for capacity-limited services | Compare compression alone, placement alone, and both, counting decoding and movement | One fix already removes the limit, or coordination costs erase the combined gain |
 | Average transfer efficiency is not enough when systems share memory | Measure each application's completed work and slow-request latency under competing traffic | Realistic sharing causes no material interference, or existing isolation meets every service requirement |
 
 A device can expose bytes that an application cannot use safely or efficiently under its allocation and service rules. That is the reason behind the first row.
 
-These are interpretations to test, not demonstrated ISCA–DAC–ICCAD trends. A cross-conference account must match workloads, source depth, comparison conditions and edition coverage before inferring change over time.
+These are interpretations to test. They are not demonstrated ISCA–DAC–ICCAD trends. An account that compares conferences must first match workloads, source depth, comparison conditions and edition coverage. Only then can it infer change over time. Source depth is how much of each paper's source was read. Edition coverage is which yearly editions of each conference are included.
 
 **Be careful:** the current selected sample and missing sources do not support a conference ranking. They also do not support a claim of historical growth.
 
-The expanded [memory hierarchy chapter](../observed-subthemes/memory-hierarchy-and-persistence.md) gives a deeper reading path for fourteen records. Other memory, storage and interconnect branches below still need fuller explanations and source recovery. This parent discussion does not replace that work, or independent scientific and comprehension review.
+The expanded [memory hierarchy chapter](../observed-subthemes/memory-hierarchy-and-persistence.md) gives more detailed explanations for fourteen records. Other memory, storage and interconnect subthemes below still need fuller explanations and recovery of their sources. This overview does not replace that work. It also does not replace independent review of the science and of how easy the text is to understand.
 
 ## Subthemes and how to study them
 

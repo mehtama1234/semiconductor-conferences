@@ -6,44 +6,44 @@ A subtheme is a group of closely related technical problems. A mechanism is the 
 
 [Definitions used in the paper records](../reading-guide-v1.md)
 
-## A processor fetches values, computes, and passes results on
+## A processor gets values, computes, and stores or sends the result
 
-A program performs operations on stored values. For each operation the processor must:
+A program is a list of operations on stored values. For each operation the processor must:
 
-1. obtain the input values;
-2. execute the operation;
-3. store or forward the result.
+1. get the input values;
+2. carry out the operation;
+3. store the result, or send it to the next operation.
 
-An operation that depends on an earlier result must wait for it. Independent operations can run at the same time, if enough hardware and data are available.
+An operation that depends on an earlier result must wait for that result. Operations that do not depend on each other can run at the same time. This works only if enough hardware is free and their input values are ready.
 
-An **accelerator** is hardware arranged for one kind of computation. Its benefit comes from one of three things: less work, fewer data transfers, or more useful operations at once.
+An **accelerator** is hardware built to do one kind of computation. Its benefit comes from one of three things. It does less work. It moves data fewer times. Or it does more useful operations at the same time.
 
 ## More arithmetic units help only if their inputs arrive in time
 
-An operation needs its inputs. If they have not arrived, the arithmetic unit waits.
+An **arithmetic unit** is the part of a chip that carries out a calculation. An operation cannot start until its inputs have arrived. If they have not arrived, the arithmetic unit stays idle and waits.
 
-Adding units raises the possible rate of computation. It also raises the rate at which inputs must arrive. So the time to finish a job is limited by both computation and data supply.
+Adding arithmetic units raises the highest number of operations the machine can do each second. It also raises the number of input values that must arrive each second to keep those units working. So the time to finish a job depends on two things. One is how fast the units compute. The other is how fast their inputs arrive.
 
-Some operations cannot run in parallel at all. That is why good performance on one large matrix calculation does not show good performance on a whole application.
+Some operations cannot run in parallel at all. Running in parallel means running at the same time as other operations. A **matrix** is a table of numbers. Good performance on one large matrix calculation does not show good performance on a whole application. The reason is that the application also contains operations that cannot run in parallel.
 
-## The subthemes differ in what they change
+## Each subtheme changes a different part of the computation
 
-- **Precision methods** change how many bits represent a number, and how much numerical error the application accepts.
-- **Sparse computation** skips values or operations known to be unnecessary. It must still find the remaining values and share out the uneven work.
-- **Dataflow methods** choose when operations run and where intermediate results stay.
+- **Precision methods** change how many bits represent a number. A bit is the smallest unit of digital data. These methods also change how much numerical error the application accepts.
+- **Sparse computation** skips values or operations that are known to be unnecessary. It must still find the remaining values. The remaining work is uneven, so it must also divide that work among the arithmetic units.
+- **Dataflow methods** choose when operations run. They also choose where intermediate results are kept. An intermediate result is a value computed partway through the job.
 - **Hardware and software co-design** changes the machine and the program together. The evaluation must then show which change caused the improvement.
 
 ## A fair test holds the job fixed and measures the whole cost
 
 1. Hold the application, the required answer quality and the input sizes fixed.
 2. Compare completion time, energy per completed job, memory use and hardware cost.
-3. Vary the inputs that affect reuse or parallelism.
+3. Vary the inputs that affect reuse or parallelism. Reuse means using a stored value more than once. Parallelism means how many operations can run at the same time.
 
-Suppose a specialized design wins only when all inputs fit in a small memory. Then that memory size is part of the result. The evidence cards below keep the reported conditions. Read them before applying a result to a different application.
+Suppose a specialized design is faster only when all inputs fit in a small memory. Then that memory size is part of the result. The evidence cards below record the test conditions that each paper reported. Read them before applying a result to a different application.
 
-## Follow one result through the machine
+## A dot product shows the four choices every accelerator makes
 
-One small sum shows the four choices every accelerator makes.
+The small sum below shows four choices that every accelerator makes.
 
 A **dot product** multiplies matching entries of two lists, then adds the products.
 
@@ -53,91 +53,91 @@ To compute it, the hardware must hold four inputs, find them, move them to arith
 
 | Choice | What it decides |
 | --- | --- |
-| Representation | How many bits, and which decoding rules, describe each value |
+| Representation | How many bits describe each value, and which rules turn those bits back into the value |
 | Data placement | Where those bits are stored |
 | Scheduling | When each operation runs |
 | Arithmetic | How the stored inputs become a stored output |
 
 A paper can improve one choice while making another more expensive.
 
-**Be careful:** the explanations below link paper evidence through these choices. They do not show a historical trend or a ranking across unrelated applications. The numbers in this theme are teaching calculations, not paper measurements.
+**Be careful:** the explanations below use these four choices to connect the evidence from different papers. They do not show a historical trend. They do not rank results across unrelated applications. The numbers in this theme are teaching calculations, not paper measurements.
 
-## Separate three limits before selecting an accelerator
+## Three separate limits can slow a job, and each needs a different fix
 
-A job is held back by arithmetic or by data traffic. It can also be held back by a chain of steps that must wait for each other.
+A job can be slowed by the time its arithmetic takes. It can be slowed by data traffic, which is the bytes moved between memory and the arithmetic units. These bytes pass through a memory interface, the connection that carries data in and out of a memory. A job can also be slowed by a chain of steps that must wait for each other.
 
 > **Worked example.** A job needs 100 million operations and moves 200 million bytes through its slowest memory interface.
 >
 > - Arithmetic at ten billion useful operations per second: at least 100 million ÷ 10 billion = **10 milliseconds**.
 > - Traffic at ten billion bytes per second: at least 200 million ÷ 10 billion = **20 milliseconds**.
-> - If the two overlap perfectly, 20 milliseconds is a lower bound, not a prediction.
-> - With no overlap, they could take 10 + 20 = **30 milliseconds**, before other costs.
+> - If the two happen fully at the same time, 20 milliseconds is a lower bound, not a prediction. A lower bound is the shortest time possible.
+> - If they do not happen at the same time at all, they could take 10 + 20 = **30 milliseconds**, before other costs.
 
-Now suppose a chain of dependent operations takes thirty milliseconds. Unlimited extra arithmetic cannot finish that chain sooner. Only changing the operations, or how long each one takes, can. This is the third limit: the time along the longest chain of required steps.
+Now suppose a chain of dependent operations takes thirty milliseconds. Adding any amount of extra arithmetic cannot finish that chain sooner. Only two changes can: changing the operations, or changing how long each one takes. This is the third limit. It is the time taken by the longest chain of steps that must run one after another.
 
-So different fixes solve different problems:
+So each limit needs a different fix:
 
-- more multipliers help the arithmetic limit;
-- wider memory interfaces help the traffic limit;
-- faster task start-up helps the waiting limit.
+- more multiplying units help with the arithmetic limit;
+- wider memory interfaces help with the traffic limit;
+- faster task start-up helps with the waiting limit.
 
-A useful evaluation measures actual work, actual traffic at a named interface, and actual waiting. Counting operations in the source program, or bytes in a stored model, does not give those numbers.
+A useful evaluation measures the work actually done, the traffic actually moved through a named interface, and the time actually spent waiting. Counting operations in the source program does not give those numbers. Counting bytes in a stored model does not give them either.
 
-### Representation can save transfers while adding execution work
+### Storing values in fewer bits can reduce data movement but adds decoding work
 
-Fewer bits per value save storage and traffic only if the extra description and decoding cost less.
+In an AI model, a **weight** is a stored number that the model uses in its calculations. Decoding means turning stored bits back into a usable number. Using fewer bits per value saves storage and traffic only if the extra description and the decoding cost less than that saving.
 
-> **Worked example.** Four 8-bit integer weights take 4 bytes, before any metadata.
+> **Worked example.** Four 8-bit integer weights take 4 bytes, before any metadata (extra stored information that describes the data).
 >
-> - At 4 bits each, they take 2 bytes. This works only if 4 bits can express the needed values, or approximation is acceptable.
+> - At 4 bits each, they take 2 bytes. This works only if 4 bits can express the needed values, or if approximate values are acceptable.
 > - Add a 2-byte group descriptor, and the saving for this tiny group is gone: 2 + 2 = 4 bytes.
-> - Larger groups spread the descriptor cost over more values. But one representation then has to suit more values.
+> - Larger groups share one descriptor among more values. But one shared representation then has to fit more values.
 
-Decoding also uses hardware and time. A compact format pays off when its storage or traffic saving is bigger than the decoding and coordination cost. The evidence that counts is bytes actually stored and moved, not the nominal bits per weight.
+Decoding also uses hardware and time. A compact format gives a net saving only when its storage or traffic saving is bigger than the decoding and coordination cost. The evidence that counts is the number of bytes actually stored and moved. The nominal bits per weight, meaning the bit count the format is named for, is not that evidence.
 
-Two papers show this question from different angles:
+Two papers study this question in different ways:
 
-- [HAP's individual explanation](../observed-subthemes/approximate-and-precision-aware-compute.md#explanation-dac-2026-research1999) separates exactly recovering an already quantized activation from preserving the original floating-point result. Its evaluation uses synthesis and simulation, not measured fabricated silicon.
-- [Duet](../observed-subthemes/sparse-and-irregular-compute.md#explanation-dac-2026-research1419) asks the same at bit level. Which digits are redundant? How are signs and positions recovered? What work remains after skipping? Its manuscript is still missing.
+- [HAP's individual explanation](../observed-subthemes/approximate-and-precision-aware-compute.md#explanation-dac-2026-research1999) separates two goals. An activation is a value computed inside an AI model, and a quantized value is one rounded so that it fits in fewer bits. The first goal is exactly recovering an activation that was already quantized. The second goal is preserving the original floating-point result, meaning the result in a number format that can hold fractions. Its evaluation uses synthesis and simulation. Synthesis is the automatic conversion of a design into a circuit, and simulation is running a computer model of it. The evaluation does not measure fabricated silicon.
+- [Duet](../observed-subthemes/sparse-and-irregular-compute.md#explanation-dac-2026-research1419) asks the same question about individual bits. Which digits are redundant? How are signs and positions recovered? What work remains after skipping? Its manuscript is still missing.
 
-**Be careful:** HAP and Duet raise a shared question. Their evidence is not equally complete, and their results are not interchangeable.
+**Be careful:** HAP and Duet raise a shared question. Their evidence is not equally complete. Their results are not interchangeable.
 
-### Sparse values require addresses and completed reductions
+### Skipping zeros still requires recording positions and finishing every sum
 
-Skipping zeros saves arithmetic, but the hardware must still know where each kept value belongs.
+Skipping zeros saves arithmetic. But the hardware must still know where each kept value belongs.
 
 In the dot product above, replace 3 with zero. The second multiplication disappears. But the sparse format must record which position remains, so 2 is still multiplied by 5, not 7. If finding one kept value costs more than the skipped arithmetic, sparsity makes the job slower.
 
-Matrix operations add a second issue. Several kept products may feed one output, so running them at once needs correct adding-up. Reordering independent products is allowed. Dropping a contribution, or reading an unfinished result, is not.
+Matrix operations add a second problem. Several kept products may be added into one output. If these products are computed at the same time, they must still all be added correctly. Adding independent products in a different order is allowed. Leaving out a product is not allowed. Reading a sum before it is finished is not allowed either.
 
-- [PFGEMM](../observed-subthemes/sparse-and-irregular-compute.md#explanation-dac-2026-research138) handles compressed positions and execution order.
+- [PFGEMM](../observed-subthemes/sparse-and-irregular-compute.md#explanation-dac-2026-research138) handles the compressed record of positions and the order in which operations run.
 - [TRIDENT](../observed-subthemes/sparse-and-irregular-compute.md#explanation-dac-2026-research149) keeps intermediate sparse products near the operations that use them next.
 
-Both currently rely on descriptions, not recovered manuscripts. Together they pose a question: can the saved addressing or traffic pay for the added control and stored state?
+Both records currently rely on descriptions of the papers. Their manuscripts have not been recovered. Together they raise one question. Is the saving in address work or traffic larger than the cost of the added control and stored state?
 
-### Ready work and nearby data are not always the same work
+### Keeping workers busy and keeping data close can conflict
 
-A scheduler must trade keeping workers busy against keeping data close.
+A **scheduler** decides which task runs on which worker, and when. A worker is a piece of hardware that runs tasks. The scheduler must balance two goals: keeping workers busy, and keeping data close to the worker that uses it.
 
 An idle worker can run a ready task only after fetching its inputs.
 
 - Sending the task elsewhere may keep workers busier, but adds transfers.
 - Keeping it near its inputs may improve reuse, but leaves another worker idle.
 
-Neither busy workers nor cache reuse is the goal. The goal is finishing the job within time, energy and correctness limits.
+A cache is a small, fast memory placed near a worker. Neither busy workers nor cache reuse is the goal. The goal is finishing the job within time, energy and correctness limits.
 
-- [SALUT](../observed-subthemes/sparse-and-irregular-compute.md#explanation-dac-2026-research935) makes dependency readiness explicit in sparse factorization.
-- [BSGCN](../observed-subthemes/sparse-and-irregular-compute.md#explanation-dac-2026-research1242) and [LTMiner](../observed-subthemes/sparse-and-irregular-compute.md#explanation-dac-2026-research240) make request order and kept data explicit.
+- [SALUT](../observed-subthemes/sparse-and-irregular-compute.md#explanation-dac-2026-research935) makes it explicit when each task's inputs are ready, in sparse factorization. Factorization splits a matrix into simpler matrices that multiply back to it.
+- [BSGCN](../observed-subthemes/sparse-and-irregular-compute.md#explanation-dac-2026-research1242) and [LTMiner](../observed-subthemes/sparse-and-irregular-compute.md#explanation-dac-2026-research240) make explicit the order of requests and which data is kept.
 
-**Be careful:** these papers do not prove one best scheduler. They name competing costs a scheduler must count, for different computations, with source evidence still incomplete.
+**Be careful:** these papers do not prove one best scheduler. They name competing costs that a scheduler must count, for different computations. Their source evidence is still incomplete.
 
-## Do not merge exact compression and approximation into one claim
+## Exact compression and approximation are separate claims
 
-"Preserving the answer" has at least three meanings, and proving one does not prove the others.
+"Preserving the answer" has at least three meanings. Proving one of them does not prove the others.
 
 | Kind of preservation | What it means |
 | --- | --- |
-| Exact codec | Recovers exactly the bits it received |
+| Exact codec (a method that compresses data and then restores it) | Recovers exactly the bits it received |
 | Exact arithmetic | Keeps the result defined for those bits |
 | Application quality | Keeps an acceptable quality score, even if many outputs change |
 
@@ -146,34 +146,34 @@ Two examples:
 - Compressing and exactly recovering the integer 7 says nothing about whether rounding the original real value to 7 was acceptable.
 - Two generated videos can both score well on quality while showing different content.
 
-So a speed claim must come with the benchmark's definition of quality.
+So a speed claim must state how the benchmark defines quality. A benchmark is the standard test used to compare methods.
 
-[SPADE's manuscript-backed explanation](../observed-subthemes/sparse-and-irregular-compute.md#explanation-dac-2026-research680) shows why. Its standard and Turbo settings use different sparse-step schedules. The recovered table reports their timing and output fidelity separately. A higher perceptual-quality score does not show closer similarity to the dense reference. So this evidence cannot be squeezed into one claim of "faster, unchanged inference".
+[SPADE's manuscript-backed explanation](../observed-subthemes/sparse-and-irregular-compute.md#explanation-dac-2026-research680) shows why. Its standard and Turbo settings use different sparse-step schedules. The recovered table reports their timing and output fidelity separately. A perceptual-quality score rates how good the output looks to people. The dense reference is the output computed without skipping anything. A higher perceptual-quality score does not show closer similarity to the dense reference. Inference means running a trained model to produce output. So this evidence does not support one single claim of "faster, unchanged inference".
 
-This is also why the taxonomy needs secondary links. Sparse attention may drop chosen interactions approximately. Bit-level sparsity may remove redundant digits exactly, within an integer format. Both sit under sparsity, but their correctness duties differ.
+This is also why the taxonomy needs secondary links. The taxonomy is the set of categories that this atlas uses to sort papers. In a language model, attention is the step that compares items in the input with each other. Sparse attention may leave out chosen comparisons, which gives an approximate result. Bit-level sparsity may remove redundant digits exactly, within an integer format. Both are filed under sparsity. But they must prove different things about correctness.
 
-**Be careful:** navigation keeps the historical classifications. These conceptual links do not quietly reclassify records or count them twice.
+**Be careful:** the navigation pages keep the historical classifications. These links between ideas do not move records into new categories. They do not count any record twice.
 
-## Three long-term hypotheses worth testing
+## Three long-term hypotheses that still need testing
 
-These are bounded readings of the linked mechanisms, not accepted longitudinal findings. Each says what evidence would weaken it.
+These are limited readings of the linked mechanisms. They are not accepted findings from long-term studies. Each says what evidence would weaken it.
 
 | Hypothesis | Why the mechanism could matter | Evidence that would weaken it |
 | --- | --- | --- |
-| Representation and scheduling increasingly need joint evaluation when arithmetic becomes a smaller cost | Fewer stored bits or indices can alter decoding, task size, and available parallelism | Matched workloads where decoding and coordination outweigh transfer savings, or where traffic was already insignificant |
-| Fine-grained readiness helps primarily when broad synchronization hides substantial independent work | A task can start after its own inputs finish without waiting for unrelated tasks | Dependency chains that dominate runtime, too few ready tasks, or completion-notification cost exceeding removed waiting |
-| Quality-constrained performance is more transferable than unconstrained peak speed for approximate methods | An application needs a usable result, not simply fewer executed operations | Gains disappearing at the required quality threshold or under shifted inputs, longer contexts, or different models |
+| Representation and scheduling increasingly need to be evaluated together when arithmetic becomes a smaller part of the cost | Fewer stored bits or indices can change decoding, task size, and how many operations can run at the same time | Matched workloads where decoding and coordination cost more than the transfer savings, or where traffic was already very small |
+| Starting each task as soon as its own inputs are ready helps mainly when broad synchronization holds back a large amount of independent work (broad synchronization makes many tasks wait for each other at once) | A task can start after its own inputs finish without waiting for unrelated tasks | Dependency chains that take up most of the run time, too few ready tasks, or a cost of signalling task completion that is larger than the waiting removed |
+| For approximate methods, speed measured at a required quality carries over to other uses better than top speed measured with no quality requirement | An application needs a usable result, not simply fewer executed operations | Gains disappearing at the required quality threshold or under shifted inputs, longer contexts, or different models |
 
 Finding more papers with matching titles is not enough to test them. Within each application:
 
 1. compare equivalent input sets, numerical requirements and hardware budgets;
 2. measure the complete job, with the same boundaries;
-3. report spreads and regressions, not only good averages;
+3. report the spread of results and the cases that got worse, not only good averages;
 4. across editions, use the same collection rules, and tell missing manuscripts apart from measured negative results.
 
-**Be careful:** the current sample cannot show that ISCA, DAC or ICCAD leads a trend. It also cannot show that a mechanism is growing. Conference identity is not an experimental control. A useful cross-conference link asks whether separately tested parts can meet one compatible set of requirements. A compiler result, an accelerator result and a layout result are separate evidence. They join up only when their interfaces, formats, sizes and test conditions match.
+**Be careful:** the current sample cannot show that ISCA, DAC or ICCAD is first in a trend. It also cannot show that a mechanism is growing. The conference where a paper appeared is not an experimental control, meaning a condition held fixed so that results can be compared. A useful link between conferences asks whether separately tested parts can meet one compatible set of requirements. A compiler result, an accelerator result and a layout result are separate evidence. They can be combined only when their interfaces, formats, sizes and test conditions match.
 
-## What an end-to-end comparison must retain
+## An end-to-end comparison must count every step of the job
 
 A fast middle step speeds up the whole job only as much as the other steps allow.
 
@@ -181,18 +181,18 @@ A fast middle step speeds up the whole job only as much as the other steps allow
 >
 > - Make the middle stage five times faster: `20 + 10 + 30 = 60` milliseconds, about **1.67×** overall.
 > - Add 15 milliseconds of format conversion: 75 milliseconds, about **1.33×** overall.
-> - Reusing preparation changes the comparison again, and must be reported.
+> - Reusing the preparation work changes the comparison again, and must be reported.
 
-So a connected account follows one input through preparation, conversion, execution, output handling and quality checking. It states:
+So a complete account follows one input through preparation, conversion, execution, output handling and quality checking. It states:
 
 - which steps are timed;
 - which costs are reused;
 - where bytes cross an interface;
 - which failure conditions remain.
 
-Faster arithmetic stays a component result until this accounting supports an application result.
+Faster arithmetic is a result about one component. It becomes a result about the application only when this accounting supports it.
 
-The [precision-aware chapter](../observed-subthemes/approximate-and-precision-aware-compute.md) and [sparse/irregular chapter](../observed-subthemes/sparse-and-irregular-compute.md) now give expanded explanations for each of their papers. Other architecture branches below are still uneven in depth. This theme synthesis does not complete their rewrites, source recovery, classification reconciliation, or independent review.
+The [precision-aware chapter](../observed-subthemes/approximate-and-precision-aware-compute.md) and [sparse/irregular chapter](../observed-subthemes/sparse-and-irregular-compute.md) now give expanded explanations for each of their papers. The other architecture subthemes below are still explained to uneven depth. This summary of the theme does not finish their rewrites. It does not recover their sources. It does not settle differences in their classification. It does not provide their independent review.
 
 ## Subthemes and how to study them
 

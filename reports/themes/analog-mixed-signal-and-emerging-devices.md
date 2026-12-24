@@ -6,50 +6,50 @@ A subtheme is a group of closely related technical problems. A mechanism is the 
 
 [Definitions used in the paper records](../reading-guide-v1.md)
 
-## Here physics itself does part of the computing
+## In these systems, physical effects do part of the computing
 
-- **Digital** circuits hold values as discrete bit patterns.
-- **Analog** computation uses continuously varying quantities such as voltage or current.
+- **Digital** circuits hold values as bit patterns, which can take only separate, fixed values.
+- **Analog** computation uses quantities that can vary smoothly, such as voltage or current.
 - **Optical** computation uses properties of light.
-- **Quantum** computation uses quantum states and operations.
+- **Quantum** computation uses quantum states and operations. Quantum physics describes how matter behaves at the scale of atoms and smaller.
 
-These differ greatly. But each must say exactly how a physical state stands for the input. It must also say how the output is read.
+These approaches differ greatly. But each one must state exactly how a physical state represents the input. Each one must also state how the output is read.
 
-## The device is only part of the cost: conversion and correction count too
+## The device's own operation is only part of the cost: conversion and correction count too
 
 Inputs may need converting from digital values. Outputs may need measuring and converting back.
 
-Noise, temperature, differences between devices, and measurement precision can all change the result. Here, **calibration** adjusts operation using measured device behavior. It also costs time or hardware.
+Noise, which is random unwanted change in a signal, can change the result. Temperature, differences between devices, and measurement precision can also change it. Here, **calibration** adjusts operation using measured device behavior. Calibration also costs time or hardware.
 
-Any claimed saving must include the conversion, control and correction work around the device.
+Any claimed saving must include the conversion, control and correction work done outside the device itself.
 
 ## The subthemes use very different physics, with different accuracy measures
 
-- **Analog circuit automation** designs continuous-signal circuits.
-- **Compute-in-memory** performs operations in or near storage.
-- **Photonic** work uses optical components.
-- **Quantum hardware and control** prepares, manipulates and measures quantum states.
-- **Emerging memory** studies storage technologies with different physical properties.
+- **Analog circuit automation** designs circuits whose signals vary smoothly.
+- **Compute-in-memory** performs calculations inside or next to the memory that stores the data.
+- **Photonic** work uses optical components, which handle light.
+- **Quantum hardware and control** prepares, changes and measures quantum states.
+- **Emerging memory** studies new storage technologies with different physical properties.
 
-Grouping them does not make their accuracy or performance measures interchangeable.
+These subthemes are grouped in one theme. That does not mean their accuracy or performance measures can replace one another.
 
-## A fair test says where the evidence comes from and counts the full path
+## A fair test says where the evidence comes from and counts the whole path from input to output
 
 1. Say whether the evidence comes from equations, simulation, a fabricated device, or a complete system.
-2. Report precision, error, calibration, conversion cost, temperature and device variation, under the intended workload.
+2. Report precision, error, calibration, conversion cost, temperature and device variation, under the intended workload. The workload is the set of tasks the system is meant to run.
 
-A low-energy device operation shows one component cost. An application claim needs the full path from inputs to usable outputs.
+A device operation that uses little energy shows the cost of only one part. A claim about a whole application needs the cost of the full path from inputs to usable outputs.
 
-## Follow a number through its physical representation
+## Track how a number is held as a physical quantity
 
-When physics does arithmetic, the way a number is stored as a voltage sets its precision.
+When a physical effect does arithmetic, the way a number is held as a voltage sets how precise it is.
 
 A computation must represent its inputs, transform them, and make its output available.
 
 - In a **digital** interface, a value may be a bit pattern.
-- In an **analog** operation, a continuously varying quantity stands for a value within a defined range. Voltage and current are examples.
+- In an **analog** operation, a quantity that can vary smoothly stands for a value within a defined range. Voltage and current are examples.
 
-**Conversion** links the two. It is part of the computation's cost and error, not a detail to ignore.
+**Conversion** changes a value from one of these forms into the other. It adds to the computation's cost and error. It is not a detail to ignore.
 
 > **Worked example.** Voltages from 0 to 1 volt stand for numbers from 0 to 1.
 >
@@ -59,11 +59,11 @@ A computation must represent its inputs, transform them, and make its output ava
 
 So precision comes from three things together: the mapping, the device and the measurement. The number of output bits alone does not set it.
 
-**Be careful:** these examples are independent teaching constructions. The linked chapters keep their manuscript, description, simulation and measured-device boundaries. Grouping analog, photonic, quantum and emerging-memory systems under one theme does not make them interchangeable.
+**Be careful:** these examples were made up for teaching. They are not taken from the papers. The linked chapters keep separate the evidence that comes from a manuscript, from a short description, from simulation and from a measured device. Analog, photonic, quantum and emerging-memory systems are grouped under one theme. That does not make them able to replace one another.
 
-## Conversion establishes both a range and a resolution
+## Conversion sets both a range and a resolution
 
-A converter fixes which values can be told apart, and which cannot be recovered at all.
+A converter fixes which values can be told apart, and which cannot be recovered at all. Its **range** is the span of values it accepts. Its **resolution** is the smallest difference between values that it can tell apart.
 
 - A **digital-to-analog converter** turns a code into a physical signal.
 - An **analog-to-digital converter** assigns a code to a measured signal.
@@ -72,31 +72,31 @@ A converter fixes which values can be told apart, and which cannot be recovered 
 >
 > 1,000 millivolts ÷ 256 ≈ **3.906 millivolts** per interval.
 
-More codes can tell smaller intervals apart in the ideal model. They do not remove noise, distortion, or uncertainty in the input.
+More codes can tell smaller intervals apart in the ideal model. They do not remove noise, distortion, or uncertainty in the input. Distortion is a change in the signal that follows a fixed pattern instead of being random.
 
-An input outside the supported range can **saturate**: different physical values all give the same limiting code. From that code alone, no later arithmetic can tell which original value it was, without extra information or assumptions. Inside the range, random error and systematic distortion are separate problems.
+An input outside the supported range can **saturate**: different physical values all give the same code at the edge of the range. From that code alone, no later arithmetic can tell which original value produced it. This holds unless extra information or assumptions are used. Inside the range, random error and systematic distortion are separate problems.
 
-The range is a trade-off at a fixed number of codes:
+When the number of codes is fixed, choosing the range is a trade-off:
 
 - A wider range prevents saturation, but makes intervals wider.
-- A narrower range improves nominal resolution, but excludes valid inputs.
+- A narrower range improves nominal resolution, which is the resolution on paper, but excludes valid inputs.
 
-So report the input distribution and the required error, not just the converter width.
+So report how the input values are spread, which is the input distribution. Also report the required error. Do not report only the converter width, which is its number of bits.
 
-## Physical arithmetic needs a stated operating model
+## Arithmetic done by device physics works only under a stated model
 
-In principle a device can multiply and add for free. That holds only under a stated model, with a stated encoding for every value.
+In principle a device can multiply and add with no added cost. That holds only under a stated model of how the device behaves. Every value also needs a stated encoding, which is a rule for how the value is represented.
 
-Apply a voltage to a **conductance** (how easily a device passes current). Under a simple linear model, the current equals their product. Adding currents together gives a sum of products. The opportunity: let device physics do part of the sum. Then not every multiplication has to run in digital logic.
+Apply a voltage to a **conductance** (how easily a device passes current). Under a simple linear model, the current equals their product. Adding currents together gives a sum of products. This is the opportunity: the device physics can do part of the sum. Then not every multiplication has to run in digital logic.
 
 The implementation must still handle:
 
-- signed values;
+- signed values, which can be negative as well as positive;
 - finite operating ranges;
-- wiring effects;
-- how the output is sensed.
+- effects of the wires that connect the devices;
+- how the output is measured (sensed).
 
-A conductance cannot represent any signed real number without an encoding method. Large arrays can also behave differently from one isolated device, because their wiring changes the applied and observed signals.
+A conductance cannot represent any signed real number without an encoding method. Large arrays, which are grids of many devices, can also behave differently from one isolated device. This happens because their wiring changes the applied and observed signals.
 
 The [analog compute-in-memory chapter](../observed-subthemes/analog-compute-in-memory.md) lists relevant proposals. Judge them after counting input preparation, output conversion, corrections and data movement. An efficient internal operation does not mean an equally efficient complete application.
 
@@ -112,11 +112,11 @@ The [analog compute-in-memory chapter](../observed-subthemes/analog-compute-in-m
 >
 > Halving arithmetic energy saves 0.5 unit: **5%** of the total.
 
-Where you draw the accounting boundary can change how a large device-level gain should be read.
+Which steps are included in the cost count can change how a large gain at the device level should be interpreted.
 
 ## Calibration cannot recover information that was never observed
 
-Correction can undo a known, stable distortion, but not noise or clipping it never saw.
+Correction can undo a distortion that is known and does not change. It cannot undo noise or clipping that it never observed. Clipping is the cutting off of values at the edge of the range.
 
 **Calibration** uses observations to estimate and compensate for departures from intended behavior.
 
@@ -124,87 +124,87 @@ Correction can undo a known, stable distortion, but not noise or clipping it nev
 >
 > - Correction: subtract 0.02, then divide by 1.1.
 > - This works only while those two parameters still apply.
-> - If they drift with temperature or time, the correction becomes inaccurate.
+> - If they change slowly (drift) with temperature or time, the correction becomes inaccurate.
 
-This simple formula does not remove unobserved random noise, or undo arbitrary clipping. Two different inputs giving the same saturated output cannot be told apart from that output. A learned correction may use extra structure in the signal, but then it works only when that structure is present.
+This simple formula does not remove random noise that was not observed. It does not undo arbitrary clipping. Two different inputs giving the same saturated output cannot be told apart from that output. A learned correction may use extra regular patterns in the signal. Then it works only when those patterns are present.
 
-[The ADC-calibration discussion](../observed-subthemes/analog-calibration-and-modeling.md#blind-adc-calibration-what-the-output-metrics-mean) separates converter test-chip measurements from an integrated correction engine running at the required live sample rate. "Train once" does not, by itself, show transfer to every device, input or unforeseen error. Model storage, inference latency, power and supported operating conditions still matter.
+An ADC is an analog-to-digital converter. [The ADC-calibration discussion](../observed-subthemes/analog-calibration-and-modeling.md#blind-adc-calibration-what-the-output-metrics-mean) keeps measurements from a converter test chip separate from a correction unit that is built into the chip and runs at the required live sample rate. The sample rate is the number of measurements taken per second. "Train once" does not, by itself, show that the method works on every device, every input or every unforeseen error. The storage the model needs still matters. Inference latency, which is the delay before the model gives its answer, still matters. Power and the supported operating conditions also still matter.
 
 Different accuracy measures answer different questions:
 
-- **Noise-and-distortion ratios** describe signal quality under a measurement convention.
+- **Noise-and-distortion ratios** describe signal quality under an agreed way of measuring it.
 - **Application accuracy** counts or scores task outcomes.
-- A **relative preservation ratio** is not an absolute accuracy.
+- A **relative preservation ratio** says what share of a baseline accuracy is kept. It is not an absolute accuracy.
 
 > **Worked example.** Keeping 99% of a baseline accuracy of 80%: 0.99 × 80% = **79.2%**, not 99% task accuracy.
 
-## Measured duration and extrapolated duration must remain separate
+## A measured time span and a predicted time span must stay separate
 
 A week of measurements and a ten-year prediction are different kinds of evidence.
 
-A memory device can change its electrical state over time, even when the stored information should not change. A compensation method may predict future behavior from a fitted drift model. That prediction is not the same evidence as watching the device for that long.
+A memory device can change its electrical state over time, even when the stored information should not change. This slow change is called drift. A compensation method may predict the device's future behavior from a drift model, which is a formula fitted to measured changes. That prediction is not the same evidence as observing the device for that long.
 
-The [VeRA+ discussion](../observed-subthemes/analog-calibration-and-modeling.md#vera-correcting-memory-drift-without-retraining-on-the-chip) keeps a one-week measured-device interval separately from ten-year simulated drift. It also separates offline preparation from the absence of on-chip retraining. A compact correction format can cut storage overhead, without a matching cut in energy or elapsed time.
+The [VeRA+ discussion](../observed-subthemes/analog-calibration-and-modeling.md#vera-correcting-memory-drift-without-retraining-on-the-chip) keeps a one-week interval of measurements on a real device separate from ten years of simulated drift. It also keeps the preparation done offline, away from the chip, separate from the fact that the chip does no retraining. A compact correction format can reduce the extra storage needed. That does not mean energy or elapsed time fall by a matching amount.
 
-To test long-term transfer:
+To test whether the correction keeps working over the long term:
 
-1. vary the device population and operating conditions;
+1. vary the set of devices tested and the operating conditions;
 2. keep the leftover (residual) errors;
-3. check where the extrapolation stops matching observations.
+3. check where the extrapolation, which is the prediction beyond the measured time, stops matching observations.
 
-A model that fits one interval well still needs evidence for the later interval, and for the intended deployment population.
+A model that fits one interval well still needs evidence for the later interval. It also needs evidence for the devices it is meant to be used on.
 
-## A circuit representation needs electrical context
+## A description of a circuit needs its electrical details, not only its connections
 
-Knowing which terminals connect is not enough to predict how a circuit behaves electrically.
+Knowing which terminals connect is not enough to predict how a circuit behaves electrically. A terminal is a point where a wire attaches to a part.
 
-**Connectivity** says which terminals are joined. The same connectivity can behave differently when component values, supply, loading or physical layout change. So a learning model that predicts an electrical property needs the information that drives that property.
+**Connectivity** says which terminals are joined. Circuits with the same connectivity can behave differently when component values, the power supply, the load or the physical layout change. So a learning model that predicts an electrical property needs the information that causes that property.
 
-[Hyperanalog's explanation](../observed-subthemes/analog-circuit-learning.md#a-learned-representation-is-not-yet-a-circuit-result) keeps the captured source's missing targets, datasets and measurements. "Hypergraph" names a representation where one relationship can join several objects. It does not say which electrical constraints are encoded. A learned model counts as engineering evidence only when it serves a stated later task and a checked decision. Its name proves nothing.
+[Hyperanalog's explanation](../observed-subthemes/analog-circuit-learning.md#a-learned-representation-is-not-yet-a-circuit-result) records what the captured source is missing: its targets, datasets and measurements. "Hypergraph" names a representation where one relationship can join several objects. It does not say which electrical constraints are encoded. A learned model counts as engineering evidence only when it serves a stated later task and a checked decision. Its name proves nothing.
 
-This links to [AI-assisted EDA](ai-assisted-eda.md): prediction, generation and checking stay separate roles. A circuit predicted to be good must still meet its requirements under the intended conditions.
+The same point appears in [AI-assisted EDA](ai-assisted-eda.md): prediction, generation and checking stay separate jobs. A circuit predicted to be good must still meet its requirements under the intended conditions.
 
-## Keep different physical computing approaches distinct
+## Keep the different physical ways of computing separate
 
-Optical, quantum and analog systems share the need to count input and output costs, but not a correctness measure.
+Optical, quantum and analog systems all need their input and output costs counted. They do not share one measure of correctness.
 
-- **Optical** systems carry information in properties of light, and need suitable preparation and measurement.
-- **Quantum** systems manipulate quantum states, and produce measurement outcomes under their own model.
+- **Optical** systems carry information in properties of light. They need suitable preparation and measurement.
+- **Quantum** systems change quantum states. They produce measurement outcomes under their own model.
 
-Classical controllers and data movement can be large parts of either. Sharing the need for input/output accounting does not mean sharing a correctness metric or equal numerical precision.
+Classical controllers, which are ordinary electronic control circuits, can be large parts of either kind of system. Data movement can be a large part too. Both kinds of system need input and output costs counted. That does not mean they share a correctness measure or equal numerical precision.
 
-The expanded [neuromorphic, quantum, and non-von-Neumann chapter](../observed-subthemes/neuromorphic-quantum-and-non-von-neumann.md) separates physical numerical computation, optical representation, classical quantum control, compilation and simulation.
+The expanded [neuromorphic, quantum, and non-von-Neumann chapter](../observed-subthemes/neuromorphic-quantum-and-non-von-neumann.md) keeps these topics separate: numerical computation done by physical effects, representing values with light, classical control of quantum systems, compilation and simulation. Compilation means translating a program into operations the hardware can run.
 
 - A control processor's response time is not a quantum algorithm's end-to-end speedup.
 - A simulation result is not measured operation of the real device.
 
-**Be careful:** the taxonomy still has broad, overlapping labels. These links are conceptual navigation, not silent reclassification, and not evidence that every technology solves the same problem.
+**Be careful:** the taxonomy, which is the list of categories, still has broad labels that overlap. These links connect related ideas for the reader. They do not quietly move papers into other categories. They are not evidence that every technology solves the same problem.
 
-## Compare the complete path under an output requirement
+## Compare the whole path from input to output against a required output quality
 
-Each claimed device benefit needs companion evidence about the whole path.
+Each claimed device benefit needs further evidence about the whole path.
 
-| Claimed benefit | Required companion evidence |
+| Claimed benefit | Evidence that must come with it |
 | --- | --- |
-| More nominal representable levels | Usable range, noise, distortion, and effective discrimination |
+| More nominal representable levels | Usable range, noise, distortion, and effective discrimination (how many levels can actually be told apart) |
 | Low-energy device arithmetic | Conversion, sensing, control, correction, and transfer costs |
 | Reusable calibration | Unfamiliar-device behavior, update needs, and live execution cost |
 | Long-term accuracy preservation | Measured duration, extrapolation assumptions, and absolute task quality |
 | A better learned circuit model | Defined targets, appropriate data splits, and validated downstream decisions |
 
-The [architecture theme](architecture-and-accelerators.md) explains the numerical boundary. The [systems theme](systems-applications-and-workloads.md) explains the completed-task boundary. Both apply here. Holding only the internal operation count fixed can miss changed outputs, extra preparation, or unusable response time.
+The [architecture theme](architecture-and-accelerators.md) explains the numerical boundary. The [systems theme](systems-applications-and-workloads.md) explains the completed-task boundary. Both apply here. A comparison that keeps only the internal operation count equal can miss changed outputs, extra preparation, or a response time too slow to use.
 
-## Long-term hypotheses and disconfirming tests
+## Three long-term ideas, and the tests that could show them wrong
 
-Three readings are worth testing; each names what would weaken it.
+Three possible interpretations are worth testing. For each one, the table says what result would weaken it.
 
 | Hypothesis | Test | What would weaken it |
 | --- | --- | --- |
-| Better physical arithmetic shifts more of the total cost to conversion and control | Measure component and total costs under matched output requirements | Those surrounding costs are already small, or fall along with the device cost |
-| Reusable compensation can cut per-device engineering effort when leftover errors stay predictable | Test held-out devices, changed inputs, temperature ranges and elapsed time, charging for preparation and updates | Correction fails outside familiar conditions, or eats the expected benefit |
-| Device advantages become usable only with representation-aware co-design | Compare the same computation with explicit encoding, range, error and output checks | Gains disappear after conversion, or at the application's required quality |
+| As physical arithmetic gets better, more of the total cost moves to conversion and control | Measure the cost of each part and the total cost, with the same required output quality | Those surrounding costs are already small, or they fall along with the device cost |
+| Reusable compensation can reduce the engineering effort needed for each device when leftover errors stay predictable | Test devices that were held out from preparation, changed inputs, temperature ranges and elapsed time, and count the cost of preparation and updates | Correction fails outside familiar conditions, or its cost cancels the expected benefit |
+| Device advantages become usable only when the device and the way numbers are represented are designed together (representation-aware co-design) | Compare the same computation with explicit encoding, range, error and output checks | Gains disappear after conversion, or at the application's required quality |
 
-These are bounded interpretations, not established ISCA–DAC–ICCAD time trends or claims that one technology will replace another. Comparable tasks, evidence depth, hardware conditions and editions are still needed.
+These are interpretations with stated limits. They are not established ISCA–DAC–ICCAD time trends. They are not claims that one technology will replace another. Comparable tasks, evidence depth, hardware conditions and conference editions are still needed.
 
 **Be careful:** this overview is not the end of the work. The paper write-ups are uneven. Full sources, device checks and independent review are still open.
 

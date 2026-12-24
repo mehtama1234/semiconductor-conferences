@@ -38,16 +38,16 @@
 <p>A subtheme is a group of closely related technical problems. A mechanism is the specific change that a paper proposes. The explanation below describes the subject. The linked paper records say what evidence each paper has.</p>
 <p><a href="../guide/reading-guide-v1.html">Definitions used in the paper records</a></p>
 <div class="rs-sh"><h2 class="rs-h2">Splitting a system into several dies adds boundaries data must cross</h2></div>
-<p>A <strong>die</strong> is a piece of semiconductor carrying circuits. A package can connect several dies. When they are designed as parts of one larger system they are often called <strong>chiplets</strong>. A <strong>three-dimensional (3D)</strong> design stacks active layers or dies on top of each other.</p>
-<p>Splitting lets different functions use different manufacturing processes. The cost is that communication must cross extra physical boundaries.</p>
+<p>A <strong>die</strong> is a piece of semiconductor with circuits built on it. A <strong>package</strong> is the housing that holds dies and connects them to the rest of a system.</p><p>A package can connect several dies. When they are designed as parts of one larger system they are often called <strong>chiplets</strong>.</p><p>A <strong>three-dimensional (3D)</strong> design stacks active layers or dies on top of each other. An active layer is one that contains working circuits.</p>
+<p>Splitting a system into several dies lets different functions be made with different manufacturing processes. The cost is that communication must cross extra physical boundaries.</p>
 <div class="rs-sh"><h2 class="rs-h2">Each boundary costs area, energy, <i>time and heat</i></h2></div>
 <ul>
 <li>A link between dies uses area, energy and time.</li>
-<li>The package must deliver current to, and remove heat from, every active part.</li>
-<li>Stacked parts can sit far from a good cooling path.</li>
+<li>The package must deliver current to every active part. It must also remove heat from every active part.</li>
+<li>Stacked parts can sit far from the route by which heat leaves the package most easily.</li>
 </ul>
 <p>So moving computation between dies changes communication and temperature together. A system choice cannot be judged from the speed of one die alone.</p>
-<div class="rs-sh"><h2 class="rs-h2">The subthemes split, connect, cool, <i>or design the package</i></h2></div>
+<div class="rs-sh"><h2 class="rs-h2">The subthemes divide the system, connect the parts, control heat, <i>or design the package</i></h2></div>
 <ul>
 <li><strong>Partitioning</strong> decides which functions belong together.</li>
 <li><strong>Interconnect</strong> designs the communication between the parts.</li>
@@ -60,53 +60,53 @@
 <li>State die sizes, link rates, cooling, power assumptions, workload placement and the manufacturing assumptions used for cost.</li>
 <li>Compare the full system under the same temperature and performance limits.</li>
 </ol>
-<p>A thermal simulation supports a temperature prediction under its model. Reliability and yield of manufactured parts need their own evidence.</p>
-<div class="rs-sh"><h2 class="rs-h2">Follow the information crossing a die boundary</h2></div>
-<p>Splitting work across dies makes each part cheaper or faster, but adds a cost wherever data crosses between them.</p>
+<p>A thermal simulation supports a temperature prediction under its model. Reliability of manufactured parts needs its own evidence. So does yield, which is the share of manufactured parts that work.</p>
+<div class="rs-sh"><h2 class="rs-h2">Data crossing a die boundary adds time and cost</h2></div>
+<p>Splitting work across dies makes each part cheaper or faster. But it adds a cost wherever data crosses between them.</p>
 <p><strong>Partitioning</strong> a computation assigns operations and storage to different physical parts. A producer on one die may need to send its result to a consumer on another.</p><p>The consumer cannot use it until the bytes arrive. The connection also takes space and energy, and both ends need power and cooling.</p>
 <blockquote>
 <p><strong>Worked example (illustrative, not from a paper).</strong> Two stages run one after the other.</p>
 <ul>
 <li>One implementation: 3 + 3 = <strong>6 milliseconds</strong>.</li>
-<li>Partitioned: each stage drops to 2 milliseconds, but a 3-millisecond transfer sits between them. The total is 2 + 3 + 2 = <strong>7 milliseconds</strong>.</li>
+<li>Partitioned: each stage drops to 2 milliseconds, but a 3-millisecond transfer is needed between them. The total is 2 + 3 + 2 = <strong>7 milliseconds</strong>.</li>
 </ul>
-<p>Overlapping different requests may raise throughput<span class="ck-gloss"> (how much work is finished per second)</span>. It does not remove the dependency inside this request.</p>
+<p>Working on different requests at the same time may raise throughput, which is the number of requests finished per second. It does not remove the dependency inside this request.</p>
 </blockquote>
-<p>So the starting question for chiplets is: which costs shrink inside each part, and which appear at the boundaries?</p>
-<p><strong>Be careful:</strong> linked articles keep their source-specific conditions and gaps. This parent synthesis does not establish a manufactured system.</p>
-<div class="rs-sh"><h2 class="rs-h2">A physical boundary needs more than a logical connection</h2></div>
-<p>A link between dies needs real hardware and rules, and a shorter link is not automatically faster for the application.</p>
-<p>A circuit connection describes how signals should relate. Building it needs transmitters, receivers, wiring, timing rules, and a way to match requests with responses where needed.</p>
+<p>So the first question to ask about chiplets is this: which costs shrink inside each part, and which costs appear at the boundaries?</p>
+<p><strong>Be careful:</strong> linked articles keep the conditions and gaps of their own sources. This summary article does not establish a manufactured system.</p>
+<div class="rs-sh"><h2 class="rs-h2">A physical link between dies needs more than a logical connection</h2></div>
+<p>A link between dies needs real hardware and rules. A shorter link is not automatically faster for the application.</p>
+<p>A circuit connection describes how signals should relate. Building it needs transmitters, receivers, wiring, timing rules, and, where needed, a way to match each request with its response.</p>
 <p>A package can:</p>
 <ul>
 <li>connect dies side by side through an interconnection structure; or</li>
 <li>stack active dies or layers on top of each other.</li>
 </ul>
 <p>These differ in distance, connection density, assembly needs and heat paths.</p>
-<p>Shorter distance alone does not mean lower application latency<span class="ck-gloss"> (the wait for one result)</span>. A link may need buffering, conversion between interfaces, or coordination across different clocks. More bandwidth<span class="ck-gloss"> (how many bytes a link can move per second)</span> helps only when the workload offers enough independent transfers, and both ends can keep up.</p>
+<p>Latency is the delay before a result arrives. Shorter distance alone does not mean lower application latency<span class="ck-gloss"> (the wait for one result)</span>.</p><p>A link may need buffering, which means holding data while it waits. It may need conversion between interfaces.</p><p>It may need coordination across different clocks. Bandwidth is the number of bytes a link can carry each second.</p><p>More bandwidth<span class="ck-gloss"> (how many bytes a link can move per second)</span> helps only when the workload offers enough independent transfers. Both ends must also be able to send and receive at that rate.</p>
 <ul>
-<li>The <a href="../subthemes/chiplet-interconnects.html">interconnect chapter</a> groups representation and network-design proposals.</li>
+<li>The <a href="../subthemes/chiplet-interconnects.html">interconnect chapter</a> groups proposals about how data is represented and how the network between dies is designed.</li>
 <li>The <a href="../subthemes/advanced-packaging-and-interconnect.html">advanced-packaging chapter</a> covers physical connection structures.</li>
 </ul>
-<p><strong>Be careful:</strong> their results concern different parts of the path. A shared word such as "bandwidth" cannot rank them unless the transferred work and measurement boundary match.</p>
-<div class="rs-sh"><h2 class="rs-h2">Partition according to communication, <i>not component count alone</i></h2></div>
-<p>What matters at a cut is how much data crosses it and when, not how many wires it cuts.</p>
+<p><strong>Be careful:</strong> their results concern different parts of the path that data takes. A shared word such as "bandwidth" cannot rank them. It can do so only if the transferred work and the boundary of what was measured are the same.</p>
+<div class="rs-sh"><h2 class="rs-h2">Choose a split by the data that crosses it, <i>not only by how many parts it separates</i></h2></div>
+<p>What matters at a cut is how much data crosses it and when. The number of wires it cuts is not what matters.</p>
 <p>Two partitions can cut the same number of logical connections, yet move very different amounts of data:</p>
 <ul>
 <li>one cut may carry a control bit now and then;</li>
-<li>another may carry a large tensor every step.</li>
+<li>another may carry a large tensor, which is a large multi-dimensional table of numbers, every step.</li>
 </ul>
-<p>They may also sit on different dependency paths. Counting crossings can guide design, but traffic volume, burst timing and criticality decide the extra cost.</p>
+<p>They may also sit on different dependency paths. A dependency path is a chain of steps where each step waits for the one before.</p><p>Counting crossings can guide design. But three things decide the extra cost: how much traffic crosses, when bursts of traffic happen, and whether the crossing lies on the path that sets the total time.</p>
 <blockquote>
 <p><strong>Worked example (lower bound).</strong> Move 100 million bytes over an interface sustaining 50 billion bytes per second.</p>
 <p>100,000,000 ÷ 50,000,000,000 = 0.002 seconds = <strong>2 milliseconds</strong>.</p>
 </blockquote>
-<p>That excludes request setup, contention, protocol overhead outside the stated useful bandwidth, and any wait before the transfer starts. A peak physical signaling rate is not automatically the sustained useful byte rate.</p>
-<p><a href="../subthemes/chiplet-system-architecture.html#chiplanner-partition-with-an-estimate-of-the-physical-consequences">ChiPlanner's discussion</a> ties partitioning to rough placement and timing. Its description-level evidence leaves absolute timing and cost-model conditions open. The real question: do early estimates pick splits that stay good once the chip is laid out? Scoring well inside the splitting tool is not enough.</p>
-<p>This links to the <a href="physical-design-and-manufacturing.html">physical-design theme</a>. Legal geometry, extracted effects, clock behavior and power delivery must all survive the partition. A good early partition stays a candidate until those checks are applied to the assembled result.</p>
-<div class="rs-sh"><h2 class="rs-h2">Phase-specific hardware adds a scheduling obligation</h2></div>
-<p>Giving each phase its own hardware only pays if the phases stay balanced and the hand-off is counted.</p>
-<p>Language-model prompt processing and later token generation can offer different amounts of parallel work and data reuse. Specializing hardware for each phase may make each more efficient on its own. The design must then pass the needed state between them, and balance demand.</p>
+<p>That time excludes request setup. It excludes contention, which is several transfers competing for the same link.</p><p>It excludes protocol overhead outside the stated useful bandwidth. Protocol overhead is the extra data and time spent following the link's transfer rules.</p><p>It excludes any wait before the transfer starts. A peak physical signaling rate is not automatically the useful byte rate that the link can keep up over time.</p>
+<p><a href="../subthemes/chiplet-system-architecture.html#chiplanner-partition-with-an-estimate-of-the-physical-consequences">ChiPlanner's discussion</a> ties partitioning to a rough placement of the parts and a rough estimate of timing. Its evidence comes only from a description of the paper.</p><p>That evidence leaves the absolute timing and the conditions of its cost model open. The question that matters is this: do early estimates pick splits that stay good once the chip is laid out?</p><p>Scoring well inside the splitting tool is not enough.</p>
+<p>This links to the <a href="physical-design-and-manufacturing.html">physical-design theme</a>. Legal geometry means shapes that obey the manufacturing rules.</p><p>Extracted effects are the electrical effects calculated from the finished layout. Legal geometry, extracted effects, clock behavior and power delivery must all still be correct after the partition.</p><p>A good early partition remains only a candidate until those checks are applied to the assembled result.</p>
+<div class="rs-sh"><h2 class="rs-h2">Separate hardware for each phase must be scheduled so the phases stay balanced</h2></div>
+<p>Giving each phase its own hardware gives a benefit only if the phases stay balanced and the hand-off between them is counted.</p>
+<p>A language model first processes the prompt, which is the text it is given. It then generates its answer one token at a time.</p><p>A token is a small piece of text. These two phases can offer different amounts of parallel work and data reuse.</p><p>Specializing hardware for each phase may make each more efficient on its own. The design must then pass the needed state between the phases.</p><p>It must also balance the demand on each phase.</p>
 <blockquote>
 <p><strong>Worked example.</strong> Under the same request mix:</p>
 <ul>
@@ -116,18 +116,18 @@
 <p>End-to-end throughput cannot exceed <strong>60</strong> without changing the mix or adding capacity.</p>
 </blockquote>
 <p>The first phase's idle time, or its growing queue of waiting work, is part of the system's behavior. Different prompt and output lengths can change which phase is the limit.</p>
-<p>The manuscript-backed <a href="../subthemes/chiplet-system-architecture.html#duet-give-different-inference-phases-different-hardware">DUET explanation</a> keeps that boundary:</p>
+<p>The manuscript-backed <a href="../subthemes/chiplet-system-architecture.html#duet-give-different-inference-phases-different-hardware">DUET explanation</a> states these limits of the study:</p>
 <ul>
 <li>the study assumes matched phase throughput, without an explicit multi-request scheduler;</li>
 <li>it uses simulation and synthesis;</li>
 <li>it models its baseline<span class="ck-gloss"> (the existing method a new result is compared against)</span> rather than measuring a complete baseline service.</li>
 </ul>
 <p>Its chiplet<span class="ck-gloss"> (a small die that is combined with others in one package)</span> area scaling is not evidence from a fabricated package.</p>
-<p><strong>Be careful:</strong> this DUET is the phase-specific hybrid-model architecture, not the bit-sparsity Duet in the architecture chapter. Similar names must not merge their mechanisms or results.</p>
-<p>The <a href="systems-applications-and-workloads.html">systems theme</a> adds a further duty: judge queueing, admission, first response and generation pace together.</p>
-<div class="rs-sh"><h2 class="rs-h2">Thermal feasibility is spatial and time-dependent</h2></div>
-<p>Temperature depends on where heat is made and how it escapes, not only on total power.</p>
-<p><strong>Power</strong> is the rate of energy use. The <strong>temperature</strong> depends on where heat is produced and how it flows through materials to the surroundings.</p><p>Two designs with the same total power can have different hot spots. Grouping power-dense parts together can raise local temperature, even at fixed total power.</p>
+<p><strong>Be careful:</strong> this DUET is the phase-specific hybrid-model architecture, not the bit-sparsity Duet in the architecture chapter. The two have similar names. Their mechanisms and results must be kept apart.</p>
+<p>The <a href="systems-applications-and-workloads.html">systems theme</a> adds a further requirement. Queueing, admission, first response and generation pace must be judged together. Admission is the decision about which requests to accept.</p>
+<div class="rs-sh"><h2 class="rs-h2">Whether a design stays within temperature limits depends on where heat is made and on time</h2></div>
+<p>Temperature depends on where heat is made and how the heat flows away, not only on total power.</p>
+<p><strong>Power</strong> is the rate of energy use. The <strong>temperature</strong> depends on where heat is produced and how it flows through materials to the surroundings.</p><p>Two designs with the same total power can have different hot spots. A hot spot is a small area that is much hotter than the area around it.</p><p>Grouping power-dense parts together can raise local temperature, even at fixed total power. Thermal resistance is the temperature rise for each watt of heat that flows along a path.</p>
 <blockquote>
 <p><strong>Worked example (simplified steady state).</strong> Temperature rise = power × thermal resistance.</p>
 <p>20 watts through a path of 2 kelvin per watt: 20 × 2 = <strong>40 kelvin</strong> rise.</p>
@@ -138,11 +138,11 @@
 <li>A changing workload also needs a <strong>transient</strong> model of how temperatures evolve.</li>
 </ul>
 <p>A predictor tested on one cooling setup or power map is not tested on another. A different stack or a sudden power change needs its own check.</p>
-<p>The <a href="../subthemes/3d-stacking-and-thermal-management.html">thermal chapter</a> separates prediction, reconstruction from observations, and control. LegoTherm's reduced models, learned predictors and analytical solvers there have different recorded scopes and error definitions.</p>
+<p>The <a href="../subthemes/3d-stacking-and-thermal-management.html">thermal chapter</a> separates three tasks: prediction, reconstruction of temperatures from observations, and control. LegoTherm's reduced models, learned predictors and analytical solvers there have different recorded scopes and error definitions.</p>
 <p><strong>Be careful:</strong> a low average temperature error does not bound the error at the hottest spot. A faster prediction does not prove safe control.</p>
-<div class="rs-sh"><h2 class="rs-h2">Cooling and throttling belong in performance accounting</h2></div>
-<p>If heat forces a slowdown, the slower rate is the real performance.</p>
-<p>A design may lower its clock frequency to stay within a temperature limit. That keeps it running, but cuts sustained work per second. Reporting performance before the thermal response settles hides this trade-off.</p>
+<div class="rs-sh"><h2 class="rs-h2">Slowing down to limit heat must be counted in performance</h2></div>
+<p>If heat makes a design slow down, the slower rate is its real performance.</p>
+<p>A design may lower its clock frequency to stay within a temperature limit. This is called throttling.</p><p>It keeps the design running. But it cuts the amount of work done per second over a long run.</p><p>If performance is reported before the temperature and the response to it have settled, this trade-off is not shown.</p>
 <blockquote>
 <p><strong>Worked example (illustrative ten-second run).</strong></p>
 <ul>
@@ -152,25 +152,25 @@
 </ul>
 </blockquote>
 <p>A fair comparison states start-up conditions, cooling, workload length, and the temperature rule that changes operation.</p>
-<p>Moving work to a cooler region can also move its data, break reuse, or overload another connection. The thermal benefit must be weighed with those costs.</p>
+<p>Moving work to a cooler region can also require moving its data. It can stop data from being reused where it is already stored.</p><p>It can send more traffic over another connection than that connection can carry. The thermal benefit must be weighed together with those costs.</p>
 <p><strong>Be careful:</strong> temperature simulation supports a prediction under its model. It does not, alone, establish long-term reliability of manufactured parts.</p>
-<div class="rs-sh"><h2 class="rs-h2">Assembly and testing change the cost denominator</h2></div>
+<div class="rs-sh"><h2 class="rs-h2">Assembly and testing change the cost of each working package</h2></div>
 <p>Count the cost per working package delivered, not per package attempted.</p>
-<p>Smaller, separately made parts can be tested and selected before assembly. But the package brings its own cost and failures. A useful cost model states:</p>
+<p>Smaller, separately made parts can be tested and selected before assembly. But the package brings its own cost and its own failures. A useful cost model states:</p>
 <ul>
 <li>die cost;</li>
-<li>screening;</li>
+<li>screening, which is testing dies to reject faulty ones;</li>
 <li>assembly;</li>
-<li>rework, where possible;</li>
+<li>rework, which is repairing a faulty assembly, where that is possible;</li>
 <li>final acceptance criteria.</li>
 </ul>
 <blockquote>
 <p><strong>Worked example (deliberately simplified, not a chiplet cost forecast).</strong> Each attempt costs 100 units, and 80% are accepted. If failed attempts cannot be recovered and every attempt costs the same:</p>
 <p>Cost per accepted output = 100 ÷ 0.8 = <strong>125 units</strong>.</p>
 </blockquote>
-<p>Recovery, linked failures, different die populations and test coverage all change this.</p>
-<p><strong>Be careful:</strong> do not multiply generic die-yield numbers to predict package yield without justified independence and assembly assumptions. A passed test covers only the properties it checks, under its conditions. Connectivity testing, functional testing, thermal behavior and lifetime qualification each address different failure mechanisms.</p>
-<div class="rs-sh"><h2 class="rs-h2">Keep the comparison at the complete-system boundary</h2></div>
+<p>Recovery of failed attempts, failures that are linked to each other, different groups of dies and test coverage all change this.</p>
+<p><strong>Be careful:</strong> do not multiply generic die-yield numbers to predict package yield, unless there is a justified reason to treat failures as independent and justified assumptions about assembly. A passed test covers only the properties it checks, under its conditions.</p><p>Connectivity testing, functional testing, thermal behavior and lifetime qualification each address different failure mechanisms.</p>
+<div class="rs-sh"><h2 class="rs-h2">Compare complete systems, <i>not single parts</i></h2></div>
 <p>Each local gain needs one more condition before it counts for the whole system.</p>
 <table>
 <thead>
@@ -186,11 +186,11 @@
 </tr>
 <tr>
 <td>A package offers more link bandwidth</td>
-<td>Useful traffic can exploit it without endpoint or queue limits</td>
+<td>Useful traffic can use it without being limited by the ends of the link or by queues</td>
 </tr>
 <tr>
 <td>An early partition has better timing</td>
-<td>Physical implementation and extracted analysis retain the result</td>
+<td>The result still holds after physical implementation and analysis of the finished layout</td>
 </tr>
 <tr>
 <td>A thermal estimator is faster</td>
@@ -202,9 +202,9 @@
 </tr>
 </tbody>
 </table>
-<p>These conditions link the papers without pretending they are already integrated. The <a href="design-methodology-and-tooling.html">tooling theme</a> covers preparation and search budgets. The <a href="memory-interconnect-and-storage.html">memory theme</a> covers data availability and progress. Both still apply when resources are reorganized inside a package instead of across servers.</p>
+<p>These conditions link the papers. They do not claim that the papers' methods are already combined.</p><p>The <a href="design-methodology-and-tooling.html">tooling theme</a> covers preparation and search budgets. The <a href="memory-interconnect-and-storage.html">memory theme</a> covers data availability and progress.</p><p>Both still apply when resources are reorganized inside a package instead of across servers.</p>
 <div class="rs-sh"><h2 class="rs-h2">Long-term hypotheses with explicit tests</h2></div>
-<p>Three readings are worth testing; each names what would weaken it.</p>
+<p>Three readings are worth testing. Each one names what would weaken it.</p>
 <table>
 <thead>
 <tr>
@@ -231,7 +231,7 @@
 </tr>
 </tbody>
 </table>
-<p>These are bounded interpretations, not established ISCA–DAC–ICCAD time trends or evidence of commercial adoption. Matched editions, workloads, technology assumptions, cooling, cost models and source depth are still needed.</p>
+<p>These are limited interpretations. They are not established ISCA–DAC–ICCAD time trends. They are not evidence of commercial adoption. Matched editions, workloads, technology assumptions, cooling, cost models and source depth are still needed.</p>
 <p><strong>Be careful:</strong> this overview is not the end of the work. Full sources, deeper write-ups, checks on made chips and independent review are still open.</p>
 <p class="rs-k">Subthemes and how to study them</p><div class="rs-sh"><h2 class="rs-h2">The subthemes in this theme, <i>and how to read them</i></h2></div>
 <p>Each link opens a subtheme page with its paper records. Explanatory depth varies from paper to paper.</p><p>Some papers have a long explanation of their own. Others have only a short note or an evidence card.</p><p>Every page still shows where in the source each fact came from, and which test conditions are still unknown.</p>

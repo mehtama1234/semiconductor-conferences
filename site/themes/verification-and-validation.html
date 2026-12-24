@@ -37,36 +37,36 @@
 <p>This article explains the subject first. Then it links to the 52 papers on it in the selected research sample.</p>
 <p>A subtheme is a group of closely related technical problems. A mechanism is the specific change that a paper proposes. The explanation below describes the subject. The linked paper records say what evidence each paper has.</p>
 <p><a href="../guide/reading-guide-v1.html">Definitions used in the paper records</a></p>
-<div class="rs-sh"><h2 class="rs-h2">A design is correct only relative to a written requirement</h2></div>
+<div class="rs-sh"><h2 class="rs-h2">A design can only be called correct against a written requirement</h2></div>
 <p>A requirement can describe an output, a sequence of states, a timing limit, or information that must stay private.</p>
 <ul>
 <li><strong>Verification</strong> checks whether the design meets those statements.</li>
 <li><strong>Validation</strong> asks whether the statements and the design meet the intended use.</li>
 </ul>
 <p>The two questions can need different experiments.</p>
-<div class="rs-sh"><h2 class="rs-h2">Tests try some behaviors; <i>proofs cover only what they assume</i></h2></div>
+<div class="rs-sh"><h2 class="rs-h2">Tests try some behaviors, <i>and proofs cover only what they assume</i></h2></div>
 <p>A circuit can have very many input combinations and internal states.</p>
 <ul>
-<li><strong>Simulation</strong> tries selected runs and compares them with the expected result. A test that never reaches a faulty state cannot expose that fault.</li>
-<li><strong>Formal verification</strong> reasons about a specified set of behaviors. Its conclusion depends on the model, the assumptions and the property proved.</li>
+<li><strong>Simulation</strong> runs a model of the design on selected inputs. It compares each run with the expected result. A test that never reaches a faulty state cannot expose that fault.</li>
+<li><strong>Formal verification</strong> uses reasoning about a specified set of behaviors. Its conclusion depends on the model, the assumptions and the <strong>property</strong> proved (the exact statement that must hold).</li>
 </ul>
-<p>A timeout is an unresolved check, not a pass.</p>
+<p>A <strong>timeout</strong> happens when a check is stopped because it ran past its time limit. A timeout is an unresolved check. It is not a pass.</p>
 <div class="rs-sh"><h2 class="rs-h2">The subthemes run tests faster, prove properties, <i>or choose better inputs</i></h2></div>
 <ul>
 <li><strong>Simulation</strong> methods run a model faster.</li>
-<li><strong>Emulation</strong> builds a version of the design on other hardware to run tests.</li>
-<li><strong>Formal</strong> methods search for violations or prove properties.</li>
+<li><strong>Emulation</strong> builds a version of the design on other hardware and runs tests on it.</li>
+<li><strong>Formal</strong> methods search for violations of a property, or prove that a property holds.</li>
 <li><strong>Test generation</strong> picks inputs likely to expose errors.</li>
-<li><strong>Coverage</strong> measures say which behaviors were exercised. They need a definition to mean anything.</li>
+<li><strong>Coverage</strong> measures say which behaviors the tests exercised. A coverage measure means something only once it defines what it counts.</li>
 </ul>
 <div class="rs-sh"><h2 class="rs-h2">A fair test uses known faults and reports what was missed</h2></div>
 <ol>
-<li>Use known faults, or independently established reference behavior, to judge detection.</li>
-<li>State design sizes, properties, test budget, unresolved checks, false alarms and missed faults.</li>
-<li>When a generated test raises a score, check whether it finds new errors on designs outside the development set.</li>
+<li>Judge detection against known faults, or against reference behavior that was established independently.</li>
+<li>State the design sizes and the properties checked. State the <strong>test budget</strong> (the time and computing allowed). State the unresolved checks, the false alarms and the missed faults.</li>
+<li>When a generated test raises a score, check whether it finds new errors on designs that were not used while developing the method.</li>
 </ol>
 <p>More tests help only if they improve the relevant coverage or detection.</p>
-<div class="rs-sh"><h2 class="rs-h2">Follow a claim from requirement to evidence</h2></div>
+<div class="rs-sh"><h2 class="rs-h2">A check needs stated conditions that define the right answer</h2></div>
 <p>A check can only be judged against conditions that say what the right answer is.</p>
 <blockquote>
 <p><strong>Example.</strong> A storage unit accepts a write of value 7 to address A. A later read of A should return 7, but only if:</p>
@@ -74,22 +74,22 @@
 <li>the write completed;</li>
 <li>no later write changed A;</li>
 <li>the read was allowed;</li>
-<li>no failure outside the contract occurred.</li>
+<li>no failure outside the contract (the written rules the unit promises to follow) occurred.</li>
 </ul>
-<p>Without those conditions, comparing with 7 may call allowed behavior a defect, or accept behavior that should be rejected.</p>
+<p>Without those conditions, a comparison with 7 may call allowed behavior a defect. It may also accept behavior that should be rejected.</p>
 </blockquote>
 <p>A verification method must make five things explicit:</p>
 <ol>
 <li>what object is under test;</li>
 <li>what behavior is required;</li>
 <li>which inputs and starting states are allowed;</li>
-<li>what execution is represented;</li>
+<li>what kind of execution the test represents;</li>
 <li>which observations decide the result.</li>
 </ol>
-<p>These depend on each other. Better test generation does not fix a wrong expected result. A correct expected result cannot catch an error the observation leaves out.</p>
-<p><strong>Be careful:</strong> the examples below are independent teaching constructions. The linked paper explanations keep their manuscript locations, reported results and unresolved discrepancies. This discussion connects their mechanisms without claiming a reproduced combined system or exhaustive verification.</p>
-<div class="rs-sh"><h2 class="rs-h2">The object being checked determines what a failure means</h2></div>
-<p>A failure means different things for a processor circuit and for firmware running on device models.</p>
+<p>These depend on each other. Better test generation does not fix a wrong expected result. A correct expected result cannot catch an error that the chosen observations leave out.</p>
+<p><strong>Be careful:</strong> the examples below were made up for teaching. They do not come from the papers.</p><p>The linked paper explanations record where each fact appears in the manuscript. They also record the reported results and the unresolved discrepancies.</p><p>This discussion connects the papers' mechanisms. It does not claim that a combined system was reproduced.</p><p>It does not claim exhaustive verification.</p>
+<div class="rs-sh"><h2 class="rs-h2">What a failure means depends on what is being checked</h2></div>
+<p>A failure means different things for a processor circuit and for firmware running on device models. <strong>Firmware</strong> is the low-level software built into a device. A <strong>peripheral</strong> is a separate device that the processor exchanges data with.</p>
 <table>
 <thead>
 <tr>
@@ -111,14 +111,14 @@
 </tr>
 </tbody>
 </table>
-<p>Reaching more software branches in a device model is not processor-state coverage.</p>
+<p>Reaching more software branches in a device model does not count as covering more processor states.</p>
 <ul>
 <li><a href="../subthemes/processor-and-rtl-verification.html#explanation-dac-2026-research150">RISCSmith</a> and <a href="../subthemes/processor-and-rtl-verification.html#explanation-dac-2026-research2533">LiFU</a> test processors.</li>
 <li>The <a href="../subthemes/processor-and-rtl-verification.html#explanation-dac-2026-research616">SystemC embedded-fuzzing explanation</a> tests firmware against peripheral models.</li>
 </ul>
-<p><strong>Be careful:</strong> sharing a chapter lets us compare their testing mechanisms. It does not let us merge their bug counts or coverage denominators.</p>
-<div class="rs-sh"><h2 class="rs-h2">A test needs both a path to the error and a way to observe it</h2></div>
-<p>A test finds an error only if it reaches it and looks at the right moment.</p>
+<p><strong>Be careful:</strong> these papers share a chapter, so their testing mechanisms can be compared. Their bug counts cannot be merged. Their coverage denominators (the totals that each coverage percentage is divided by) cannot be merged either.</p>
+<div class="rs-sh"><h2 class="rs-h2">A test must both reach an error and observe it at the right moment</h2></div>
+<p>A test finds an error only if it reaches the error and looks at the right moment. A <strong>register</strong> is a small storage location inside a processor.</p>
 <blockquote>
 <p><strong>Worked example.</strong> An arithmetic operation should write 5 to a register, but writes 6. The next instruction clears the register to zero.</p>
 <ul>
@@ -127,16 +127,16 @@
 </ul>
 <p>More runs of a final-state-only checker need not reveal it.</p>
 </blockquote>
-<p>The observation must also sit at the right boundary of meaning. A processor can do work internally and later throw it away. Treating every temporary internal write as a committed result causes false alarms. Watching only registers can miss a wrong memory write or exception.</p>
-<p>RISCSmith's recovered method shows why two things belong together:</p>
+<p>The observation must also look at results at the point where they become final. A processor can do work internally and later discard it.</p><p>A <strong>committed</strong> result is one that the processor has made final. Treating every temporary internal write as a committed result causes false alarms.</p><p>Watching only registers can miss a wrong memory write or a wrong <strong>exception</strong> (an event in which the processor stops normal work to handle an error or a special case).</p>
+<p>RISCSmith's method, as recovered from its manuscript, shows why two things are needed together:</p>
 <ul>
-<li>building programs whose instruction dependencies make interactions reachable;</li>
-<li>logging intermediate effects before later instructions erase them.</li>
+<li>building test programs in which instructions depend on each other's results, so that interactions between instructions can be reached;</li>
+<li>recording intermediate effects before later instructions overwrite them.</li>
 </ul>
-<p>Its <a href="../subthemes/processor-and-rtl-verification.html#explanation-dac-2026-research150">individual discussion</a> ties the construction and logging method to manuscript Section 3. It separates an observed disagreement from confirmed responsibility for a defect.</p>
-<p>More observation can expose errors, but it also adds run time and more traces to analyze. So compare distinct, independently supported findings per complete campaign budget, not the number of logged events.</p>
-<div class="rs-sh"><h2 class="rs-h2">A reference is a checker, <i>not unquestionable truth</i></h2></div>
-<p>When two implementations disagree, that shows a difference, not which one is wrong.</p>
+<p>Its <a href="../subthemes/processor-and-rtl-verification.html#explanation-dac-2026-research150">individual discussion</a> links the construction and logging method to manuscript Section 3. It keeps an observed disagreement separate from a confirmed finding of which part is responsible for a defect.</p>
+<p>More observation can expose errors. It also adds run time.</p><p>It also adds more <strong>traces</strong> (records of what happened during a run) to analyze. So compare the number of distinct, independently supported findings for the full budget of a test <strong>campaign</strong> (a complete planned round of testing).</p><p>Do not compare the number of logged events.</p>
+<div class="rs-sh"><h2 class="rs-h2">A reference model is a tool for checking, <i>and it can also be wrong</i></h2></div>
+<p>An <strong>implementation</strong> is one actual built or coded version of a design. When two implementations disagree, that shows a difference. It does not show which one is wrong.</p>
 <p><strong>Differential testing</strong> runs related inputs through two implementations and compares what they visibly do. A mismatch shows they differ under the comparison rule. The mistake may be in either one, or in:</p>
 <ul>
 <li>the reference;</li>
@@ -145,7 +145,7 @@
 <li>the supported features;</li>
 <li>the test generator.</li>
 </ul>
-<p>Agreement is limited evidence too. Two implementations can share a wrong interpretation, or both omit the same behavior. A third helps only if its relevant assumptions and code are independent enough. Counting agreeing tools cannot replace checking the requirement.</p>
+<p>Agreement between implementations is also limited evidence. Two implementations can share a wrong interpretation.</p><p>They can also both leave out the same behavior. A third implementation helps only if its relevant assumptions and code are independent enough.</p><p>Counting the tools that agree cannot replace checking the requirement.</p>
 <p>A useful failure report records:</p>
 <ul>
 <li>input bytes and initial state;</li>
@@ -154,15 +154,15 @@
 <li>the first relevant difference;</li>
 <li>a replay procedure.</li>
 </ul>
-<p><strong>Reduction</strong> cuts unneeded input while keeping the same failure. A shorter program that raises an unrelated exception has not kept the finding.</p>
+<p><strong>Reduction</strong> removes the unneeded parts of a failing input while keeping the same failure. A shorter program that raises an unrelated exception has not kept the finding.</p>
 <blockquote>
-<p><strong>Worked example (illustrative counts, not from the linked papers).</strong> 100 failing inputs reduce to 3 distinct causes. Two are confirmed against the specification; one is disputed.</p>
+<p><strong>Worked example (illustrative counts, not from the linked papers).</strong> 100 failing inputs reduce to 3 distinct causes. Two are confirmed against the specification. One is disputed.</p>
 <p>The supported summary is <strong>2 confirmed causes and 1 unresolved</strong>, not 100 new bugs.</p>
 </blockquote>
-<div class="rs-sh"><h2 class="rs-h2">Coverage measures exploration within a definition</h2></div>
+<div class="rs-sh"><h2 class="rs-h2">A coverage score measures how much of a defined set the tests reached</h2></div>
 <p>A coverage percentage means little unless you know what was being counted.</p>
-<div class="ck-grid g3"><article class="card"><p class="rs-k">Line coverage</p><p> did selected source lines run?</p></article><article class="card"><p class="rs-k">Branch coverage</p><p> were selected alternatives in the control flow taken?</p></article><article class="card"><p class="rs-k">State or transition coverage</p><p> were defined states, or changes between them, reached?</p></article></div>
-<p>Each needs a denominator: what was counted, which points were excluded, and which can actually be reached in the setup.</p>
+<div class="ck-grid g3"><article class="card"><p class="rs-k">Line coverage</p><p> did selected source lines run?</p></article><article class="card"><p class="rs-k">Branch coverage</p><p> were selected alternatives in the control flow taken? (The <strong>control flow</strong> is the order in which a program's steps run, including its choices between paths.)</p></article><article class="card"><p class="rs-k">State or transition coverage</p><p> were defined states, or changes between them, reached?</p></article></div>
+<p>Each measure needs a denominator. The denominator must state what was counted and which points were excluded. It must also state which points can actually be reached in the setup.</p>
 <blockquote>
 <p><strong>Worked example.</strong></p>
 <ul>
@@ -171,12 +171,12 @@
 </ul>
 <p>Neither number says which test campaign checked more useful behaviour. Nor does it say whether either found a fault, or whether both missed the same critical case.</p>
 </blockquote>
-<p>A score becomes comparable only after its definition and target are matched. The processor papers show this.</p><p>RISCSmith measures coverage on the Spike reference model. LiFU reports coverage from a hardware-code tool with help from proofs.</p><p>Their percentages cannot be ranked as measurements of one shared state space. The <a href="../subthemes/processor-and-rtl-verification.html#what-connects-the-three-proposals">cross-paper discussion</a> keeps that distinction.</p>
+<p>Scores can be compared only after their definitions and targets are matched. The processor papers show this.</p><p>RISCSmith measures coverage on the Spike reference model. LiFU reports coverage from a tool that reads the hardware code, with help from proofs.</p><p>Their percentages do not measure one shared set of states. So they cannot be ranked against each other.</p><p>The <a href="../subthemes/processor-and-rtl-verification.html#what-connects-the-three-proposals">cross-paper discussion</a> keeps that distinction.</p>
 <p>Coverage can still guide testing. A newly reached branch may justify keeping an input that exposes behavior earlier tests missed.</p>
-<p><strong>Be careful:</strong> blaming the generator for every unreachable point wastes resources, and quietly removing hard points inflates the score. Exclusion rules need evidence and must stay visible.</p>
-<div class="rs-sh"><h2 class="rs-h2">Formal proof is conditional on a model and assumptions</h2></div>
+<p><strong>Be careful:</strong> blaming the test generator for every unreachable point wastes resources. Quietly removing hard points raises the score without any better testing. Rules for excluding points need evidence. They must also be reported openly.</p>
+<div class="rs-sh"><h2 class="rs-h2">A formal proof holds only inside its model and assumptions</h2></div>
 <p>A proof covers exactly the property it states, inside the model it assumes, and nothing more.</p>
-<p>A formal check reasons about every behavior in a stated model, under stated assumptions. If the model leaves out a relevant input or interaction, the proof does not cover that case.</p>
+<p>A formal check reasons about every behavior in a stated model, under stated assumptions. If the model leaves out a relevant input or interaction, the proof does not cover that case. A <strong>cycle</strong> is one tick of the clock that steps the circuit forward.</p>
 <blockquote>
 <p><strong>Example.</strong> Property: whenever a request is accepted, a response arrives within four cycles.</p>
 <ul>
@@ -185,7 +185,7 @@
 <li>It still does not show the remaining assumptions are realistic.</li>
 </ul>
 </blockquote>
-<p>Three outcomes must be reported separately:</p>
+<p>Three outcomes must be reported separately. A <strong>bounded search</strong> checks behavior only up to a fixed number of cycles. An <strong>unbounded proof</strong> covers every length of run. A <strong>solver</strong> is the program that carries out the formal check.</p>
 <table>
 <thead>
 <tr>
@@ -196,7 +196,7 @@
 <tbody>
 <tr>
 <td>Bounded search finds no violation in ten cycles</td>
-<td>Less than an unbounded proof; a failure at cycle eleven is outside the search</td>
+<td>Less than an unbounded proof. A failure at cycle eleven is outside the search</td>
 </tr>
 <tr>
 <td>Unbounded proof</td>
@@ -208,25 +208,25 @@
 </tr>
 </tbody>
 </table>
-<p>A solver timeout establishes neither correctness nor a counterexample. So these outcomes must not be grouped under one success count.</p>
-<p>Formal and simulation evidence can work together. Simulation exercises a concrete environment and gives a trace you can run.</p><p>Formal reasoning can cover combinations within its model that random testing may miss. Their joint value depends on how their models, assumptions and properties relate, not on adding their coverage scores.</p>
-<div class="rs-sh"><h2 class="rs-h2">The environment can create or conceal a failure</h2></div>
-<p>A wrong device model can invent failures, or hide real ones.</p>
+<p>A solver timeout does not establish correctness. It also does not produce a <strong>counterexample</strong> (a concrete case that breaks the property). So these outcomes must not be grouped under one success count.</p>
+<p>Formal and simulation evidence can work together. Simulation runs the design in a concrete environment.</p><p>It gives a trace that can be run again. Formal reasoning can cover combinations within its model that random testing may miss.</p><p>Their joint value depends on how their models, assumptions and properties relate to each other. It does not come from adding their coverage scores.</p>
+<div class="rs-sh"><h2 class="rs-h2">A wrong model of the surroundings can report false failures or hide real ones</h2></div>
+<p>A wrong device model can report failures that the real device cannot have. It can also hide real failures.</p>
 <blockquote>
 <p><strong>Example.</strong> Firmware reads a ready flag, then receives bytes from a device queue.</p>
 <ul>
-<li>A simulator that changes the flag independently of the queue may allow a state the real peripheral cannot produce. A crash from that state may blame the model, not the firmware.</li>
+<li>A simulator that changes the flag independently of the queue may allow a state the real peripheral cannot produce. A crash from that state may be caused by the model, not the firmware.</li>
 <li>A model that leaves out a real unusual event can cause the opposite problem: missed faults.</li>
 </ul>
 </blockquote>
-<p>The SystemC study's <a href="../subthemes/processor-and-rtl-verification.html#explanation-dac-2026-research616">expanded explanation</a> separates functional peripheral behavior from cycle-accurate hardware timing. It also separates finding deliberately inserted bugs from discovering new bugs in unchanged software. Neither experiment should silently stand in for the other.</p>
+<p>The SystemC study's <a href="../subthemes/processor-and-rtl-verification.html#explanation-dac-2026-research616">expanded explanation</a> separates functional peripheral behavior (what the device does) from cycle-accurate hardware timing (when it does it, clock tick by clock tick). It also separates finding deliberately inserted bugs from discovering new bugs in unchanged software.</p><p>Neither experiment should be presented as if it were the other, without saying so.</p>
 <ul>
 <li>A <strong>false positive</strong> is a report that matches no relevant real fault.</li>
 <li>A <strong>false negative</strong> is a fault the method misses.</li>
 </ul>
-<p>Fewer crash reports do not prove both improved. Measuring either rate needs proper ground truth, including investigation beyond a favorable subset of outputs.</p>
-<div class="rs-sh"><h2 class="rs-h2">Optimize the full investigation, <i>not only test production</i></h2></div>
-<p>A campaign's cost runs from generating tests to explaining each failure, not just test count.</p>
+<p>Fewer crash reports do not prove that both rates improved. Measuring either rate needs proper <strong>ground truth</strong>: independently established knowledge of which faults really exist. That includes investigating more than a favorable subset of the outputs.</p>
+<div class="rs-sh"><h2 class="rs-h2">The cost of testing includes investigating each failure, <i>not only producing tests</i></h2></div>
+<p>A campaign's cost covers every step from generating tests to explaining each failure. It is not just the number of tests.</p>
 <p>A campaign spends resources on:</p>
 <ol>
 <li>generating inputs;</li>
@@ -235,7 +235,7 @@
 <li>reducing failures;</li>
 <li>finding their causes.</li>
 </ol>
-<p>Faster generation just fills a queue if running or investigating is the bottleneck. Remote model calls, parallel simulator workers and human review are costs even when a headline reports only test count.</p>
+<section class="ck-ledger"><header><h4>Worked example, with the numbers</h4><span class="t t-as" data-evidence="Assumed">Assumed</span></header><ol><li><div>Suppose running tests or investigating failures is the slowest step. Then faster generation only makes the list of tests waiting to run longer.</div></li></ol></section><p>Calls to remote models, simulator copies running in parallel and human review are all costs. They are costs even when the main reported result gives only the test count.</p>
 <blockquote>
 <p><strong>Worked example (illustrative).</strong></p>
 <ul>
@@ -244,10 +244,10 @@
 </ul>
 <p>Forty percent fewer tests is not automatically less elapsed time.</p>
 </blockquote>
-<p>Parallelism changes elapsed time, and also resource use; report both.</p>
-<p>LiFU's <a href="../subthemes/processor-and-rtl-verification.html#explanation-dac-2026-research2533">individual explanation</a> covers selection, mutation, feedback and overlapping execution. A shared campaign can spend effort better. But an evaluation must separate the effect of coordination from extra methods, formal assistance and extra compute.</p>
-<div class="rs-sh"><h2 class="rs-h2">What each observation can support</h2></div>
-<p>Each observation supports one statement; a stronger claim needs more evidence.</p>
+<p><strong>Parallelism</strong> means running several tasks at the same time. It changes elapsed time. It also changes resource use. Report both.</p>
+<p>LiFU's <a href="../subthemes/processor-and-rtl-verification.html#explanation-dac-2026-research2533">individual explanation</a> covers selection, <strong>mutation</strong> (making small changes to existing inputs), feedback and overlapping execution. A shared campaign can spend its effort more usefully.</p><p>But an evaluation must separate the effect of coordination from the effects of extra methods, formal assistance and extra computing power.</p>
+<div class="rs-sh"><h2 class="rs-h2">Each kind of observation supports one limited statement</h2></div>
+<p>Each observation supports one statement. A stronger claim needs more evidence.</p>
 <table>
 <thead>
 <tr>
@@ -284,8 +284,8 @@
 </tr>
 </tbody>
 </table>
-<div class="rs-sh"><h2 class="rs-h2">Long-term hypotheses that remain open</h2></div>
-<p>Three readings are worth testing; each names what would weaken it.</p>
+<div class="rs-sh"><h2 class="rs-h2">Three open ideas to test over time, <i>and what would count against each</i></h2></div>
+<p>Three possible readings of the evidence are worth testing. Each row names what would weaken its reading.</p>
 <table>
 <thead>
 <tr>
@@ -298,7 +298,7 @@
 <tr>
 <td>Passing useful information between verification stages can matter more than producing more independent tests (motivated by dependency-preserving mutation, intermediate observations and feedback-directed allocation)</td>
 <td>Remove each information path, keeping tools and resources fixed</td>
-<td>Gains disappear once compute or checker strength is equalized</td>
+<td>Gains disappear once computing power or checker strength is made equal</td>
 </tr>
 <tr>
 <td>A more faithful execution environment can lower total investigation cost, despite slower simulation</td>
@@ -312,9 +312,9 @@
 </tr>
 </tbody>
 </table>
-<p>These are testable interpretations, not observed ISCA–DAC–ICCAD time trends. Comparable editions, target classes, budgets, source depth and confirmation rules are still needed.</p>
-<p><strong>Be careful:</strong> conference labels alone do not show that tools are converging, or that one venue's verification methods beat another's.</p>
-<p>The <a href="../subthemes/processor-and-rtl-verification.html">processor and RTL chapter</a> now has three expanded manuscript-backed discussions. Other verification branches below still need deeper writing and source recovery. This synthesis does not resolve their evidence gaps, model-to-hardware correspondence, or independent scientific and comprehension review.</p>
+<p>These are interpretations that can be tested. They are not observed ISCA–DAC–ICCAD time trends. Testing them still needs comparable conference editions and comparable classes of target designs. It also needs comparable budgets, comparable depth of source reading and comparable rules for confirming findings.</p>
+<p><strong>Be careful:</strong> conference labels alone do not show that tools are becoming more alike. They also do not show that one venue's verification methods are better than another's.</p>
+<p><strong>RTL<span class="ck-gloss"> (register-transfer level: hardware written as code, before it becomes gates)</span></strong> (register-transfer level) describes a circuit as registers and the logic between them. The <a href="../subthemes/processor-and-rtl-verification.html">processor and RTL chapter</a> now has three expanded discussions based on the manuscripts.</p><p>Other verification subthemes below still need more detailed writing. Their sources also still need to be recovered.</p><p>This summary does not resolve their evidence gaps. It does not settle whether their models match the real hardware.</p><p>It does not complete an independent scientific review. It does not complete an independent check that readers understand the text.</p>
 <p class="rs-k">Subthemes and how to study them</p><div class="rs-sh"><h2 class="rs-h2">The subthemes in this theme, <i>and how to read them</i></h2></div>
 <p>Each link opens a subtheme page with its paper records. Explanatory depth varies from paper to paper.</p><p>Some papers have a long explanation of their own. Others have only a short note or an evidence card.</p><p>Every page still shows where in the source each fact came from, and which test conditions are still unknown.</p>
 <h3><a href="../subthemes/simulation-emulation-and-testing.html">Simulation emulation and testing</a></h3>

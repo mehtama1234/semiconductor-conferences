@@ -37,37 +37,37 @@
 <p>This article explains the subject first. Then it links to the 29 papers on it in the selected research sample.</p>
 <p>A subtheme is a group of closely related technical problems. A mechanism is the specific change that a paper proposes. The explanation below describes the subject. The linked paper records say what evidence each paper has.</p>
 <p><a href="../guide/reading-guide-v1.html">Definitions used in the paper records</a></p>
-<div class="rs-sh"><h2 class="rs-h2">Design tools make many small choices that add up</h2></div>
+<div class="rs-sh"><h2 class="rs-h2">Design tools make many choices, <i>and together the choices decide the result</i></h2></div>
 <ul>
 <li>A <strong>compiler</strong> turns a program from one form into another while keeping its intended behavior.</li>
-<li>A <strong>synthesis tool</strong> builds a circuit implementation.</li>
+<li>A <strong>synthesis tool</strong> builds a circuit implementation. An implementation is a concrete design that carries out the required behavior.</li>
 <li>An <strong>optimizer</strong> picks among implementations by a stated goal.</li>
 </ul>
 <p>Together these choices decide run time, memory use, circuit size, and the effort needed to get a result.</p>
 <div class="rs-sh"><h2 class="rs-h2">How a design is written down decides what a tool can see and change</h2></div>
-<p>A representation makes some properties visible and hides others.</p>
+<p>A <strong>representation</strong> is the form in which a design is written down for a tool. Each representation shows some properties of the design and hides others.</p>
 <ul>
-<li>A <strong>graph</strong> can show which operations depend on which.</li>
+<li>A <strong>graph</strong> is a set of objects with links between them. It can show which operations depend on which other operations.</li>
 <li>A <strong>schedule</strong> assigns operations to times or resources.</li>
 </ul>
-<p>Removing redundant work can also change memory traffic or available parallelism. So a tool needs two things. One is a rule for which changes keep the design correct. The other is a cost model for picking useful ones.</p>
+<p>A tool may remove work that is repeated or not needed. This can also change memory traffic, which is the amount of data moved to and from memory.</p><p>It can also change the available parallelism, which is the amount of work that can run at the same time. So a tool needs two things.</p><p>One is a rule for which changes keep the design correct. The other is a cost model for picking useful ones.</p><p>A cost model is a method that estimates how expensive each option is.</p>
 <div class="rs-sh"><h2 class="rs-h2">The subthemes change the steps, the search, the structure, <i>or the benchmarks</i></h2></div>
 <ul>
-<li><strong>Compilation and synthesis</strong> methods change the sequence of transformations.</li>
-<li><strong>Search</strong> methods choose configurations or implementations.</li>
-<li><strong>Graph and partitioning</strong> methods organize connected work.</li>
-<li><strong>Benchmark and artifact</strong> methods publish inputs, expected outputs and steps so others can compare.</li>
+<li><strong>Compilation and synthesis</strong> methods change the sequence of transformations. A transformation is one step that rewrites the design into a new form.</li>
+<li><strong>Search</strong> methods choose configurations or implementations. A configuration is one set of settings.</li>
+<li><strong>Graph and partitioning</strong> methods arrange connected pieces of work. Partitioning means splitting the work into groups.</li>
+<li><strong>Benchmark and artifact</strong> methods publish inputs, expected outputs and steps so that others can compare results. A benchmark is a fixed set of test inputs. An artifact is the code and data released with a paper.</li>
 </ul>
-<p>Their shared question: can another designer or user get the claimed benefit by following a defined process?</p>
-<div class="rs-sh"><h2 class="rs-h2">A fair test separates tool time from the time the output saves</h2></div>
+<p>All these groups share one question. Can another designer or user get the claimed benefit by following a defined process?</p>
+<div class="rs-sh"><h2 class="rs-h2">A fair test keeps the time to run the tool apart from the time its output saves</h2></div>
 <ol>
-<li>State inputs, versions, settings, hardware, and the total time to get a valid output.</li>
+<li>State inputs, versions, settings, hardware, and the total time to get a valid output. A valid output is one that meets every requirement.</li>
 <li>Separate time spent running the tool from time saved by its output.</li>
 <li>Compare correctness and output quality, not only run time.</li>
-<li>Test on unfamiliar inputs. That is a stronger test than re-tuning on the development examples.</li>
+<li>Test on inputs the method has not seen before. Development examples are the inputs the authors used while building the method. Adjusting the settings again on those same examples is a weaker test.</li>
 </ol>
-<div class="rs-sh"><h2 class="rs-h2">Follow a design choice through its consequences</h2></div>
-<p>A design is chosen in stages, and a candidate that looks best early can fail a later limit.</p>
+<div class="rs-sh"><h2 class="rs-h2">A design choice that looks best early can fail a limit checked later</h2></div>
+<p>A design is chosen in stages. A candidate is one possible design. A candidate that looks best at an early stage can break a limit that is checked at a later stage.</p>
 <p>A design process:</p>
 <ol>
 <li>starts with required behavior and constraints;</li>
@@ -75,9 +75,9 @@
 <li>evaluates them;</li>
 <li>selects a result.</li>
 </ol>
-<p>Each stage feeds the next. A candidate that looks good in an early representation may turn invalid or expensive once implementation exposes more costs.</p>
+<p>The output of each stage is the input to the next stage. A candidate can look good in an early representation. It can still become invalid or expensive once the implementation step reveals more costs.</p>
 <blockquote>
-<p><strong>Worked example.</strong> An arithmetic block must return a result within 10 nanoseconds and take at most 100 area units.</p>
+<p><strong>Worked example.</strong> An arithmetic block must return a result within 10 nanoseconds and take at most 100 area units. Area units measure how much chip surface the block uses.</p>
 <table>
 <thead>
 <tr>
@@ -102,93 +102,93 @@
 </tr>
 </tbody>
 </table>
-<p>A is smaller, but not a valid solution. Reporting only the smallest area would pick the wrong one.</p>
+<p>A is smaller. A is not a valid solution, because it is too slow. A report that looks only at the smallest area would pick the wrong candidate.</p>
 </blockquote>
 <p>A paper must keep three things separate:</p>
 <ul>
 <li>the <strong>required behavior</strong>;</li>
-<li>the <strong>limits</strong> that define acceptable candidates;</li>
-<li>the <strong>objective</strong> used to choose among acceptable candidates.</li>
+<li>the <strong>limits</strong> that a candidate must meet to be acceptable;</li>
+<li>the <strong>objective</strong>, which is the goal used to choose among acceptable candidates.</li>
 </ul>
 <p><strong>Be careful:</strong> the numbers in this discussion are teaching calculations, not measurements from the linked papers.</p>
-<div class="rs-sh"><h2 class="rs-h2">A representation enables some decisions and hides others</h2></div>
+<div class="rs-sh"><h2 class="rs-h2">The way a problem is written down decides which costs a tool can see</h2></div>
 <p>How a problem is written down decides which costs a tool can see.</p>
 <ul>
 <li>A <strong>graph</strong> describes objects and links between pairs of them.</li>
 <li>A <strong>hypergraph</strong> lets one link connect several objects.</li>
 </ul>
-<p>In a circuit, one signal can connect a driver to several receivers. Grouping objects into partitions can cut the connections that cross partition boundaries, while respecting capacity limits.</p>
-<p>The representation does not price every implementation effect. One crossing signal driving ten distant receivers and another driving one nearby receiver may each count as one cut.</p><p>Their physical load, traffic and timing can differ. A lower cut count is evidence about that objective, not proof of a faster final system.</p>
-<p>The <a href="../subthemes/optimization-and-search-methods.html">optimization and search chapter</a> links this to Impart's multilevel partitioning and the other captured search methods. Their current descriptions do not establish complete downstream conditions. The useful question is which left-out costs could change the selected solution.</p>
-<p><strong>Coarsening</strong> merges several objects into fewer, larger ones before searching. It makes the problem cheaper, but temporarily hides choices about how the merged objects differ.</p><p>Here, <strong>refinement</strong> restores the detail and allows adjustments. So a good coarse solution is a starting point.</p><p>Its quality depends on what the grouping kept, and what refinement can recover.</p>
-<div class="rs-sh"><h2 class="rs-h2">A transformation needs a validity condition before a cost estimate</h2></div>
-<p>Before asking whether a changed program is faster, show it still computes the right thing.</p>
+<p>In a circuit, one signal can connect a driver to several receivers. The driver is the part that sends the signal.</p><p>The receivers are the parts that take it in. Partitioning places the objects into groups, called partitions.</p><p>Each partition has a capacity limit on how much it can hold. Within those limits, partitioning can reduce the number of connections that cross from one partition to another.</p><p>Each crossing connection is counted as one <strong>cut</strong>.</p>
+<p>The representation does not include the cost of every effect in the real implementation. One crossing signal can drive ten distant receivers.</p><p>Another can drive one nearby receiver. Each can count as one cut.</p><p>Their physical load, traffic and timing can differ. A lower cut count is evidence about that one objective.</p><p>It is not proof of a faster final system.</p>
+<p>The <a href="../subthemes/optimization-and-search-methods.html">optimization and search chapter</a> connects this point to Impart's multilevel partitioning and to the other search methods recorded there. Their current descriptions do not state all the conditions of the later design steps.</p><p>The useful question is this. Which costs that the representation leaves out could change the selected solution?</p>
+<p><strong>Coarsening</strong> merges several objects into fewer, larger ones before the search starts. This makes the problem cheaper to solve.</p><p>It also hides, for a time, the choices that depend on how the merged objects differ. Here, <strong>refinement</strong> is the later step that restores the detail and allows adjustments.</p><p>So a good solution on the coarse version is only a first answer that later steps adjust. Its quality depends on what the grouping kept.</p><p>It also depends on what refinement can recover.</p>
+<div class="rs-sh"><h2 class="rs-h2">A changed design must first be shown correct, <i>and only then be ranked by cost</i></h2></div>
+<p>Before asking whether a changed program is faster, show that it still computes the right result.</p>
 <p>Two implementations can compute the same intended result with different operation orders or storage. Whether they are equivalent depends on the arithmetic and execution rules:</p>
 <ul>
-<li>Reordering exact integer additions, without overflow, keeps the result.</li>
-<li>Reordering finite-precision floating-point additions can change it, through rounding.</li>
+<li>Integers are whole numbers. Overflow happens when a result is too large to store. Changing the order of exact integer additions, without overflow, keeps the result the same.</li>
+<li>Floating-point numbers are stored with a limited number of digits, so each addition is rounded. Changing the order of these finite-precision additions can change the result, because the rounding changes.</li>
 </ul>
-<p>Likewise, a kernel built for arrays stored side by side needs a plan for spaced-out arrays. The spacing between elements is the <strong>stride</strong>.</p><p>The kernel must handle a larger stride correctly, or refuse it. Matching dimensions do not make memory layouts interchangeable.</p><p>A cache key for reusing an implementation must capture every condition that affects validity, not just the handiest label.</p>
-<p><a href="../subthemes/compiler-and-runtime-optimization.html#explanation-dac-2026-research127">DyTuner's expanded explanation</a> uses changing tensor shapes to explain this. The official description gives a proposed adaptive tuning method and named comparisons. Its exact adaptation and reuse rules are not recovered.</p>
-<p><strong>Be careful:</strong> this theme must not fill those gaps by treating a plausible specialization policy as the paper's implementation.</p>
-<p>So validation is not a final decorative step. It shapes how candidates are built and reused. A cost model should rank only candidates whose behaviour is already checked. Otherwise it must mark which ranked candidates are still unchecked.</p>
-<div class="rs-sh"><h2 class="rs-h2">A fast estimate is useful only if it supports the right decision</h2></div>
-<p>An estimate's error matters through the decision it changes, especially near a hard limit.</p>
+<p>A kernel is a small program that does one heavy computation step. An array is a list of values in memory.</p><p>A kernel built for arrays whose elements are stored side by side needs a plan for arrays whose elements are spaced apart. The spacing between elements is the <strong>stride</strong>.</p><p>The kernel must handle a larger stride correctly, or refuse it. Two arrays with matching dimensions can still have different memory layouts.</p><p>So matching dimensions do not make the layouts interchangeable. A cache key is the label used to look up a stored implementation for reuse.</p><p>It must include every condition that affects whether the implementation is valid. The most convenient label is not enough.</p>
+<p>A tensor is an array of numbers with several dimensions. Its shape is its size in each dimension. <a href="../subthemes/compiler-and-runtime-optimization.html#explanation-dac-2026-research127">DyTuner's expanded explanation</a> uses tensor shapes that change to explain this point.</p><p>The official description gives a proposed adaptive tuning method. Tuning means adjusting settings so that code runs faster.</p><p>The description also names the methods it is compared against. Its exact rules for adaptation and reuse have not been recovered.</p>
+<p><strong>Be careful:</strong> this theme must not supply those missing rules by treating a plausible specialization policy as the paper's implementation. A specialization policy is a rule for building a separate version of the code for each case.</p>
+<p>So validation is not a last step that has no effect on the result. It affects how candidates are built and reused. A cost model should rank only candidates whose behaviour is already checked. Otherwise it must mark which ranked candidates are still unchecked.</p>
+<div class="rs-sh"><h2 class="rs-h2">A fast estimate is useful only if it leads to the right decision</h2></div>
+<p>An error in an estimate matters when it changes a decision. This matters most near a hard limit, which is a requirement that must be met with no exceptions.</p>
 <p>A <strong>cost model</strong> predicts an expensive quantity, such as run time, area, energy or circuit delay. Small errors near a hard limit can matter more than large errors far from it.</p>
 <blockquote>
 <p><strong>Worked example.</strong> Timing requirement: 100 picoseconds.</p>
 <ul>
-<li>True arrival: 100.2, so the design fails.</li>
+<li>True arrival time of the signal: 100.2, so the design fails.</li>
 <li>Estimate: 99.9, so the design passes.</li>
-<li>The error is only 0.3 picoseconds, but its direction flips accept to reject.</li>
+<li>The error is only 0.3 picoseconds. But the direction of the error changes the decision between accept and reject.</li>
 </ul>
-<p>For a maximum-delay limit, an estimate that is too early is not interchangeable with one that is safely late.</p>
+<p>For a maximum-delay limit, an estimate that is too early does not have the same effect as an estimate that is safely late.</p>
 </blockquote>
-<p>The manuscript-backed <a href="../subthemes/compiler-and-runtime-optimization.html#explanation-dac-2026-research2566">segment-level timing reuse explanation</a> applies this to sharing timing calculations. Reuse must keep the right electrical context, including the transition behavior that affects later stages. Its discussion keeps discrepancies between the stated checks and unresolved conditions on how error spreads.</p>
+<p>The <a href="../subthemes/compiler-and-runtime-optimization.html#explanation-dac-2026-research2566">segment-level timing reuse explanation</a> is based on the paper's manuscript, which is its full text. It applies this point to sharing timing calculations.</p><p>A reused result must come from the same electrical conditions. These conditions include the transition behavior, which is how a signal changes between low and high.</p><p>The transition behavior affects later stages. Its discussion keeps discrepancies between the stated checks and unresolved conditions on how error spreads.</p>
 <blockquote>
 <p><strong>The general bound (triangle inequality).</strong></p>
 <ul>
 <li>A stored result differs from a predicted query result by at most <code>τ</code>.</li>
-<li>The predictor's error is at most <code>e</code> over that query domain.</li>
+<li>The predictor's error is at most <code>e</code> over that query domain, meaning the range of queries it is used for.</li>
 <li>Then the stored result can differ from the true result by up to <code>τ + e</code>.</li>
 </ul>
 <p>Checking only <code>τ</code> does not establish that total bound.</p>
 </blockquote>
-<p>An average prediction error is not automatically the needed worst-case bound.</p>
-<p>This links tooling to <a href="verification-and-validation.html">verification</a>. The claim must say what was checked and under which assumptions. It must also say what happened to unresolved cases: rejected, re-checked exactly, or accepted without a guarantee.</p>
+<p>An average prediction error is not the same as the needed worst-case bound. The worst-case bound is the largest error that can happen.</p>
+<p>This connects tooling to <a href="verification-and-validation.html">verification</a>, which is the work of checking that a design is correct. The claim must say what was checked and under which assumptions.</p><p>It must also say what happened to unresolved cases. Each such case was rejected, re-checked exactly, or accepted without a guarantee.</p>
 <div class="rs-sh"><h2 class="rs-h2">Tool runtime and output runtime are different costs</h2></div>
-<p>Time spent preparing a faster result pays off only if the result is reused enough.</p>
-<p>A compiler can take longer to produce code that runs faster. A search can try more candidates and deliver a better circuit. Whether that trade is worth it depends on how often the result is used, and on the user's budget.</p>
+<p>Time spent preparing a faster result is made up by later savings only if the result is reused enough times.</p>
+<p>A compiler can take longer to produce code that runs faster. A search can try more candidates and deliver a better circuit. Whether the extra time is worth spending depends on how often the result is used. It also depends on the user's budget.</p>
 <blockquote>
 <p><strong>Worked example (illustrative, not DyTuner results).</strong> Tuning costs 10 seconds. It cuts each later run from 5 to 4 milliseconds.</p>
 <ul>
-<li>Break-even: 10 seconds ÷ 1 millisecond saved = <strong>10,000 compatible runs</strong>.</li>
+<li>Break-even, where the time saved equals the time spent: 10 seconds ÷ 1 millisecond saved = <strong>10,000 compatible runs</strong>.</li>
 <li>If the input or hardware changes after 100 runs, the result cannot be reused. Only 100 × 1 ms = <strong>0.1 second</strong> is saved.</li>
 </ul>
 </blockquote>
-<p>The same accounting applies to a design tool used once per product versus many times during exploration. Record total preparation and validation costs, as well as the final result's performance.</p><p>Reuse assumptions must name what invalidates the work. Shape, layout, target hardware, constraints, library versions or model parameters may each matter.</p>
-<div class="rs-sh"><h2 class="rs-h2">Search quality must include failed and expensive attempts</h2></div>
+<p>The same counting applies to a design tool. The tool can be used once per product, or many times while designers explore options.</p><p>Record total preparation and validation costs, as well as the final result's performance. Reuse assumptions must name the changes that make the stored work invalid.</p><p>A change in any of these may matter: shape, layout, target hardware, constraints, library versions or model parameters.</p>
+<div class="rs-sh"><h2 class="rs-h2">A fair measure of search quality counts failed and expensive attempts</h2></div>
 <p>Compare search methods at a stated budget, counting every failed and invalid attempt.</p>
-<p>An optimizer chooses which candidates to evaluate. A cheap predictor can screen many candidates before expensive implementation. Random variation or a learned policy can explore alternatives. A higher predicted score does not, by itself, show a better valid implementation.</p>
+<p>An optimizer chooses which candidates to evaluate. A predictor is a cheap method that estimates how good a candidate is.</p><p>It can screen many candidates before the expensive implementation step. Screening means a quick check that discards weak candidates.</p><p>Random changes or a learned policy can try other candidates. A learned policy is a rule for choosing candidates that was trained on earlier results.</p><p>A higher predicted score does not, by itself, show a better valid implementation.</p>
 <blockquote>
 <p><strong>Worked example.</strong></p>
 <ul>
-<li>Method A: 100 candidates × 1 minute = <strong>100 minutes</strong> of serial evaluation.</li>
+<li>Method A: 100 candidates × 1 minute = <strong>100 minutes</strong> of serial evaluation. Serial means one candidate after another.</li>
 <li>Method B: 20 candidates × 10 minutes = <strong>200 minutes</strong>.</li>
 <li>B tries fewer candidates but uses twice the serial time.</li>
-<li>On ten machines at once, B finishes sooner in elapsed time, but uses the same resources.</li>
+<li>On ten machines at once, B finishes sooner in elapsed time, but uses the same resources. Elapsed time is the time from start to finish.</li>
 </ul>
 </blockquote>
-<p>So compare output quality at stated time and resource budgets, rather than picking whichever denominator favors a method.</p>
-<p>Invalid candidates and failed runs belong in the record. Say nine runs fail and one gives a good result. Reporting only that one hides the odds, and the cost, of getting a usable output. To read the variability, record:</p>
+<p>So compare output quality at stated time and resource budgets. Do not pick whichever unit of comparison makes one method look better.</p>
+<p>Invalid candidates and failed runs must be recorded. As an example, nine runs fail and one gives a good result. Reporting only that one run hides the chance, and the cost, of getting a usable output. To show how much the results vary, record:</p>
 <ul>
-<li>distinct random seeds;</li>
+<li>the distinct random seeds (a seed is the starting value for the random choices in a run);</li>
 <li>failures;</li>
 <li>timeout rules;</li>
 <li>how the final result was selected.</li>
 </ul>
-<p>Search also tests a predictor differently from random sampling. Search prefers unusually good predictions, and those can include unusually optimistic errors.</p><p>A random held-out test error does not describe the candidates the optimizer picks. Re-check predicted winners with the intended more trustworthy method, and keep cases where their ranking changes.</p>
-<div class="rs-sh"><h2 class="rs-h2">Local improvements must survive the rest of the process</h2></div>
+<p>Search also tests a predictor in a different way than random sampling does. Search picks candidates with unusually good predictions.</p><p>Some of those predictions can be good only because the predictor made an unusually optimistic error. A held-out test measures error on randomly chosen examples that were not used to build the predictor.</p><p>That error does not describe the candidates the optimizer picks. Re-check the predicted best candidates with the intended, more trustworthy method.</p><p>Keep a record of the cases where their ranking changes.</p>
+<div class="rs-sh"><h2 class="rs-h2">An improvement at one stage must still hold at the later stages</h2></div>
 <p>Each stage gives something new, but leaves something still unproven.</p>
 <table>
 <thead>
@@ -221,11 +221,11 @@
 </tr>
 </tbody>
 </table>
-<p>These stages can loop: a failed implementation can guide a new candidate. The feedback must keep why it failed.</p><p>Treat a broken rule as just a low score, and the search can keep picking invalid outputs. Another part of the score can make up for the break.</p>
-<p>The <a href="architecture-and-accelerators.html">architecture theme</a> adds the next requirement. A faster compiled step, or a good result from an accelerator<span class="ck-gloss"> (a chip or block built to do one kind of work fast)</span> generator, must still fit the whole application. That includes data movement, numerical quality and set-up costs.</p>
-<p><strong>Be careful:</strong> gains at several stages cannot be multiplied when they use different baselines or overlapping work.</p>
-<div class="rs-sh"><h2 class="rs-h2">Three long-term hypotheses and their limits</h2></div>
-<p>Three readings are worth testing; each names what would weaken it.</p>
+<p>These stages can repeat. A failed implementation can give information for building a new candidate.</p><p>The information sent back must include the reason for the failure. Suppose a broken rule is treated as only a low score.</p><p>Then the search can keep picking invalid outputs, because a high value in another part of the score can cancel the low score for the broken rule.</p>
+<p>An accelerator is a circuit built for one kind of computation. An accelerator generator is a tool that builds such circuits.</p><p>The <a href="architecture-and-accelerators.html">architecture theme</a> adds the next requirement. A faster compiled step, or a good result from an accelerator generator, must still work well in the whole application.</p><p>This includes the cost of moving data, the numerical quality of the results, and set-up costs.</p>
+<p><strong>Be careful:</strong> gains at several stages cannot be multiplied when they use different baselines or overlapping work. A baseline is the method that a result is compared against.</p>
+<div class="rs-sh"><h2 class="rs-h2">Three long-term hypotheses to test, <i>and what would weaken each</i></h2></div>
+<p>A hypothesis is an idea that has not yet been tested. Three hypotheses are worth testing. Each row names a result that would weaken it.</p>
 <table>
 <thead>
 <tr>
@@ -238,7 +238,7 @@
 <tr>
 <td>Conditional reuse helps more as contexts vary but keep revisiting related cases</td>
 <td>Record reuse frequency, invalidations, lookup cost, preparation cost and output validity</td>
-<td>Contexts change too often, applicability checks dominate, or reuse harms the required result</td>
+<td>Contexts change too often, applicability checks take most of the cost, or reuse harms the required result</td>
 </tr>
 <tr>
 <td>Early estimates are worth more when their uncertainty explicitly changes later decisions</td>
@@ -252,9 +252,9 @@
 </tr>
 </tbody>
 </table>
-<p>These are mechanism-based interpretations, not established ISCA–DAC–ICCAD trends. A cross-conference comparison needs compatible problems, objectives, input populations, source depth and budgets.</p>
-<p><strong>Be careful:</strong> a compiler paper, a partitioner paper and a physical implementation paper may add complementary evidence. They do not form an integrated process just because their subjects are related.</p>
-<p>The two <a href="../subthemes/compiler-and-runtime-optimization.html">compiler/runtime explanations</a> give the deepest current reading path used here: timing reuse is manuscript-backed and DyTuner remains description-backed. The other tooling branches below still need fuller paper-level writing, evidence recovery and independent review.</p><p>This synthesis does not close those gaps or establish accepted conclusions over time.</p>
+<p>These are interpretations based on how the mechanisms work. They are not established ISCA–DAC–ICCAD trends. A comparison across conferences needs compatible problems, objectives, input populations, source depth and budgets. Source depth is how much of each paper's source was read.</p>
+<p><strong>Be careful:</strong> a compiler paper, a partitioner paper and a physical implementation paper may each add evidence about a different part of the problem. They do not form one connected process just because their subjects are related.</p>
+<p>The two <a href="../subthemes/compiler-and-runtime-optimization.html">compiler/runtime explanations</a> are the most detailed reading available here. The timing reuse explanation is based on the paper's manuscript.</p><p>The DyTuner explanation is still based only on the official description. The other tooling subthemes below still need fuller writing for each paper, recovery of the evidence, and independent review.</p><p>This summary does not supply that missing work. It does not establish accepted conclusions over time.</p>
 <p class="rs-k">Subthemes and how to study them</p><div class="rs-sh"><h2 class="rs-h2">The subthemes in this theme, <i>and how to read them</i></h2></div>
 <p>Each link opens a subtheme page with its paper records. Explanatory depth varies from paper to paper.</p><p>Some papers have a long explanation of their own. Others have only a short note or an evidence card.</p><p>Every page still shows where in the source each fact came from, and which test conditions are still unknown.</p>
 <h3><a href="../subthemes/optimization-and-search-methods.html">Optimization and search methods</a></h3>
@@ -310,7 +310,7 @@
 <p>These records name each proposed method and the test conditions recorded for it. Read a reported improvement together with four things: what it was compared against, the input size, the hardware, and the result quality it had to reach.</p><p>An empty field is a gap in the evidence. A filled field can also say that the source did not state a detail.</p>
 <div class="rs-sh"><h2 class="rs-h2">Limits and next evidence</h2></div>
 <p>The selected sample does not hold equal numbers of papers from each conference or from each kind of source. So it cannot show how fast a subject is growing.</p><p>A trend over time needs the same count repeated across comparable years. Each of those years must use the same rules for which papers are included and how deeply they are read.</p>
-<p>Every linked evidence article keeps these parts in full: the Problem: and Mechanism / artifact: fields, the baseline<span class="ck-gloss"> (the existing method a new result is compared against)</span> the method was compared against, the limitations, the source URL and the place in the source. Where a record says a check is still open, the full paper text and an independent review are still needed.</p>
+<p>Every linked evidence article keeps these parts in full: the Problem: and Mechanism / artifact: fields, the baseline the method was compared against, the limitations, the source URL and the place in the source. Where a record says a check is still open, the full paper text and an independent review are still needed.</p>
 <p><a href="../notes/reports-directions-readme.html">Research directions</a> · <a href="../guide/expanded-taxonomy-v1.html">All observed subthemes</a></p><p class="mut">Written as <a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/reports/themes/design-methodology-and-tooling.md">reports/themes/design-methodology-and-tooling.md</a> in the course repository.</p>
 
 

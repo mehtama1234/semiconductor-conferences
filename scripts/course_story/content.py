@@ -178,9 +178,9 @@ MARKDOWN = [
     {"glob": "dac/reports/*-primary-*.md", "out": "deep-reads", "index": "deep-reads.html", "title": "Deep reads",
      "intro": f"{N_DEEP} papers whose full text, preprint or released files were read and checked against the short program description."},
     {"glob": "reports/directions/0*.md", "out": "directions", "index": "directions.html", "title": "What to watch",
-     "intro": "Six directions that recur across the papers. Each is a hypothesis to test, with the evidence for it, the paper that pushes back, and what would disprove it."},
+     "intro": "Six directions that recur across the papers. Each is a hypothesis to test, with the evidence for it, the paper that argues against it, and what would disprove it."},
     {"glob": "reports/comparisons/*.md", "out": "comparisons", "index": "comparisons.html", "skip": ["README.md"], "title": "Across the three conferences",
-     "intro": "How ISCA, DAC and ICCAD papers meet the same pressure at different layers, and the fair comparison still needed."},
+     "intro": "How ISCA, DAC and ICCAD papers tackle the same design problem at different levels, and the fair comparison that is still needed."},
     {"files": GUIDE_FILES, "out": "guide", "index": "guide.html", "title": "How to read the atlas",
      "intro": "Definitions, the full list of subthemes, the field-level hypotheses and the rules used to decide what counts as evidence."},
 ]
@@ -289,7 +289,7 @@ MAP_BLURBS = {
     "subthemes.html": ("All subthemes, by theme", f"{N_SUB} subthemes, each with its papers."),
     "deep-reads.html": ("Papers read in full", f"{N_DEEP} papers checked against their full text or released files."),
     "directions.html": ("Six directions to watch", "Each with its evidence, its counter-evidence and its test."),
-    "comparisons.html": ("The same direction, three conferences", "How each conference meets the same pressure."),
+    "comparisons.html": ("The same direction, three conferences", "How each conference tackles the same design problem."),
     "notes.html": ("Every research note", "Every Markdown file in the repository, each shown as a page, with a table that names the page for each file."),
 }
 for t in THEMES:
@@ -419,7 +419,7 @@ def landing(kit):
                  + R.panel_html({"panel": "Try it: when memory, not arithmetic, sets the speed", "chip": "Assumed", "chart": V.roofline_chart(),
                                  "caption": "Worked out from one formula: speed = the smaller of peak and bandwidth × operations per byte. Peak 100 and bandwidth 10 are made-up units, not a real chip."}) + "</section>")
     th = [(t["label"], t["record_count"]) for t in THEMES]
-    parts.append('<section class="ck-sec">' + R.section_head("Where the papers go", f"Accelerators, memory and reliability draw the most papers",
+    parts.append('<section class="ck-sec">' + R.section_head("Where the papers go", f"Accelerators, memory and reliability have the most papers",
                  f"Together the top three themes hold {T1['record_count'] + T2['record_count'] + T3['record_count']} of {N_REC} papers. A count shows where this sample's papers went. It is not market share or importance.")
                  + '<div class="ck-pagefig">' + R.panel_html({"panel": f"Papers in each of the {N_THEME} themes", "chip": "Measured",
                     "chart": V.bars("Papers per theme", f"{T1['label']} leads with {T1['record_count']}.", th, em=th[0][0]),
@@ -429,7 +429,7 @@ def landing(kit):
                     "caption": f"ICCAD 2026 papers were not public yet, so its {N_ICCAD} papers come from 2025. ISCA adds {N_ISCA} selected architecture papers."}) + "</div></section>")
     dirs = "".join(f'<a class="ck-row" href="{DIR_FILE[d]}"><span class="rs-n">{i}</span><b>{DIR_SHORT[d]}</b><span>{DIR_BY[d]["first_principle"]}</span></a>' for i, d in enumerate(DIR_ORDER, 1))
     parts.append('<section class="ck-sec">' + R.section_head("What to watch", "Six directions, each a hypothesis with a stated test",
-                 "None is proven. Each page names the paper that pushes back and the result that would disprove it.") + f'<div class="ck-rows">{dirs}</div></section>')
+                 "None is proven. Each page names the paper that argues against it and the result that would disprove it.") + f'<div class="ck-rows">{dirs}</div></section>')
     parts.append('<section class="ck-sec">' + R.section_head("How sure we are", f"Only {N_FULL} of {N_REC} papers were read from a full paper or preprint",
                  "A program description gives the problem and the claimed method, but rarely the test conditions. So every direction here is a question to test.")
                  + V.scene_panel(V.depth_ladder("home-depth", N_DESC, N_ABS, N_FULL, N_DEEP), "How deep the reading went", "Measured", f"Counted from the source of each record: {N_DESC} program descriptions, {N_ABS} abstracts or reports, {N_FULL} full papers or preprints. {N_DEEP} papers have a deep-read page.")["html"] + "</section>")
@@ -447,12 +447,12 @@ def landing(kit):
 H1 = {
     "notes.html": ("Every research note", "Every Markdown file, shown as a page",
                    f"The project writes its research in {len(_all_markdown())} Markdown files. Markdown is plain text with simple marks for headings, lists and links. This page lists every file and links to the page that shows it."),
-    "themes.html": ("Themes", "Ten themes, each explaining one technical problem before its papers", "Start with any theme; each ends with links to its subthemes and their papers."),
-    "subthemes.html": ("Subthemes", f"{N_SUB} subthemes, grouped by theme, each with every paper in it", "The biggest subthemes come first inside each theme."),
-    "deep-reads.html": ("Deep reads", f"{N_DEEP} papers read in full, and what the full text changed", "Each page compares the short program description with the full paper, preprint or released files."),
-    "directions.html": ("What to watch", "Six directions to watch, each with the result that would disprove it", "Read the problem first, then the evidence, the counter-evidence and the next test."),
-    "comparisons.html": ("Across the three conferences", "The same pressure, met at different layers by ISCA, DAC and ICCAD", "A shared pressure is not a shared result: each page names the fair comparison still needed."),
-    "guide.html": ("How to read the atlas", "How to read the atlas: definitions, the full taxonomy and the evidence rules", ""),
+    "themes.html": ("Themes", "Ten themes, each explaining one technical problem before its papers", "A theme is a broad subject, such as memory or verification. Start with any theme. Each one ends with links to its subthemes and their papers."),
+    "subthemes.html": ("Subthemes", f"{N_SUB} subthemes, grouped by theme, each with every paper in it", "A subtheme is one narrower problem inside a theme. Inside each theme, the subthemes with the most papers come first."),
+    "deep-reads.html": ("Deep reads", f"{N_DEEP} papers read in full, and what the full text changed", "A program description is the short summary in the conference schedule. A preprint is the full paper posted by its authors. Each page compares the program description with the full paper, the preprint or the released files."),
+    "directions.html": ("What to watch", "Six directions to watch, each with the result that would disprove it", "A direction is a change in how chips are designed that several papers point to. Each page gives the problem first. Then it gives the evidence, the evidence against, and the next test."),
+    "comparisons.html": ("Across the three conferences", "The same design problem, tackled at a different level by each of ISCA, DAC and ICCAD", "ISCA papers mostly change the computer's design. DAC and ICCAD papers mostly change the software used to design chips. Working on the same problem does not mean getting the same result. Each page names the fair comparison that is still needed."),
+    "guide.html": ("How to read the atlas", "How to read the atlas: definitions, the full list of themes and the evidence rules", "These pages define the terms, list every theme and subtheme, and set out the rules for what counts as evidence."),
     "explorer.html": ("Search the atlas", "Search every theme, subtheme and method in one place", "Type a word to filter. Open a subtheme to read its papers."),
 }
 RELABEL = {
@@ -470,7 +470,7 @@ RELABEL = {
     "Next matched comparison": "The next fair comparison to run",
     "Comparative proposition": "The claim being compared across conferences",
     "Current conclusion boundary": "What we can conclude today, and no further",
-    "Counterpressure and falsification boundary": "The paper that pushes back, and what would disprove the direction",
+    "Counterpressure and falsification boundary": "The paper that argues against the direction, and what would disprove it",
     "Establishing a long-term trend": "What it would take to call this a long-term trend",
     "Paper evidence and open conditions": "The papers behind it, and the conditions still unknown",
     "What is actually comparable": "What can fairly be compared",
@@ -479,7 +479,7 @@ RELABEL = {
     "Paper cards: what changes and where it stops": "Paper cards: what each paper changes, and where it stops",
     "Evidence status": "How strong the evidence is so far",
     "Released-history countercheck": "What the released history shows when checked against the paper",
-    "Claim ladder": "The ladder of claims, from weakest to strongest",
+    "Claim ladder": "The claims, ordered from weakest to strongest",
     "Current verdict": "What the protocol concludes today",
     "Theme topology": "How the themes and subthemes fit together",
     "Coverage": "How much of each conference the sample covers",
@@ -489,7 +489,7 @@ RELABEL = {
     "Gate summary": "Which directions passed the review gate, and which did not",
     "Paper-level audit": "What the paper-by-paper audit found",
     "Interpretation boundary": "How far these results can be read",
-    "First-principles spine": "The first principles the whole atlas rests on",
+    "First-principles spine": "The basic facts the whole atlas starts from",
     "Canonical directions": "The six directions the atlas tracks",
     "Operating loop": "How the research loop runs, step by step",
     "Evidence boundary": "Where the evidence stops",
@@ -562,7 +562,7 @@ def page_hook(kit, rel, soup, main, info):
         d = m.group(1)
         info["eyebrow"] = "Across the three conferences"
         info["h1"] = f"How do ISCA, DAC and ICCAD each meet “{DIR_SHORT[d].lower()}”?"
-        info["sub"] = "Each conference meets it at a different layer of the stack. A shared pressure is not a shared result, so each page names the fair comparison still needed."
+        info["sub"] = "Each conference tackles it at a different level: the computer's design, or the software that designs chips. Working on the same problem does not mean getting the same result. So each page names the fair comparison still needed."
     if rel.startswith("guide/"):
         info["eyebrow"] = "How to read the atlas"
     if rel.startswith("notes/"):
