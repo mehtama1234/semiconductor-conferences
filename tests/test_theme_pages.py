@@ -11134,11 +11134,11 @@ def test_observed_subtheme_coverage_language_matches_record_count() -> None:
         assert count > 0, page.name
         if count == 1:
             assert 'This subject has 1 record in the selected sample.' in content
-            assert 'This subject is represented by one paper' in content
+            assert 'This subject has one paper. One paper supports a case study.' in content
         else:
             assert f'This subject has {count} records in the selected sample.' in content
-            assert 'Multiple papers in this selected sample permit comparison' in content
-            assert 'This subject is represented by one paper' not in content
+            assert 'Several papers in this selected sample let their mechanisms be compared' in content
+            assert 'This subject has one paper. One paper supports a case study.' not in content
 
 
 def test_theme_pages_cover_the_coded_theme_sample() -> None:
@@ -11160,7 +11160,7 @@ def test_theme_pages_keep_source_and_uncertainty_boundaries() -> None:
         assert "Problem:" in text
         assert "Mechanism / artifact:" in text
         assert "source URL" in text
-        assert "Missing fields are evidence gaps" in text
+        assert "An empty field is a gap in the evidence" in text
 
 
 def test_authored_subtheme_sections_survive_generation_with_paper_anchors() -> None:
