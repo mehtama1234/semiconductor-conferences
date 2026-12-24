@@ -17,7 +17,7 @@ from bs4 import BeautifulSoup
 
 HERE = Path(__file__).resolve().parent
 HOUSE = HERE / "house"
-ALL_COURSES_URL = "https://github.com/mehtama1234/course-concept-library"  # the parent swaps this for the hub's address
+ALL_COURSES_URL = "https://github.com/mehtama1234/semiconductor-conferences"  # this repository (public); the parent may swap in a public hub
 CSS = ["base.css", "experience.css", "theme-atlas.css", "styles.css", "charts.css", "course.css"]
 JS = ["course-data.js", "icons.js", "icons-extra.js", "icons-course.js", "art.js", "course-art.js", "charts.js", "course-charts.js", "course-site.js"]
 MARKER = 'data-kit="boards"'
@@ -484,7 +484,7 @@ class Kit:
       </section>
       <section class="landing-more" aria-labelledby="links-title">
         {self.section_head('links-title', 'Every link in one list', 'Copy any of these.')}
-        <p class="landing-note">{''.join(f'<a href="{h}">{t}</a>' for t, h in [('The big picture', '../index.html'), ('Course map', '../course-map.html'), ('Slides', '../presentation/index.html'), ('Present full screen', '../presentation/present.html'), ('Presenter view', '../presentation/presenter.html'), ('Video', '../video/index.html'), ('All courses', ALL_COURSES_URL)] + [(t, '../' + h) for t, h in C.SHARE_EXTRA])}</p>
+        <p class="landing-note">{''.join(f'<a href="{h}">{t}</a>' for t, h in [('The big picture', '../index.html'), ('Course map', '../course-map.html'), ('Slides', '../presentation/index.html'), ('Present full screen', '../presentation/present.html'), ('Presenter view', '../presentation/presenter.html'), ('Video', '../video/index.html'), ('Source on GitHub', ALL_COURSES_URL)] + [(t, '../' + h) for t, h in C.SHARE_EXTRA])}</p>
       </section>
       <div class="landing-facts">
         <div class="landing-fact"><h2>Every page is tested before it is shared</h2><p>Every page is opened in a browser at laptop and phone width: no errors, no missing files, nothing spilling sideways. The slide viewer, the presenter notes and the video are checked too.</p></div>

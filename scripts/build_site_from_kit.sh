@@ -1,17 +1,17 @@
 #!/usr/bin/env bash
 # Builds the website start page (site/index.html), one page for each theme, a sources page and the assets
-# from the signal-desk-ui kit.
-# Usage: scripts/build_site_from_kit.sh /path/to/signal-desk-ui
+# from the start-page kit.
+# Usage: scripts/build_site_from_kit.sh /path/to/start-page-kit
 # The kit checkout needs its packages installed (npm ci). The older pages stay in site/; the start page lists
 # earlier-index.html and the pages its menu links to under "Earlier notes".
 set -euo pipefail
 
-KIT="${1:?Usage: scripts/build_site_from_kit.sh /path/to/signal-desk-ui}"
+KIT="${1:?Usage: scripts/build_site_from_kit.sh /path/to/start-page-kit}"
 KIT="$(cd "$KIT" && pwd)"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SET="conferences/semiconductor-conferences"
 
-[ -f "$KIT/scripts/site-export-cli.tsx" ] || { echo "$KIT is not a signal-desk-ui checkout with the site exporter." >&2; exit 1; }
+[ -f "$KIT/scripts/site-export-cli.tsx" ] || { echo "$KIT is not a start-page kit checkout with the site exporter." >&2; exit 1; }
 [ -d "$KIT/node_modules" ] || { echo "Run npm ci in $KIT first." >&2; exit 1; }
 mkdir -p "$HERE/site"
 
@@ -48,4 +48,4 @@ if [ "$(python3 -c 'import json,sys; print(len(json.load(open(sys.argv[1]))))' "
 else
   ( cd "$KIT" && npm run --silent site:export -- "$SET" --out "$HERE/site" --commit "$COMMIT" )
 fi
-echo "Built $HERE/site from signal-desk-ui $COMMIT. Open site/index.html."
+echo "Built $HERE/site from the start-page kit at $COMMIT. Open site/index.html."

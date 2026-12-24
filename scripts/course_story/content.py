@@ -20,7 +20,7 @@ MARK = "Si"
 DECK = "semiconductor-atlas-slides"
 VIDEO = "semiconductor-atlas-story"
 MANIFEST = False
-# site/index.html, the theme-N pages and sources.html are the start page exported from the signal-desk-ui kit
+# site/index.html, the theme-N pages and sources.html are the start page exported from the start-page kit
 # (scripts/build_site_from_kit.sh; the list is in site/site.json). This build never writes or restyles them, and
 # its own landing page is earlier-index.html, which the start page links under "Earlier notes".
 LANDING = "earlier-index.html"

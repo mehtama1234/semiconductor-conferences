@@ -49,7 +49,7 @@ def build_pages() -> Kit:
 
 def relink_landing(kit):
     """Links to the site root's index.html point at this build's landing page (content.LANDING), because
-    site/index.html is the start page exported from the signal-desk-ui kit. The exported pages are left alone."""
+    site/index.html is the start page exported from the start-page kit. The exported pages are left alone."""
     landing = getattr(C, "LANDING", "index.html")
     if landing == "index.html":
         return
