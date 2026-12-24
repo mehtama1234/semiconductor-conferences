@@ -454,7 +454,7 @@ class Kit:
             return f'<li><a href="{href}"><img src="../assets/qr-{name}.svg" alt="QR code for {label}" width="180" height="180" style="width:100%;max-width:180px;background:#fff;border:1px solid var(--line);border-radius:var(--radius-card);padding:8px"></a><strong>{label}</strong><span>Point a phone camera at it.</span></li>'
         ns = self.n_slides() or "The"
         self.write("share/index.html", f"Share · {C.NAME}", f"Everything to share or present {C.NAME}: one link, a five-minute walkthrough, QR codes, slides, video and every download.", f"""    <section class="screen active landing" aria-labelledby="page-title">
-{self.heading(('../index.html', 'The big picture'), 'Share', 'Everything you need to share or present this course, on one page', 'One link to send, a five-minute walkthrough, codes for phones in the room, and every file to download.', 'trio:share,qrcode,download')}
+{self.heading(('../index.html', 'The big picture'), 'Share', 'Everything you need to share or present this course, on one page', 'One link to send, a five-minute walkthrough, QR codes that a phone camera opens as links, and every file to download.', 'trio:share,qrcode,download')}
       <section class="landing-problems answer"><p class="lp-energy"><b>To share it, send one link:</b> <a href="../index.html">the big picture</a> <span>Everything else, including the slides, the video and every lesson, is linked from there. Once hosted, the address is {C.SITE_URL.removeprefix("https://")}</span></p></section>
       <section class="landing-problems" id="demo" aria-labelledby="demo-title">
         <h2 class="landing-subhead" id="demo-title">Walk someone through the course in five minutes</h2>
