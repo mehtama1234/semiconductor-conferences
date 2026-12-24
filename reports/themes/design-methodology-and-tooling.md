@@ -111,7 +111,7 @@ A **cost model** predicts an expensive quantity, such as run time, area, energy 
 >
 > - True arrival time of the signal: 100.2, so the design fails.
 > - Estimate: 99.9, so the design passes.
-> - The error is only 0.3 picoseconds. But the direction of the error changes the decision between accept and reject.
+> - The error is only 0.3 picoseconds. But the direction of the error turns a reject into an accept.
 >
 > For a maximum-delay limit, an estimate that is too early does not have the same effect as an estimate that is safely late.
 

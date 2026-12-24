@@ -70,7 +70,7 @@ A **cost model** predicts an expensive quantity, such as run time, area, energy 
 >
 > - True arrival: 100.2, so the design fails.
 > - Estimate: 99.9, so the design passes.
-> - The error is only 0.3 picoseconds, but its direction flips accept to reject.
+> - The error is only 0.3 picoseconds, but its direction turns a reject into an accept.
 >
 > For a maximum-delay limit, an estimate that is too early is not interchangeable with one that is safely late.
 
