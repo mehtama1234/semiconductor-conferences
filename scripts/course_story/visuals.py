@@ -237,12 +237,12 @@ def s_protect(uid, at=None, note=None):
     s, st, on = _start("power-reliability-and-security", uid, at, "A chip under a fault and an attack: a particle flips a stored bit, a probe reads the power trace, check bits find the flip, a hot spot builds, and each protection costs time, energy and area", 370)
     s.add(f'<rect x="330" y="40" width="330" height="230" rx="8" fill="{PAPER}" stroke="{INK}" stroke-width="2.4"/>')
     _grid(s, 352, 62, 4, 8, 30, 30, SOFT)
-    s.add(f'<rect x="352" y="62" width="26" height="26" rx="2" fill="{RUST}"/><text x="365" y="81" font-size="15" text-anchor="middle" fill="#fbf7f0" font-weight="600">1</text>')
+    s.add(f'<rect x="352" y="62" width="26" height="26" rx="2" fill="{RUST}"/>')   # the flipped bit: rust, no digit (an Illustrative drawing shows none)
     s.add(f'<rect x="602" y="62" width="40" height="116" rx="3" fill="{PEACH}" stroke="{INK}" stroke-width="1.4"/><text x="622" y="124" font-size="13" text-anchor="middle" fill="{INK}" transform="rotate(-90 622 124)">check bits</text>')
     s.add(f'<ellipse cx="560" cy="226" rx="70" ry="30" fill="{PEACH}" opacity=".85"/><ellipse cx="560" cy="226" rx="38" ry="15" fill="{RUST}" opacity=".7"/>')
     s.ring(10, 20, 300, 150, on(0))
     s.add(f'<path d="M48 52L344 74" stroke="{RUST}" stroke-width="3" stroke-dasharray="3 6"/><circle cx="48" cy="52" r="8" fill="{RUST}"/>')
-    s.label(150, 112, "1 · " + st[0], "a stray particle", "flips a stored 0 to 1", on(0))
+    s.label(150, 112, "1 · " + st[0], "a stray particle", "flips a stored bit", on(0))
     s.ring(10, 182, 300, 140, on(1))
     s.add(f'<path d="M330 236H286" stroke="{INK}" stroke-width="2"/><circle cx="280" cy="236" r="8" fill="{PAPER}" stroke="{INK}" stroke-width="2"/>'
           f'<path d="M40 216l20 0 8-20 8 34 8-26 8 18 8-12 8 6 20 0 8-28 8 40 8-24 8 8 20 0" fill="none" stroke="{INK}" stroke-width="2"/>')
@@ -438,7 +438,7 @@ def s_method(uid, at=None, note=None):
     xs = [100, 300, 500, 700, 900]
     s.ring(10, 16, 180, 268, on(0))
     s.add(f'<rect x="22" y="36" width="156" height="150" rx="6" fill="{ESP}"/>')
-    for k, line in enumerate(["for i in 0..n:", "  y += a[i]*b[i]", "out = y"]):
+    for k, line in enumerate(["for each i:", "  y += a[i]*b[i]", "out = y"]):
         s.add(f'<text x="34" y="{70 + k * 30}" font-size="16" fill="#f3ede2">{esc(line)}</text>')
     s.label(xs[0], 236, "1 · " + st[0], "code a person writes", "", on(0))
 
@@ -808,6 +808,9 @@ def d_bench(uid):
     return s.done()
 
 
+MADE_UP = (d_sieve, d_bench)   # drawings whose values or quotes are made-up examples: labelled Assumed
+
+
 DIR_SCENE = {"constraints-become-executable": d_sieve, "data-movement-as-contract": d_move, "closed-loop-design": d_wheel,
              "reliability-security-upstream": d_shift, "physical-reality-in-the-loop": d_heat, "evaluation-as-research": d_bench}
 
@@ -1031,7 +1034,9 @@ def page_visuals(rel):
                      {"label": "Deepest source", "value": rung, "note": "found in a bounded search"},
                      {"label": "Part it changes", "value": f"Part {at + 1}", "note": STATIONS[tid][at]},
                      {"label": "Repeated by us", "value": "no", "note": "nothing rerun"}]
-            return {"cards": cards, "panels": [scene_panel(SCENE[tid]("d" + uid, at, (a, b)), f"Where this paper acts: part {at + 1} of {THEME_BY[tid]['label'].lower()}", "Illustrative",
+            # the box's second line quotes what the full source reports (e.g. a table's figures): then the drawing shows the paper's numbers
+            chip = "Measured" if re.search(r"\d", b) else "Illustrative"
+            return {"cards": cards, "panels": [scene_panel(SCENE[tid]("d" + uid, at, (a, b)), f"Where this paper acts: part {at + 1} of {THEME_BY[tid]['label'].lower()}", chip,
                     "The rust ring marks the part this paper changes. The first line in the box says what it does; the second says what reading the full source found.")]}
     m = re.match(r"directions/0\d-([a-z-]+)$", rel.removesuffix(".html"))
     if m and m.group(1) in DIRS:
@@ -1042,7 +1047,9 @@ def page_visuals(rel):
                  {"label": "Skills it covers", "value": str(len(d["subskills"])), "note": "named mechanisms"},
                  {"label": "Independent reviews", "value": str(d["independent_review_count"]), "note": "none yet"},
                  {"label": "Status", "value": "hypothesis", "note": "not a measured trend"}]
-        panels = [scene_panel(DIR_SCENE[d["direction_id"]]("r" + uid), "The direction in one drawing", "Illustrative", d["first_principle"])]
+        scene = DIR_SCENE[d["direction_id"]]
+        chip = "Assumed" if scene in MADE_UP else "Illustrative"   # these drawings show made-up example values, and say so
+        panels = [scene_panel(scene("r" + uid), "The direction in one drawing", chip, d["first_principle"])]
         panels.append({"panel": "Where the evidence papers come from", "chip": "Measured",
                        "chart": bars("Evidence papers per conference", f"{len(ev)} papers back this direction.", [(CONF_NAME[k], v) for k, v in sorted(conf.items(), key=lambda kv: -kv[1])]),
                        "caption": "Counted from data/long-term-direction-atlas-v1.json. A paper can back more than one direction."})
@@ -1103,7 +1110,7 @@ def page_visuals(rel):
                  "chart": bars("Evidence papers per direction", "A paper can back more than one direction.", items),
                  "caption": "Counted from data/long-term-direction-atlas-v1.json."}]}
     if rel in ("guide/longitudinal-protocol-v1.html", "guide/research-agenda-v1.html"):
-        return {"panels": [scene_panel(d_bench("b" + uid), "What a fair comparison needs", "Illustrative",
+        return {"panels": [scene_panel(d_bench("b" + uid), "What a fair comparison needs", "Assumed",
                 "A result is comparable across years only when the tasks, the rule for success, its version and the spread are all stated.")]}
     return {}
 
