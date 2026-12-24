@@ -1,0 +1,44 @@
+name: Dispatch a source refresh event
+
+# Tells a downstream repository that this source changed. All routing comes from repository settings:
+#   vars.DISPATCH_REPO     owner/name of the repository to notify (empty: the dispatch is skipped)
+#   vars.DISPATCH_ORG_IDS  optional comma-separated ids passed along in the payload
+#   secrets.DISPATCH_TOKEN a token allowed to send repository_dispatch to DISPATCH_REPO
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check routing configuration
+        id: route
+        env:
+          DISPATCH_REPO: ${{ vars.DISPATCH_REPO }}
+          DISPATCH_TOKEN: ${{ secrets.DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$DISPATCH_REPO" ]; then
+            echo "Skipping dispatch: repository variable DISPATCH_REPO is not set."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          test -n "$DISPATCH_TOKEN" || { echo "DISPATCH_REPO is set but repository secret DISPATCH_TOKEN is not."; exit 1; }
+          echo "enabled=true" >> "$GITHUB_OUTPUT"
+      - name: Dispatch source commit event
+        if: steps.route.outputs.enabled == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.DISPATCH_TOKEN }}
+          DISPATCH_REPO: ${{ vars.DISPATCH_REPO }}
+          TARGET_ORGANIZATIONS: ${{ vars.DISPATCH_ORG_IDS }}
+          SOURCE_COMMIT: ${{ github.sha }}
+          SOURCE_REPOSITORY: ${{ github.repository }}
+        run: |
+          organizations_json=$(printf '%s' "$TARGET_ORGANIZATIONS" | jq -R 'split(",") | map(select(length > 0))')
+          payload=$(jq -n --arg id "refresh-event-${SOURCE_REPOSITORY//\//-}-${SOURCE_COMMIT:0:12}" --arg repository "$SOURCE_REPOSITORY" --arg commit "$SOURCE_COMMIT" --argjson organizations "$organizations_json" '{schema_version:"1.0.0",id:$id,event_type:"source_commit",source_repository:$repository,source_commit:$commit,source_families:["conference-papers","research-landscape"],occurred_on:(now|strftime("%Y-%m-%d")),organization_ids:$organizations,reason:"upstream source repository changed",limitations:["A source commit requests review; it does not prove relevance or approval.","Targets come from the explicit repository variables."]}')
+          gh api "repos/$DISPATCH_REPO/dispatches" --method POST -f event_type=organization-refresh -F client_payload="$payload"
