@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3a2e26">
+<title>Tool-grounded design and verification · Semiconductor conference atlas</title>
+<meta name="description" content="This page shows the file reports/subthemes/tool-grounded-design.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Semiconductor conference atlas">
+<meta property="og:title" content="Tool-grounded design and verification · Semiconductor conference atlas">
+<meta property="og:description" content="This page shows the file reports/subthemes/tool-grounded-design.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:url" content="https://mehtama1234.github.io/semiconductor-conferences/notes/reports-subthemes-tool-grounded-design.html">
+<meta property="og:image" content="https://mehtama1234.github.io/semiconductor-conferences/presentation/slides/01-cover.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Semiconductor conference atlas: 582 papers from ISCA, DAC and ICCAD, sorted into 10 themes and six directions to watch.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mehtama1234.github.io/semiconductor-conferences/notes/reports-subthemes-tool-grounded-design.html">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/boards.css">
+<link rel="stylesheet" href="../kit/course.css">
+<link rel="stylesheet" href="../kit/slides.css">
+<link rel="stylesheet" href="../kit/math/katex.min.css">
+<link rel="stylesheet" href="../kit/site.css">
+<script>try{var t=localStorage.getItem('course-kit-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-kit="boards">
+<a class="ck-skip" href="#main">Skip to the content</a>
+<div class="root">
+<header class="rs-hero"><div class="rs-top"><a class="rs-brand" href="../earlier-index.html"><i>Si</i>Semiconductor conference atlas</a><span class="rs-r"><nav class="ck-nav" aria-label="Main sections of the site"><a href="../earlier-index.html">The big picture</a><a href="../themes.html">Themes</a><a href="../subthemes.html">Subthemes</a><a href="../deep-reads.html">Deep reads</a><a href="../directions.html">What to watch</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></nav><button type="button" class="ck-theme" aria-label="Change colour theme">Theme: auto</button></span></div><div class="rs-hg"><div><p class="eb">Research note</p><h1 class="rs-h1 long" id="page-title">Tool-grounded design and verification. <i>This page shows the file reports/subthemes/tool-grounded-design.md from the repository, laid out for reading.</i></h1><p class="rs-lede">The words, numbers and sources are as the file has them.</p></div><ol class="ck-cards" aria-label="The numbers this page turns on"><svg viewBox="0 0 520 380" aria-hidden="true" preserveAspectRatio="none"><path d="M236 78 C 260 84, 260 128, 284 134"/></svg><li class="ck-card"><p class="k">1 · Sections</p><b>10 parts</b><span>each heading states its point</span></li><li class="ck-card"><p class="k">2 · Reading time</p><b>3 min</b><span>627 words at 200 a minute</span></li></ol></div></header>
+<main id="main" class="ck-main" tabindex="-1">
+<nav class="rs-selbar" aria-label="About this page"><span class="rs-sel"><b>You are here</b><a href="../course-map.html">Every page</a> › <a href="../notes.html">Every research note</a></span><span class="rs-crumb">Research note</span></nav><div class="ck-doc"> 
+
+
+<p>This article groups several related subjects to explain a shared design question.</p>
+<div class="rs-sh"><h2 class="rs-h2">The problem</h2></div>
+<p>Design tools can generate code or layouts that look plausible but do not work. The central problem is deciding validity before expensive implementation.</p>
+<div class="rs-sh"><h2 class="rs-h2">What changes in the design</h2></div>
+<p>The papers connect generated choices to synthesis, simulation, formal checking, or measured design limits.</p>
+<div class="rs-sh"><h2 class="rs-h2">How to establish an improvement</h2></div>
+<p>The useful test reports how many proposals were tried, how many failed, what checked them, and whether the final design improved against a fixed baseline<span class="ck-gloss"> (the existing method a new result is compared against)</span>.</p>
+<div class="rs-sh"><h2 class="rs-h2">Chip design is a long chain of choices that software helps make</h2></div>
+<p>A designer states what a circuit must do and which limits it must meet. <strong>Electronic design automation (EDA<span class="ck-gloss"> (electronic design automation: the software that designs and checks chips)</span>)</strong> is the software that turns that statement into a circuit and then a physical layout.</p>
+<p>There are many choices along the way:</p>
+<ol>
+<li>how to represent the logic;</li>
+<li>which circuit elements to use;</li>
+<li>where to place them;</li>
+<li>how to connect them.</li>
+</ol>
+<p>Each choice can affect correctness, area, timing and power.</p>
+<div class="rs-sh"><h2 class="rs-h2">A learned model can propose or predict, <i>and these are different jobs</i></h2></div>
+<p>A learned model uses patterns in past examples or evaluations to suggest a new choice.</p>
+<ul>
+<li>A <strong>language model</strong> may write hardware-description code, or change a design program.</li>
+<li>A <strong>predictor</strong> may guess which candidate is worth an expensive evaluation.</li>
+</ul>
+<p>Writing code does not show that the code meets the specification. Predicting a good timing score does not show that the built circuit meets timing.</p>
+<div class="rs-sh"><h2 class="rs-h2">Each check answers a different question, <i>so record which one failed</i></h2></div>
+<ul>
+<li><strong>Synthesis</strong> turns a behavioral or logical description into circuit elements.</li>
+<li><strong>Simulation</strong> runs a model on selected inputs.</li>
+<li><strong>Formal verification</strong> checks a stated property mathematically, within a defined model.</li>
+</ul>
+<p>A design method should record which check rejected a candidate, what it reported, and how that changed the next attempt. A weak test can accept a wrong design and make the search look successful.</p>
+<div class="rs-sh"><h2 class="rs-h2">A fair test counts every model call, <i>check and retry</i></h2></div>
+<ol>
+<li>Give competing methods the same design tasks.</li>
+<li>Count the whole time and computing budget: model calls, training, checking and retries.</li>
+<li>Report valid completed designs and their measured quality.</li>
+<li>Test on new circuits that were not used to tune the method.</li>
+</ol>
+<p>The long-term question: can better choices be made with less total engineering and evaluation effort, while keeping the design correct?</p>
+<div class="rs-sh"><h2 class="rs-h2">The individual subjects</h2></div>
+<p>The grouping contains 37 selected records. Read its individual subjects below; their boundaries can overlap.</p>
+<ul>
+<li><a href="../subthemes/llm-assisted-design-flows.html">LLM assisted design flows</a></li>
+<li><a href="../subthemes/high-level-synthesis-and-compilers.html">High level synthesis and compilers</a></li>
+<li><a href="../subthemes/simulation-emulation-and-testing.html">Simulation emulation and testing</a></li>
+<li><a href="../subthemes/formal-and-functional-verification.html">Formal and functional verification</a></li>
+</ul>
+<div class="rs-sh"><h2 class="rs-h2">Technical cards</h2></div>
+<p>Evidence tier and exact source locations are provided in each linked article. The article preserves full recorded text, including limits and baselines.</p>
+<ul>
+<li><a href="../subthemes/high-level-synthesis-and-compilers.html#paper-isca-2026-program-002">CODO: An Automated Compiler for Comprehensive Dataflow Optimization</a></li>
+<li><a href="../subthemes/llm-assisted-design-flows.html#paper-dac-2026-research865">Paretopilot: Global Optimization Reasoning on HLS Design Space Exploration with LLMs</a></li>
+<li><a href="../subthemes/llm-assisted-design-flows.html#paper-dac-2026-research535">Mappingevolve: LLM-Driven Code Evolution for Technology Mapping</a></li>
+<li><a href="../subthemes/simulation-emulation-and-testing.html#paper-dac-2026-research358">Lyra: A Hardware-Accelerated RISC-V Verification Framework with Generative Model-Based Processor Fuzzing</a></li>
+<li><a href="../subthemes/formal-and-functional-verification.html#paper-dac-2026-research3200">STELLAR: Structure-Guided LLM Assertion Retrieval and Generation for Formal Verification</a></li>
+<li><a href="../subthemes/llm-assisted-design-flows.html#paper-iccad-2025-1222">VeriOpt: PPA-Aware High-Quality Verilog Generation via Multi-Role LLMs</a></li>
+<li><a href="../subthemes/llm-assisted-design-flows.html#paper-iccad-2025-110">VERIRL: Boosting the LLM-based Verilog Code Generation via Reinforcement Learning</a></li>
+<li><a href="../subthemes/simulation-emulation-and-testing.html#paper-iccad-2025-1027">HLSDebugger: Identification and Correction of Logic Bugs in HLS Code with LLM Solutions</a></li>
+<li><a href="../subthemes/simulation-emulation-and-testing.html#paper-iccad-2025-114">RIROS: A Parallel RTL Fault SImulation FRamework with TwO-Dimensional Parallelism and Unified Schedule</a></li>
+<li><a href="../subthemes/simulation-emulation-and-testing.html#paper-dac-2026-research2880">Uvmarvel: an Automated LLM-Aided UVM Machine for Subsystem-Level RTL Verification</a></li>
+</ul>
+<div class="rs-sh"><h2 class="rs-h2">Limits and next evidence</h2></div>
+<p>This is a cross-cutting grouping within the selected sample. Its count measures the records included by the grouping rule.</p><p>Comparing methods requires the same workload, answer quality, hardware limits, and total evaluation budget. Open the individual records before treating a shared subject as a common result.</p>
+<p><a href="reports-directions-readme.html">Research directions</a> · <a href="../guide/expanded-taxonomy-v1.html">Complete subtheme index</a></p><p class="mut">Written as <a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/reports/subthemes/tool-grounded-design.md">reports/subthemes/tool-grounded-design.md</a> in the course repository.</p>
+
+
+</div>
+</main>
+<footer class="rs-close"><p class="eb">This page, in one line</p><p class="rs-h2" style="max-width:26em">This page shows the file reports/subthemes/tool-grounded-design.md from the repository, laid out for reading.</p><div class="ck-next"><a href="reports-subthemes-reliability-security-loops.html"><span class="rs-k" style="color:var(--peach)">Previous</span><b>Reliability and security loops</b></a><a class="r" href="reports-themes-readme.html"><span class="rs-k" style="color:var(--peach)">Next</span><b>Theme atlas</b></a></div><div class="rs-btns"><a class="ck-btn pri" href="../notes.html">Back to Every research note</a></div><p class="rs-src">Built from 582 paper records coded from ISCA 2026, DAC 2026 and ICCAD 2025 (ICCAD 2026 papers were not yet public). Most records come from official program descriptions; see “How deep the reading went”. The papers belong to their authors.</p><p class="ck-footlinks"><a href="https://github.com/mehtama1234/semiconductor-conferences">Source on GitHub</a><a href="../earlier-index.html">The big picture</a><a href="../course-map.html">Every page</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></p></footer>
+</div>
+<script src="../kit/charts.js"></script>
+<script src="../kit/course.js"></script>
+<script src="../kit/site.js"></script>
+</body>
+</html>

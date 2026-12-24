@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3a2e26">
+<title>ICCAD 2025 fallback topical capability map · Semiconductor conference atlas</title>
+<meta name="description" content="This page shows the file iccad/pages/topical-capability-map-2025-fallback.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Semiconductor conference atlas">
+<meta property="og:title" content="ICCAD 2025 fallback topical capability map · Semiconductor conference atlas">
+<meta property="og:description" content="This page shows the file iccad/pages/topical-capability-map-2025-fallback.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:url" content="https://mehtama1234.github.io/semiconductor-conferences/notes/iccad-pages-topical-capability-map-2025-fallback.html">
+<meta property="og:image" content="https://mehtama1234.github.io/semiconductor-conferences/presentation/slides/01-cover.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Semiconductor conference atlas: 582 papers from ISCA, DAC and ICCAD, sorted into 10 themes and six directions to watch.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mehtama1234.github.io/semiconductor-conferences/notes/iccad-pages-topical-capability-map-2025-fallback.html">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/boards.css">
+<link rel="stylesheet" href="../kit/course.css">
+<link rel="stylesheet" href="../kit/slides.css">
+<link rel="stylesheet" href="../kit/math/katex.min.css">
+<link rel="stylesheet" href="../kit/site.css">
+<script>try{var t=localStorage.getItem('course-kit-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-kit="boards">
+<a class="ck-skip" href="#main">Skip to the content</a>
+<div class="root">
+<header class="rs-hero"><div class="rs-top"><a class="rs-brand" href="../earlier-index.html"><i>Si</i>Semiconductor conference atlas</a><span class="rs-r"><nav class="ck-nav" aria-label="Main sections of the site"><a href="../earlier-index.html">The big picture</a><a href="../themes.html">Themes</a><a href="../subthemes.html">Subthemes</a><a href="../deep-reads.html">Deep reads</a><a href="../directions.html">What to watch</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></nav><button type="button" class="ck-theme" aria-label="Change colour theme">Theme: auto</button></span></div><div class="rs-hg"><div><p class="eb">Research note</p><h1 class="rs-h1" id="page-title">ICCAD 2025 fallback topical capability map</h1><p class="rs-lede">This page shows the file iccad/pages/topical-capability-map-2025-fallback.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.</p></div><ol class="ck-cards" aria-label="The numbers this page turns on"><svg viewBox="0 0 520 380" aria-hidden="true" preserveAspectRatio="none"><path d="M236 78 C 260 84, 260 128, 284 134"/><path d="M398 198 C 378 238, 196 152, 166 182"/></svg><li class="ck-card"><p class="k">1 · Sections</p><b>8 parts</b><span>each heading states its point</span></li><li class="ck-card"><p class="k">2 · Table</p><b>8 rows</b><span>one per case</span></li><li class="ck-card"><p class="k">3 · Reading time</p><b>5 min</b><span>972 words at 200 a minute</span></li></ol></div></header>
+<main id="main" class="ck-main" tabindex="-1">
+<nav class="rs-selbar" aria-label="About this page"><span class="rs-sel"><b>You are here</b><a href="../course-map.html">Every page</a> › <a href="../notes.html">Every research note</a></span><span class="rs-crumb">Research note</span></nav><div class="ck-doc"> 
+
+
+<p>This page covers nine coded ICCAD fallback records (independent review pending) at the
+mechanism level. ICCAD 2026 remains the target edition, but its paper corpus was
+not publicly available in the collection window; therefore every observation on
+this page is explicitly about the 2025 fallback sample and is not a 2026 trend
+claim.</p>
+<div class="rs-sh"><h2 class="rs-h2">Capability map</h2></div>
+<table>
+<thead>
+<tr>
+<th>Topical area</th>
+<th>Detailed subskills</th>
+<th>Evidence records</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agentic design-flow decomposition</td>
+<td>role separation, hierarchy, retrieval, tool validation, adaptive debugging, PPA<span class="ck-gloss"> (power, performance and area: the three main costs of a chip design)</span> feedback</td>
+<td>MAHL, VeriOpt</td>
+</tr>
+<tr>
+<td>Verilog and HLS<span class="ck-gloss"> (high-level synthesis: turning ordinary program code into hardware)</span> correctness</td>
+<td>RL<span class="ck-gloss"> (reinforcement learning: learning by trial, from rewards)</span> reward from compile/simulation, bug localization, bug taxonomy, correction validation</td>
+<td>VERIRL, HLSDebugger</td>
+</tr>
+<tr>
+<td>Physical integration</td>
+<td>hierarchical chiplet<span class="ck-gloss"> (a small die that is combined with others in one package)</span> partitioning, layout configuration, tool-backed exploration</td>
+<td>MAHL</td>
+</tr>
+<tr>
+<td>Thermal and bandwidth<span class="ck-gloss"> (how many bytes a link can move per second)</span> co-design</td>
+<td>3D stacking, thermal balancing, bandwidth sharing, LLM<span class="ck-gloss"> (large language model: an AI model that reads and writes text)</span> placement/scheduling</td>
+<td>Tasa</td>
+</tr>
+<tr>
+<td>Robust analog optimization</td>
+<td>process-variation modeling, uncertainty-aware Bayesian search, Monte Carlo refinement</td>
+<td>RSizing</td>
+</tr>
+<tr>
+<td>Hardware telemetry security</td>
+<td>power/thermal observation, architecture inference<span class="ck-gloss"> (running a trained AI model to get answers)</span>, substitute-model construction, transfer attacks</td>
+<td>Energon</td>
+</tr>
+<tr>
+<td>Device-algorithm co-design</td>
+<td>stochastic computation, spin neurons, ferroelectric nonvolatile weights, PDE<span class="ck-gloss"> (partial differential equation: an equation for how a quantity spreads in space and time)</span> mapping</td>
+<td>NeuroPDE</td>
+</tr>
+<tr>
+<td>Cross-layer optimization</td>
+<td>system/technology feedback, cell criticality, search-budget controls</td>
+<td>Orthrus (primary-coding addition below)</td>
+</tr>
+</tbody>
+</table>
+<p>The useful unit is the chain of decisions, not the label “AI for EDA<span class="ck-gloss"> (electronic design automation: the software that designs and checks chips)</span>.” For
+example, MAHL is about decomposing a hierarchical chiplet workflow and validating
+the outputs with tools; VeriOpt is about closing a PPA loop around generated RTL<span class="ck-gloss"> (register-transfer level: hardware written as code, before it becomes gates)</span>;
+HLSDebugger is about localizing and correcting functional HLS defects. These
+should remain separate subskills even though all use language models or learned
+components.</p>
+<div class="rs-sh"><h2 class="rs-h2">1. From generation to tool-grounded design loops</h2></div>
+<p>MAHL and VeriOpt provide two different forms of agentic design automation. MAHL
+uses multiple roles across parsing, hierarchical description, RTL generation,
+validation/debugging, design-space exploration, and physical configuration.</p><p>Its
+key capability is maintaining hierarchy and tool feedback across a chiplet design
+flow. VeriOpt separates planning, programming, review, and evaluation, then feeds
+synthesis reports and timing diagrams back into Verilog generation.</p><p>Its key
+capability is making PPA and timing closure part of the generation loop rather
+than checking them only after code generation.</p>
+<p>The shared mechanism is closed-loop tool grounding. The distinct subskills are
+hierarchical physical decomposition versus multi-role PPA-aware RTL refinement.</p><p>Reported Pass@5, power, area, timing, and functional-success values are maxima or
+selected results in preprints; they do not establish average-case reliability,
+model/API cost, or reproducibility across design suites.</p>
+<div class="rs-sh"><h2 class="rs-h2">2. Correctness remains a separate axis</h2></div>
+<p>VERIRL uses reinforcement learning for Verilog generation, where compilation,
+simulation, and functional feedback define the reward path. HLSDebugger instead
+frames HLS debugging as a learned multi-task problem: locate the bug, classify its
+type, and produce a correction, supported by a domain-specific bug dataset.</p>
+<p>The subskills are different: generation under executable reward versus diagnosis
+and repair under a bug taxonomy. A generated module that compiles is not
+automatically functionally correct, and a bug-localization score is not a proof of
+repair correctness.</p><p>The evidence therefore requires separate fields for
+compilation, simulation, correction validity, dataset construction, and coverage.</p>
+<div class="rs-sh"><h2 class="rs-h2">3. Physical constraints enter the same loop</h2></div>
+<p>MAHL and Tasa show two forms of physical-system coupling. MAHL applies agentic
+hierarchy to 2.5D chiplet design and physical-layout configuration.</p><p>Tasa combines
+3D-stacked architecture, thermal behavior, bandwidth sharing, and LLM inference. The shared capability is translating physical constraints into architecture or
+workflow decisions; the mechanisms and evaluation conditions are not the same.</p>
+<p>RSizing supplies a complementary analog-design case: robust Bayesian optimization
+under process variation. Here the detailed skill is uncertainty-aware search,
+including how process variation is modeled, how the surrogate is calibrated, and
+how Monte Carlo refinement is used.</p><p>It should not be collapsed into generic
+“Bayesian optimization” without retaining the variation and signoff context.</p>
+<div class="rs-sh"><h2 class="rs-h2">4. AI is also an attack instrument</h2></div>
+<p>Energon forms a distinct security chain:</p>
+<p><code>GPU power/thermal telemetry → transformer architecture inference → substitute model → transfer attack</code></p>
+<p>This is not ordinary model optimization. The required subskills are telemetry
+access, signal quality, architecture identifiability, attacker cost, substitute
+construction, and transferability under clean/noisy conditions.</p><p>The security
+claim cannot be separated from its threat model or from whether telemetry access
+is realistic in the target deployment.</p>
+<div class="rs-sh"><h2 class="rs-h2">5. Device physics can be the computation</h2></div>
+<p>NeuroPDE treats stochastic spin neurons and ferroelectric nonvolatile weights as
+part of the PDE-solving algorithm rather than merely imperfect hardware. The
+detailed subskill is matching a random-walk computation to device stochasticity,
+then measuring variance, time, energy, precision, and process assumptions together.</p><p>This is a different question from whether an analog or neuromorphic device is
+generally energy efficient.</p>
+<div class="rs-sh"><h2 class="rs-h2">What this fallback supports</h2></div>
+<p>The 2025 sample supports a capability map in which EDA automation is becoming
+more hierarchical, tool-grounded, physically constrained, and security-aware.
+It also shows that “AI-assisted design” spans generation, verification, search,
+thermal integration, and attack analysis rather than one technology.</p>
+<p>It does not support ICCAD-wide prevalence, a 2025-to-2026 directional claim,
+commercial adoption, or a ranking of methods. Those require the 2026 paper corpus,
+full-paper extraction for all records, and independent adversarial review.</p>
+<div class="rs-sh"><h2 class="rs-h2">Orthrus primary-coding addition</h2></div>
+<p><a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/iccad/data/orthrus-primary-recovery-v1.json">Orthrus assessment</a> and
+<a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/data/review-packets/iccad-2025-437.json">review packet</a> extend the fallback
+sample to nine coded papers. The primary branch is design methodology →
+optimization and search → dual-loop system-technology co-optimization.</p><p>This is a researcher classification: learned search and physical design are
+secondary relationships, not additional papers. The distinguishing question is
+how design levels exchange optimization guidance.</p><p>Its captured abstract is
+separate from the coding summary; figure review and independent acceptance
+remain pending, and numerical headlines are withheld.</p><p class="mut">Written as <a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/iccad/pages/topical-capability-map-2025-fallback.md">iccad/pages/topical-capability-map-2025-fallback.md</a> in the course repository.</p>
+
+
+</div>
+</main>
+<footer class="rs-close"><p class="eb">This page, in one line</p><p class="rs-h2" style="max-width:26em">This page shows the file iccad/pages/topical-capability-map-2025-fallback.md from the repository, laid out for reading.</p><div class="ck-next"><a href="iccad-pages-primary-evidence-batch-2025.html"><span class="rs-k" style="color:var(--peach)">Previous</span><b>ICCAD 2025 fallback: three additional evidence-backed directions</b></a><a class="r" href="iccad-reports-2026-availability-check-2026-09-06.html"><span class="rs-k" style="color:var(--peach)">Next</span><b>ICCAD 2026 availability check — initial check 2026-09-06; rechecked 2026-09-07</b></a></div><div class="rs-btns"><a class="ck-btn pri" href="../notes.html">Back to Every research note</a></div><p class="rs-src">Built from 582 paper records coded from ISCA 2026, DAC 2026 and ICCAD 2025 (ICCAD 2026 papers were not yet public). Most records come from official program descriptions; see “How deep the reading went”. The papers belong to their authors.</p><p class="ck-footlinks"><a href="https://github.com/mehtama1234/semiconductor-conferences">Source on GitHub</a><a href="../earlier-index.html">The big picture</a><a href="../course-map.html">Every page</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></p></footer>
+</div>
+<script src="../kit/charts.js"></script>
+<script src="../kit/course.js"></script>
+<script src="../kit/site.js"></script>
+</body>
+</html>

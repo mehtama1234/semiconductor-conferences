@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3a2e26">
+<title>Movement-aware systems · Semiconductor conference atlas</title>
+<meta name="description" content="This page shows the file reports/subthemes/movement-aware-systems.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Semiconductor conference atlas">
+<meta property="og:title" content="Movement-aware systems · Semiconductor conference atlas">
+<meta property="og:description" content="This page shows the file reports/subthemes/movement-aware-systems.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:url" content="https://mehtama1234.github.io/semiconductor-conferences/notes/reports-subthemes-movement-aware-systems.html">
+<meta property="og:image" content="https://mehtama1234.github.io/semiconductor-conferences/presentation/slides/01-cover.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Semiconductor conference atlas: 582 papers from ISCA, DAC and ICCAD, sorted into 10 themes and six directions to watch.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mehtama1234.github.io/semiconductor-conferences/notes/reports-subthemes-movement-aware-systems.html">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/boards.css">
+<link rel="stylesheet" href="../kit/course.css">
+<link rel="stylesheet" href="../kit/slides.css">
+<link rel="stylesheet" href="../kit/math/katex.min.css">
+<link rel="stylesheet" href="../kit/site.css">
+<script>try{var t=localStorage.getItem('course-kit-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-kit="boards">
+<a class="ck-skip" href="#main">Skip to the content</a>
+<div class="root">
+<header class="rs-hero"><div class="rs-top"><a class="rs-brand" href="../earlier-index.html"><i>Si</i>Semiconductor conference atlas</a><span class="rs-r"><nav class="ck-nav" aria-label="Main sections of the site"><a href="../earlier-index.html">The big picture</a><a href="../themes.html">Themes</a><a href="../subthemes.html">Subthemes</a><a href="../deep-reads.html">Deep reads</a><a href="../directions.html">What to watch</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></nav><button type="button" class="ck-theme" aria-label="Change colour theme">Theme: auto</button></span></div><div class="rs-hg"><div><p class="eb">Research note</p><h1 class="rs-h1 long" id="page-title">Movement-aware systems. <i>This page shows the file reports/subthemes/movement-aware-systems.md from the repository, laid out for reading.</i></h1><p class="rs-lede">The words, numbers and sources are as the file has them.</p></div><ol class="ck-cards" aria-label="The numbers this page turns on"><svg viewBox="0 0 520 380" aria-hidden="true" preserveAspectRatio="none"><path d="M236 78 C 260 84, 260 128, 284 134"/></svg><li class="ck-card"><p class="k">1 · Sections</p><b>10 parts</b><span>each heading states its point</span></li><li class="ck-card"><p class="k">2 · Reading time</p><b>3 min</b><span>637 words at 200 a minute</span></li></ol></div></header>
+<main id="main" class="ck-main" tabindex="-1">
+<nav class="rs-selbar" aria-label="About this page"><span class="rs-sel"><b>You are here</b><a href="../course-map.html">Every page</a> › <a href="../notes.html">Every research note</a></span><span class="rs-crumb">Research note</span></nav><div class="ck-doc"> 
+
+
+<p>This article groups several related subjects to explain a shared design question.</p>
+<div class="rs-sh"><h2 class="rs-h2">The problem</h2></div>
+<p>Moving data takes time, capacity, bandwidth<span class="ck-gloss"> (how many bytes a link can move per second)</span>, and energy. When many workers use the same path, contention can dominate the work itself.</p>
+<div class="rs-sh"><h2 class="rs-h2">What changes in the design</h2></div>
+<p>The papers change data placement, reuse, routing, storage, or scheduling so that movement is planned with computation.</p>
+<div class="rs-sh"><h2 class="rs-h2">How to establish an improvement</h2></div>
+<p>The useful test reports traffic, data size, topology, contention, capacity, and end-to-end time or energy against a stated baseline<span class="ck-gloss"> (the existing method a new result is compared against)</span>.</p>
+<div class="rs-sh"><h2 class="rs-h2">Capacity, bandwidth and latency are three different limits</h2></div>
+<p>A computation reads inputs and writes outputs. Those values take up bytes in memory or storage.</p>
+<ul>
+<li><strong>Capacity</strong> is how many bytes can be held.</li>
+<li><strong>Bandwidth</strong> is how many bytes can be moved per second.</li>
+<li><strong>Latency</strong> is the wait between asking for a value and getting it.</li>
+</ul>
+<p>Enough capacity does not guarantee a fast transfer. High bandwidth does not guarantee a short wait for one request.</p>
+<div class="rs-sh"><h2 class="rs-h2">Moving data sets a floor on how long a job takes</h2></div>
+<blockquote>
+<p><strong>The rule.</strong> A job must move <strong>B</strong> bytes. Its connection sustains <strong>W</strong> bytes per second. The transfers alone take at least <strong>B ÷ W</strong> seconds, however fast the arithmetic is.</p>
+</blockquote>
+<p>This simple bound assumes the job gets the stated bandwidth. Shared requests, protocol work and dependencies can make it slower.</p>
+<p>Keeping a value near its next user can cut transfers. But nearby memory is small, so keeping one value there may push out another useful one.</p>
+<div class="rs-sh"><h2 class="rs-h2">The subthemes move data, move work, <i>or change the path</i></h2></div>
+<ul>
+<li><strong>Memory hierarchy</strong> work decides which values sit in faster or slower memory.</li>
+<li><strong>Near-memory or processing-in-memory</strong> work moves some computation toward the stored data.</li>
+<li><strong>Interconnect</strong> work changes the paths between components.</li>
+<li><strong>Storage</strong> work must also ask whether a value survives power loss and whether updates stay consistent.</li>
+</ul>
+<p>Each can cut one transfer while adding scheduling, copying or coordination work somewhere else.</p>
+<div class="rs-sh"><h2 class="rs-h2">A fair test measures the whole job, <i>including moving the data</i></h2></div>
+<ol>
+<li>Measure the whole job, including placing and migrating data.</li>
+<li>Vary whether the input fits in each memory, and how many other jobs share the connection.</li>
+<li>For approximate search, hold answer quality fixed. For a service, measure slow requests as well as the average.</li>
+</ol>
+<p>Fewer remote bytes is useful evidence about one cost. The final claim needs completion time or energy under the full conditions.</p>
+<div class="rs-sh"><h2 class="rs-h2">The individual subjects</h2></div>
+<p>The grouping contains 63 selected records. Read its individual subjects below; their boundaries can overlap.</p>
+<ul>
+<li><a href="../subthemes/data-movement-and-locality.html">Data movement and locality</a></li>
+<li><a href="../subthemes/memory-hierarchy-and-persistence.html">Memory hierarchy and persistence</a></li>
+<li><a href="../subthemes/chiplet-and-on-chip-interconnect.html">Chiplet and on chip interconnect</a></li>
+<li><a href="../subthemes/architecture-software-co-design.html">Architecture software co design</a></li>
+</ul>
+<div class="rs-sh"><h2 class="rs-h2">Technical cards</h2></div>
+<p>Evidence tier and exact source locations are provided in each linked article. The article preserves full recorded text, including limits and baselines.</p>
+<ul>
+<li><a href="../subthemes/data-movement-and-locality.html#paper-isca-2026-program-155">DisDP: Disaggregating Compute, Network, and Storage for Model-Sharded Data-Parallel Training</a></li>
+<li><a href="../subthemes/architecture-software-co-design.html#paper-isca-2026-program-069">MTIA 300: Meta’s First Training Chip Featuring Built-in NICs and Collective Offloading Engines</a></li>
+<li><a href="../subthemes/architecture-software-co-design.html#paper-isca-2026-program-058">Accelerating MoE with Dynamic In-Switch Computing on Multi-GPUs</a></li>
+<li><a href="../subthemes/memory-hierarchy-and-persistence.html#paper-isca-2026-program-045">Vistara: Making CXL Real—Full Path from ASIC Design and OS Support to Hyperscale Deployment</a></li>
+<li><a href="../subthemes/data-movement-and-locality.html#paper-dac-2026-research701">RAGNMP: Leveraging Elimination Tree to Accelerate RAG with Near-Memory Processing</a></li>
+<li><a href="../subthemes/memory-hierarchy-and-persistence.html#paper-dac-2026-research676">CLUE-ECC: Low-Cost LPDDR6 Reliability Enhancement by Integrating System ECC with On-Die ECC</a></li>
+<li><a href="../subthemes/memory-hierarchy-and-persistence.html#paper-dac-2026-research675">SAEM: Stage-Aware Expert Management for Memory-Efficient MoE Inference in Chain-of-Thought Reasoning</a></li>
+<li><a href="../subthemes/architecture-software-co-design.html#paper-dac-2026-research617">UniNL: Unifying Fragmented Non-Linear Operators for Efficient Edge LLM Inference</a></li>
+<li><a href="../subthemes/architecture-software-co-design.html#paper-iccad-2025-105">Squat: Quant Small Language Models on the Edge</a></li>
+<li><a href="../subthemes/chiplet-and-on-chip-interconnect.html#paper-isca-2026-program-044">A Silicon-Proven Unified Low-Latency CXL Controller and Port-Based Routing Switch for Memory-Centric Fabrics</a></li>
+</ul>
+<div class="rs-sh"><h2 class="rs-h2">Limits and next evidence</h2></div>
+<p>This is a cross-cutting grouping within the selected sample. Its count measures the records included by the grouping rule.</p><p>Comparing methods requires the same workload, answer quality, hardware limits, and total evaluation budget. Open the individual records before treating a shared subject as a common result.</p>
+<p><a href="reports-directions-readme.html">Research directions</a> · <a href="../guide/expanded-taxonomy-v1.html">Complete subtheme index</a></p><p class="mut">Written as <a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/reports/subthemes/movement-aware-systems.md">reports/subthemes/movement-aware-systems.md</a> in the course repository.</p>
+
+
+</div>
+</main>
+<footer class="rs-close"><p class="eb">This page, in one line</p><p class="rs-h2" style="max-width:26em">This page shows the file reports/subthemes/movement-aware-systems.md from the repository, laid out for reading.</p><div class="ck-next"><a href="reports-subthemes-evaluation-infrastructure.html"><span class="rs-k" style="color:var(--peach)">Previous</span><b>Evaluation infrastructure</b></a><a class="r" href="reports-subthemes-physical-aware-optimization.html"><span class="rs-k" style="color:var(--peach)">Next</span><b>Physical-aware optimization</b></a></div><div class="rs-btns"><a class="ck-btn pri" href="../notes.html">Back to Every research note</a></div><p class="rs-src">Built from 582 paper records coded from ISCA 2026, DAC 2026 and ICCAD 2025 (ICCAD 2026 papers were not yet public). Most records come from official program descriptions; see “How deep the reading went”. The papers belong to their authors.</p><p class="ck-footlinks"><a href="https://github.com/mehtama1234/semiconductor-conferences">Source on GitHub</a><a href="../earlier-index.html">The big picture</a><a href="../course-map.html">Every page</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></p></footer>
+</div>
+<script src="../kit/charts.js"></script>
+<script src="../kit/course.js"></script>
+<script src="../kit/site.js"></script>
+</body>
+</html>

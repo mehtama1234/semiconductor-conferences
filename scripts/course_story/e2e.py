@@ -33,7 +33,7 @@ def run(kit, root=None, quiet_pass=True):
     C = kit.C
     root = root or kit.site
     base = serve(root)
-    story = ["index.html", "course-map.html", "presentation/index.html", "video/index.html", "share/index.html"]
+    story = [getattr(kit.C, "LANDING", "index.html"), "course-map.html", "presentation/index.html", "video/index.html", "share/index.html"]
     others = sorted(p.relative_to(root).as_posix() for p in root.rglob("*.html") if p.relative_to(root).as_posix() not in story and not p.name.startswith(("present", "presenter")))
     others = [p for p in others if not p.startswith("presentation/")]
     archived = [p for p in others if 'data-kit="boards"' not in (root / p).read_text(encoding="utf-8", errors="replace")]

@@ -129,3 +129,13 @@
 
 /* semiconductor atlas: the plain meaning given after a field term's first use on a page */
 .ck-gloss{color:var(--muted);font-style:italic}
+
+/* House label "Measured" in a panel header: the kit's .rs-media .rs-mh span:last-child sets ink, which hides the label's
+   own light text on its dark fill. Keep the label's colours. (Kit bug, reported upstream.) */
+.rs-media .rs-mh span.t-me:last-child{color:var(--on-rust)}
+
+/* Tap targets: section links, card links and footer links are at least 44 px tall and wide. */
+.ck-nav a,.ck-links a,.ck-footlinks a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;flex:none}
+.ck-footlinks a{justify-content:center}
+.rs-sel a{display:inline-flex;align-items:center;min-height:44px}
+.ck-doc h3>a:only-child,.ck-doc h2>a:only-child{display:inline-block;padding:8px 0;min-height:44px}

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3a2e26">
+<title>P2 routing reconciliation — 2026-09-07 · Semiconductor conference atlas</title>
+<meta name="description" content="This page shows the file reports/p2-routing-reconciliation-2026-09-07.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Semiconductor conference atlas">
+<meta property="og:title" content="P2 routing reconciliation — 2026-09-07 · Semiconductor conference atlas">
+<meta property="og:description" content="This page shows the file reports/p2-routing-reconciliation-2026-09-07.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:url" content="https://mehtama1234.github.io/semiconductor-conferences/notes/reports-p2-routing-reconciliation-2026-09-07.html">
+<meta property="og:image" content="https://mehtama1234.github.io/semiconductor-conferences/presentation/slides/01-cover.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Semiconductor conference atlas: 582 papers from ISCA, DAC and ICCAD, sorted into 10 themes and six directions to watch.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mehtama1234.github.io/semiconductor-conferences/notes/reports-p2-routing-reconciliation-2026-09-07.html">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/boards.css">
+<link rel="stylesheet" href="../kit/course.css">
+<link rel="stylesheet" href="../kit/slides.css">
+<link rel="stylesheet" href="../kit/math/katex.min.css">
+<link rel="stylesheet" href="../kit/site.css">
+<script>try{var t=localStorage.getItem('course-kit-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-kit="boards">
+<a class="ck-skip" href="#main">Skip to the content</a>
+<div class="root">
+<header class="rs-hero"><div class="rs-top"><a class="rs-brand" href="../earlier-index.html"><i>Si</i>Semiconductor conference atlas</a><span class="rs-r"><nav class="ck-nav" aria-label="Main sections of the site"><a href="../earlier-index.html">The big picture</a><a href="../themes.html">Themes</a><a href="../subthemes.html">Subthemes</a><a href="../deep-reads.html">Deep reads</a><a href="../directions.html">What to watch</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></nav><button type="button" class="ck-theme" aria-label="Change colour theme">Theme: auto</button></span></div><div class="rs-hg"><div><p class="eb">Research note</p><h1 class="rs-h1" id="page-title">P2 routing reconciliation — 2026-09-07</h1><p class="rs-lede">This page shows the file reports/p2-routing-reconciliation-2026-09-07.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.</p></div><ol class="ck-cards" aria-label="The numbers this page turns on"><svg viewBox="0 0 520 380" aria-hidden="true" preserveAspectRatio="none"></svg><li class="ck-card"><p class="k">1 · Reading time</p><b>3 min</b><span>589 words at 200 a minute</span></li></ol></div></header>
+<main id="main" class="ck-main" tabindex="-1">
+<nav class="rs-selbar" aria-label="About this page"><span class="rs-sel"><b>You are here</b><a href="../course-map.html">Every page</a> › <a href="../notes.html">Every research note</a></span><span class="rs-crumb">Research note</span></nav><div class="ck-doc"> 
+
+
+<p>The historical execution-plan prose reports a cumulative P2 counter such as
+<code>528/541</code>. A file-level reconciliation shows that this counter must not be
+interpreted as 528 DAC papers: the early batches routed ISCA records while using
+the same running denominator.</p>
+<table>
+<thead>
+<tr>
+<th>Scope</th>
+<th style="text-align: right;">Inventory/titled records</th>
+<th style="text-align: right;">IDs present in <code>reports/p2-recovery-batch-*.md</code></th>
+<th style="text-align: right;">Remaining outside those route files</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DAC 2026 official program</td>
+<td style="text-align: right;">543 (541 with official descriptions)</td>
+<td style="text-align: right;">345</td>
+<td style="text-align: right;">196 of the 541-description denominator</td>
+</tr>
+<tr>
+<td>ISCA 2026 titled program</td>
+<td style="text-align: right;">172</td>
+<td style="text-align: right;">158</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr>
+<td>Unique IDs across the P2 batch files</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">503</td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table>
+<p>The route files are routing artifacts, not technical evidence. “Remaining” here
+means absent from the P2 batch-file set; it does not mean inaccessible or
+unimportant. The 541 denominator is the DAC description-evidence denominator
+used by <code>reports/evidence-summary-v1.json</code>, while the historical running prose
+also included ISCA batches. Future progress must report conference-specific
+counts and must not subtract ISCA routes from the DAC denominator.</p>
+<p>This reconciliation does not invalidate the existing coded sample or release;
+it narrows the completion claim and preserves the earlier counter as historical
+workflow context. Full-paper extraction, condition reconciliation, and
+independent review remain separate gates.</p><p>After this bounded tranche, the DAC-specific route-file count is 355/541;
+184 DAC description-denominator records remain outside the P2 batch files. The next tranche adds ten more DAC IDs; the DAC-specific count becomes 365/541,
+with 176 records remaining outside the route files.</p><p>This tranche adds ten DAC IDs; the DAC-specific count becomes 375/541, with 166
+records remaining outside the route files. This tranche adds ten DAC IDs; the DAC-specific count becomes 535/541, with 6
+records remaining outside the route files.</p><p>This tranche adds ten DAC IDs; the DAC-specific count becomes 525/541, with 16
+records remaining outside the route files. This tranche adds the final eight titled DAC IDs; route files now cover all
+541/541 records in the official-description denominator.</p><p>Two of the 543 inventory
+rows remain outside that denominator because no official description was captured. This tranche adds ten DAC IDs; the DAC-specific count becomes 515/541, with 26
+records remaining outside the route files.</p><p>This tranche adds ten DAC IDs; the DAC-specific count becomes 505/541, with 36
+records remaining outside the route files. This tranche adds ten DAC IDs; the DAC-specific count becomes 495/541, with 46
+records remaining outside the route files.</p><p>This tranche adds ten DAC IDs; the DAC-specific count becomes 485/541, with 56
+records remaining outside the route files. This tranche adds ten DAC IDs; the DAC-specific count becomes 475/541, with 66
+records remaining outside the route files.</p><p>This tranche adds ten DAC IDs; the DAC-specific count becomes 465/541, with 76
+records remaining outside the route files. This tranche adds ten DAC IDs; the DAC-specific count becomes 455/541, with 86
+records remaining outside the route files.</p><p>This tranche adds ten DAC IDs; the DAC-specific count becomes 445/541, with 96
+records remaining outside the route files. This tranche adds ten DAC IDs; the DAC-specific count becomes 435/541, with 106
+records remaining outside the route files.</p><p>This tranche adds ten DAC IDs; the DAC-specific count becomes 425/541, with 116
+records remaining outside the route files. This tranche adds ten DAC IDs; the DAC-specific count becomes 415/541, with 126
+records remaining outside the route files.</p><p>This tranche adds ten DAC IDs; the DAC-specific count becomes 405/541, with 136
+records remaining outside the route files. This tranche adds ten more DAC IDs; the DAC-specific count becomes 385/541, with
+156 records remaining outside the route files.</p><p>This tranche adds ten DAC IDs; the DAC-specific count becomes 395/541, with 146
+records remaining outside the route files.</p><p class="mut">Written as <a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/reports/p2-routing-reconciliation-2026-09-07.md">reports/p2-routing-reconciliation-2026-09-07.md</a> in the course repository.</p>
+
+
+</div>
+</main>
+<footer class="rs-close"><p class="eb">This page, in one line</p><p class="rs-h2" style="max-width:26em">This page shows the file reports/p2-routing-reconciliation-2026-09-07.md from the repository, laid out for reading.</p><div class="ck-next"><a href="reports-p2-recovery-batch-9-2026-09-07.html"><span class="rs-k" style="color:var(--peach)">Previous</span><b>P2 recovery routing batch 9 — 2026-09-07</b></a><a class="r" href="reports-package-release-v1.html"><span class="rs-k" style="color:var(--peach)">Next</span><b>Dated intelligence package release — v1</b></a></div><div class="rs-btns"><a class="ck-btn pri" href="../notes.html">Back to Every research note</a></div><p class="rs-src">Built from 582 paper records coded from ISCA 2026, DAC 2026 and ICCAD 2025 (ICCAD 2026 papers were not yet public). Most records come from official program descriptions; see “How deep the reading went”. The papers belong to their authors.</p><p class="ck-footlinks"><a href="https://github.com/mehtama1234/semiconductor-conferences">Source on GitHub</a><a href="../earlier-index.html">The big picture</a><a href="../course-map.html">Every page</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></p></footer>
+</div>
+<script src="../kit/charts.js"></script>
+<script src="../kit/course.js"></script>
+<script src="../kit/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3a2e26">
+<title>Physical-aware optimization · Semiconductor conference atlas</title>
+<meta name="description" content="This page shows the file reports/subthemes/physical-aware-optimization.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Semiconductor conference atlas">
+<meta property="og:title" content="Physical-aware optimization · Semiconductor conference atlas">
+<meta property="og:description" content="This page shows the file reports/subthemes/physical-aware-optimization.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:url" content="https://mehtama1234.github.io/semiconductor-conferences/notes/reports-subthemes-physical-aware-optimization.html">
+<meta property="og:image" content="https://mehtama1234.github.io/semiconductor-conferences/presentation/slides/01-cover.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Semiconductor conference atlas: 582 papers from ISCA, DAC and ICCAD, sorted into 10 themes and six directions to watch.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mehtama1234.github.io/semiconductor-conferences/notes/reports-subthemes-physical-aware-optimization.html">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/boards.css">
+<link rel="stylesheet" href="../kit/course.css">
+<link rel="stylesheet" href="../kit/slides.css">
+<link rel="stylesheet" href="../kit/math/katex.min.css">
+<link rel="stylesheet" href="../kit/site.css">
+<script>try{var t=localStorage.getItem('course-kit-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-kit="boards">
+<a class="ck-skip" href="#main">Skip to the content</a>
+<div class="root">
+<header class="rs-hero"><div class="rs-top"><a class="rs-brand" href="../earlier-index.html"><i>Si</i>Semiconductor conference atlas</a><span class="rs-r"><nav class="ck-nav" aria-label="Main sections of the site"><a href="../earlier-index.html">The big picture</a><a href="../themes.html">Themes</a><a href="../subthemes.html">Subthemes</a><a href="../deep-reads.html">Deep reads</a><a href="../directions.html">What to watch</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></nav><button type="button" class="ck-theme" aria-label="Change colour theme">Theme: auto</button></span></div><div class="rs-hg"><div><p class="eb">Research note</p><h1 class="rs-h1 long" id="page-title">Physical-aware optimization. <i>This page shows the file reports/subthemes/physical-aware-optimization.md from the repository, laid out for reading.</i></h1><p class="rs-lede">The words, numbers and sources are as the file has them.</p></div><ol class="ck-cards" aria-label="The numbers this page turns on"><svg viewBox="0 0 520 380" aria-hidden="true" preserveAspectRatio="none"><path d="M236 78 C 260 84, 260 128, 284 134"/></svg><li class="ck-card"><p class="k">1 · Sections</p><b>10 parts</b><span>each heading states its point</span></li><li class="ck-card"><p class="k">2 · Reading time</p><b>3 min</b><span>593 words at 200 a minute</span></li></ol></div></header>
+<main id="main" class="ck-main" tabindex="-1">
+<nav class="rs-selbar" aria-label="About this page"><span class="rs-sel"><b>You are here</b><a href="../course-map.html">Every page</a> › <a href="../notes.html">Every research note</a></span><span class="rs-crumb">Research note</span></nav><div class="ck-doc"> 
+
+
+<p>This article groups several related subjects to explain a shared design question.</p>
+<div class="rs-sh"><h2 class="rs-h2">The problem</h2></div>
+<p>A design choice can look good in an abstract model and fail after wire length, timing, heat, power delivery, or manufacturing rules are included.</p>
+<div class="rs-sh"><h2 class="rs-h2">What changes in the design</h2></div>
+<p>The papers put physical measurements or models into placement, routing, search, packaging, or process decisions.</p>
+<div class="rs-sh"><h2 class="rs-h2">How to establish an improvement</h2></div>
+<p>The useful test compares final valid designs, not only proxy scores, and reports technology data, tool settings, runtime, and failed cases.</p>
+<div class="rs-sh"><h2 class="rs-h2">A correct connection can still arrive too late once it becomes a wire</h2></div>
+<p>A circuit description lists components and their connections. Manufacturing needs real shapes in specified material layers.</p>
+<ol>
+<li><strong>Placement</strong> chooses where each component sits.</li>
+<li><strong>Routing</strong> chooses each wire's path and layer.</li>
+</ol>
+<p>Wires take up space, resist current and store electric charge. Their length and surroundings change how fast a signal switches. So a logically correct connection can still arrive too late.</p>
+<div class="rs-sh"><h2 class="rs-h2">Every physical fix pushes on another part of the design</h2></div>
+<ul>
+<li>Moving two communicating components closer shortens a wire, but can crowd another region.</li>
+<li>Adding a buffer can improve signal timing, but adds area and power.</li>
+<li>Manufacturing rules limit widths, spacing and overlaps.</li>
+<li>Changes in fabrication can change how transistors and wires behave.</li>
+</ul>
+<p>An optimizer must meet all these conditions together. Improving one score while quietly breaking another does not count.</p>
+<div class="rs-sh"><h2 class="rs-h2">The subthemes build geometry, estimate timing, <i>or model manufacturing</i></h2></div>
+<ul>
+<li><strong>Placement and routing</strong> methods build the geometry.</li>
+<li><strong>Timing analysis</strong> estimates whether signals switch in time.</li>
+<li><strong>Process models</strong> estimate how fabricated devices behave.</li>
+<li><strong>Manufacturing and yield</strong> methods study defects and variation. Yield is the fraction of manufactured chips that meet requirements.</li>
+</ul>
+<p>A faster estimator and a better final layout are different contributions. They need different evidence.</p>
+<div class="rs-sh"><h2 class="rs-h2">A fair test uses the same circuits and rules, <i>and counts violations</i></h2></div>
+<ol>
+<li>Use the same circuit set, manufacturing rules, timing requirements and implementation tools.</li>
+<li>Record violations as well as successful outputs.</li>
+<li>Check the chosen designs with an accurate enough final evaluation, and count all search time.</li>
+<li>If a method uses a cheaper approximation, check whether its errors change which design is chosen.</li>
+</ol>
+<div class="rs-sh"><h2 class="rs-h2">The individual subjects</h2></div>
+<p>The grouping contains 27 selected records. Read its individual subjects below; their boundaries can overlap.</p>
+<ul>
+<li><a href="../subthemes/process-aware-design.html">Process aware design</a></li>
+<li><a href="../subthemes/3d-stacking-and-thermal-management.html">3d stacking and thermal management</a></li>
+<li><a href="../subthemes/placement-routing-and-timing.html">Placement routing and timing</a></li>
+<li><a href="../subthemes/optimization-and-search-methods.html">Optimization and search methods</a></li>
+</ul>
+<div class="rs-sh"><h2 class="rs-h2">Technical cards</h2></div>
+<p>Evidence tier and exact source locations are provided in each linked article. The article preserves full recorded text, including limits and baselines.</p>
+<ul>
+<li><a href="../subthemes/process-aware-design.html#paper-dac-2026-research648">Differentiable Fill Insertion with Explicit Delay Optimization</a></li>
+<li><a href="../subthemes/3d-stacking-and-thermal-management.html#paper-dac-2026-research553">From Fluid Dynamics to Chip Design: PDE Foundation Model Address Data Bottleneck in 3D-ICs Thermal Simulation</a></li>
+<li><a href="../subthemes/placement-routing-and-timing.html#paper-dac-2026-research2297">IR-Drop Aware Global Placement with PDN Optimization and GPU-Accelerated Analysis for Mitigating Global and Local IR-Drop</a></li>
+<li><a href="../subthemes/process-aware-design.html#paper-dac-2026-research2290">Design Technology Co-Optimization for Network on Chip in High Performance CPUs at 3nm Node Using Monolithic 3D and Backside Interconnect Technologies</a></li>
+<li><a href="../subthemes/placement-routing-and-timing.html#paper-iccad-2025-1155">COPA: A Congestion-Oriented Pin Assignment Framework for Intra-Block Physical Design Optimization</a></li>
+<li><a href="../subthemes/3d-stacking-and-thermal-management.html#paper-iccad-2025-1103">Tasa: Thermal-aware 3D-Stacked Architecture Design with Bandwidth Sharing for LLM Inference</a></li>
+<li><a href="../subthemes/optimization-and-search-methods.html#paper-iccad-2025-109">Automated Design Space Exploration in High-Level Physical Synthesis</a></li>
+<li><a href="../subthemes/process-aware-design.html#paper-iccad-2025-1080">RSizing: Robust Bayesian Optimization for Analog Circuit Sizing Under Process Variations</a></li>
+<li><a href="../subthemes/process-aware-design.html#paper-dac-2026-research209">Pushing the Limits of Inverse Lithography with Generative Reinforcement Learning</a></li>
+<li><a href="../subthemes/3d-stacking-and-thermal-management.html#paper-dac-2026-research1907">Seeing Through Silicon: Multimodal Thermal Reconstruction via Physics-Informed Diffusion</a></li>
+</ul>
+<div class="rs-sh"><h2 class="rs-h2">Limits and next evidence</h2></div>
+<p>This is a cross-cutting grouping within the selected sample. Its count measures the records included by the grouping rule.</p><p>Comparing methods requires the same workload, answer quality, hardware limits, and total evaluation budget. Open the individual records before treating a shared subject as a common result.</p>
+<p><a href="reports-directions-readme.html">Research directions</a> · <a href="../guide/expanded-taxonomy-v1.html">Complete subtheme index</a></p><p class="mut">Written as <a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/reports/subthemes/physical-aware-optimization.md">reports/subthemes/physical-aware-optimization.md</a> in the course repository.</p>
+
+
+</div>
+</main>
+<footer class="rs-close"><p class="eb">This page, in one line</p><p class="rs-h2" style="max-width:26em">This page shows the file reports/subthemes/physical-aware-optimization.md from the repository, laid out for reading.</p><div class="ck-next"><a href="reports-subthemes-movement-aware-systems.html"><span class="rs-k" style="color:var(--peach)">Previous</span><b>Movement-aware systems</b></a><a class="r" href="reports-subthemes-reliability-security-loops.html"><span class="rs-k" style="color:var(--peach)">Next</span><b>Reliability and security loops</b></a></div><div class="rs-btns"><a class="ck-btn pri" href="../notes.html">Back to Every research note</a></div><p class="rs-src">Built from 582 paper records coded from ISCA 2026, DAC 2026 and ICCAD 2025 (ICCAD 2026 papers were not yet public). Most records come from official program descriptions; see “How deep the reading went”. The papers belong to their authors.</p><p class="ck-footlinks"><a href="https://github.com/mehtama1234/semiconductor-conferences">Source on GitHub</a><a href="../earlier-index.html">The big picture</a><a href="../course-map.html">Every page</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></p></footer>
+</div>
+<script src="../kit/charts.js"></script>
+<script src="../kit/course.js"></script>
+<script src="../kit/site.js"></script>
+</body>
+</html>

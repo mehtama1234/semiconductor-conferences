@@ -231,7 +231,7 @@ def kitify(soup, root):
         if k: k.decompose()
         sec = new("section"); sec["class"] = ["ck-ledger"]
         hd = new("header"); h4 = new("h4"); h4.string = "Worked example, with the numbers"; hd.append(h4)
-        hd.append(BeautifulSoup(R.chip("from the papers"), "html.parser")); sec.append(hd)
+        hd.append(BeautifulSoup(R.chip("Assumed"), "html.parser")); sec.append(hd)
         ol = new("ol")
         for p in d.find_all("p", recursive=False):
             li = new("li"); dv = new("div"); dv.extend(list(p.contents)); li.append(dv); ol.append(li)

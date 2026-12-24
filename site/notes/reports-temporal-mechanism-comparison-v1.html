@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3a2e26">
+<title>DAC 2025–2026 mechanism comparison — selected descriptions · Semiconductor conference atlas</title>
+<meta name="description" content="This page shows the file reports/temporal-mechanism-comparison-v1.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Semiconductor conference atlas">
+<meta property="og:title" content="DAC 2025–2026 mechanism comparison — selected descriptions · Semiconductor conference atlas">
+<meta property="og:description" content="This page shows the file reports/temporal-mechanism-comparison-v1.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:url" content="https://mehtama1234.github.io/semiconductor-conferences/notes/reports-temporal-mechanism-comparison-v1.html">
+<meta property="og:image" content="https://mehtama1234.github.io/semiconductor-conferences/presentation/slides/01-cover.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Semiconductor conference atlas: 582 papers from ISCA, DAC and ICCAD, sorted into 10 themes and six directions to watch.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mehtama1234.github.io/semiconductor-conferences/notes/reports-temporal-mechanism-comparison-v1.html">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/boards.css">
+<link rel="stylesheet" href="../kit/course.css">
+<link rel="stylesheet" href="../kit/slides.css">
+<link rel="stylesheet" href="../kit/math/katex.min.css">
+<link rel="stylesheet" href="../kit/site.css">
+<script>try{var t=localStorage.getItem('course-kit-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-kit="boards">
+<a class="ck-skip" href="#main">Skip to the content</a>
+<div class="root">
+<header class="rs-hero"><div class="rs-top"><a class="rs-brand" href="../earlier-index.html"><i>Si</i>Semiconductor conference atlas</a><span class="rs-r"><nav class="ck-nav" aria-label="Main sections of the site"><a href="../earlier-index.html">The big picture</a><a href="../themes.html">Themes</a><a href="../subthemes.html">Subthemes</a><a href="../deep-reads.html">Deep reads</a><a href="../directions.html">What to watch</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></nav><button type="button" class="ck-theme" aria-label="Change colour theme">Theme: auto</button></span></div><div class="rs-hg"><div><p class="eb">Research note</p><h1 class="rs-h1" id="page-title">DAC 2025–2026 mechanism comparison — selected descriptions</h1><p class="rs-lede">This page shows the file reports/temporal-mechanism-comparison-v1.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.</p></div><ol class="ck-cards" aria-label="The numbers this page turns on"><svg viewBox="0 0 520 380" aria-hidden="true" preserveAspectRatio="none"><path d="M236 78 C 260 84, 260 128, 284 134"/></svg><li class="ck-card"><p class="k">1 · Sections</p><b>4 parts</b><span>each heading states its point</span></li><li class="ck-card"><p class="k">2 · Reading time</p><b>3 min</b><span>616 words at 200 a minute</span></li></ol></div></header>
+<main id="main" class="ck-main" tabindex="-1">
+<nav class="rs-selbar" aria-label="About this page"><span class="rs-sel"><b>You are here</b><a href="../course-map.html">Every page</a> › <a href="../notes.html">Every research note</a></span><span class="rs-crumb">Research note</span></nav><div class="ck-doc"> 
+
+
+<p>This is the first technically coded historical comparison. It uses six official
+descriptions, grouped into three purposeful pairs. The coding ledger is
+<a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/data/temporal-comparative-coding-v1.jsonl"><code>temporal-comparative-coding-v1.jsonl</code></a>.
+These records are comparative coding drafts, separate from the 90-record
+adjudication sample, and await independent review. Mechanism labels for new
+historical cases are descriptive candidates, not silently added taxonomy IDs.</p>
+<div class="rs-sh"><h2 class="rs-h2">Selection and comparability</h2></div>
+<p>The historical accessible set contains 24 substantive descriptions from 419 DAC
+2025 inventory records; 395 descriptions remain missing. DAC 2026 has 543
+substantive descriptions.</p><p>This pilot selected three 2025 cases with clear
+mechanisms and related 2026 cases. It controls source tier (official description)
+and broad technical question, but not workload, hardware, baseline<span class="ck-gloss"> (the existing method a new result is compared against)</span>, or evaluation
+protocol.</p><p>It is a retrospective exploratory sample, not a preregistered study.</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>2025 case</th>
+<th>2026 case</th>
+<th>Supported comparison</th>
+<th>Not established</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How is vector-search movement reduced?</td>
+<td>UPVSS: operation placement on UPMEM</td>
+<td>CANNON: pipelined full offload to CXL<span class="ck-gloss"> (Compute Express Link: a standard link that lets chips share memory)</span> NMP</td>
+<td>Both make memory-system capabilities part of search execution; mechanisms and platforms differ</td>
+<td>CXL replacing UPMEM, superior accuracy/latency<span class="ck-gloss"> (the wait for one result)</span>, or increasing NMP prevalence</td>
+</tr>
+<tr>
+<td>How is speculative decoding coordinated?</td>
+<td>AASD: multimodal KV<span class="ck-gloss"> (key-value: the stored notes a language model keeps about earlier words)</span> projection and target/draft alignment</td>
+<td>AHASD: asynchronous NPU<span class="ck-gloss"> (neural processing unit: a chip built to run AI models)</span>/PIM<span class="ck-gloss"> (processing in memory: logic placed inside the memory chip)</span> execution with adaptive drafting controls</td>
+<td>Draft usefulness and execution coordination are distinct parts of speculative inference<span class="ck-gloss"> (running a trained AI model to get answers)</span></td>
+<td>A chronological replacement, like-for-like speedup, or a common energy benefit</td>
+</tr>
+<tr>
+<td>What assumptions support MoE offloading?</td>
+<td>HybriMoE: scheduling, prefetching, and caching</td>
+<td>Icarus: adversarial disruption of locality/prefetch assumptions</td>
+<td>Performance techniques and threats can concern the same system assumptions</td>
+<td>An attack on HybriMoE specifically, widespread exploitability, or worsening security over time</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">How to interpret reported numbers</h2></div>
+<p>AASD's up-to-2× figure and AHASD's GPU<span class="ck-gloss"> (a chip with thousands of small arithmetic units, first built for graphics)</span>/PIM comparisons use different workloads and
+platforms. Subtracting or dividing those figures would not measure year-over-year
+progress.</p><p>UPVSS's captured description has no numerical result; missing data is
+not zero improvement. HybriMoE's prefill/decode improvements and Icarus's decoding
+degradation answer different experimental questions and cannot form a performance
+ranking.</p><p>The ledger preserves named baselines, missing assumptions, and conditional
+metrics for subsequent full-paper extraction.</p>
+<div class="rs-sh"><h2 class="rs-h2">Temporal conclusion</h2></div>
+<p>A <a href="../deep-reads/hybrimoe-primary-conditions-v1.html">HybriMoE primary-condition supplement</a>
+now resolves some missing 2025 experimental details: three named MoE models, the
+RTX A6000/Xeon 5220R setup, input-length/cache-ratio sweeps, and the 1.33×/1.70×
+author-reported metrics. It is kept outside this description-tier comparison
+until equivalent 2026 source depth is available; the pair still cannot support a
+performance or prevalence trend.</p><p>The <a href="dac-reports-icarus-source-recovery-20260906.html">Icarus source search</a>
+found an exact-title project repository but no primary paper through the checked
+routes. Named baselines and a direct HybriMoE evaluation remain unverified.</p>
+<p>The sample establishes related technical mechanisms in both editions and exposes
+concrete differences worth investigating. It does not establish that any topic
+is rising or declining.</p><p>A historical absence cannot be inferred from the 395
+uncaptured descriptions. No independent review has been performed on this pilot.</p>
+<p>After the <a href="reports-historical-description-coding-v1.html">historical coding batches</a>,
+all 24 accessible historical descriptions have drafts. Next, recover missing
+historical sources, and select comparison populations using documented rules.</p><p>For each intended temporal claim, align taxonomy, evidence tier, paper types,
+workloads and evaluation conditions where relevant; report exclusion counts and
+test sensitivity to missingness. If that cannot be achieved, retain an explicit
+insufficient-evidence conclusion rather than extrapolating from these pairs.</p>
+<div class="rs-sh"><h2 class="rs-h2">Source links</h2></div>
+<ul>
+<li><a href="https://62dac.conference-program.com/?post_type=page&amp;p=15&amp;id=RESEARCH005&amp;sess=sess104">AASD, DAC 2025</a></li>
+<li><a href="https://62dac.conference-program.com/?post_type=page&amp;p=15&amp;id=RESEARCH1019&amp;sess=sess113">HybriMoE, DAC 2025</a></li>
+<li><a href="https://62dac.conference-program.com/?post_type=page&amp;p=15&amp;id=RESEARCH1048&amp;sess=sess163">UPVSS, DAC 2025</a></li>
+<li><a href="https://63dac.conference-program.com/?post_type=page&amp;p=16&amp;id=RESEARCH384">AHASD, DAC 2026</a></li>
+<li><a href="https://63dac.conference-program.com/?post_type=page&amp;p=16&amp;id=RESEARCH1054">Icarus, DAC 2026</a></li>
+<li><a href="https://63dac.conference-program.com/?post_type=page&amp;p=16&amp;id=RESEARCH108">CANNON, DAC 2026</a></li>
+</ul><p class="mut">Written as <a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/reports/temporal-mechanism-comparison-v1.md">reports/temporal-mechanism-comparison-v1.md</a> in the course repository.</p>
+
+
+</div>
+</main>
+<footer class="rs-close"><p class="eb">This page, in one line</p><p class="rs-h2" style="max-width:26em">This page shows the file reports/temporal-mechanism-comparison-v1.md from the repository, laid out for reading.</p><div class="ck-next"><a href="reports-temporal-baseline-v1.html"><span class="rs-k" style="color:var(--peach)">Previous</span><b>Temporal baseline v1</b></a><a class="r" href="reports-theme-evidence-matrix-v1.html"><span class="rs-k" style="color:var(--peach)">Next</span><b>Theme evidence matrix v1</b></a></div><div class="rs-btns"><a class="ck-btn pri" href="../notes.html">Back to Every research note</a></div><p class="rs-src">Built from 582 paper records coded from ISCA 2026, DAC 2026 and ICCAD 2025 (ICCAD 2026 papers were not yet public). Most records come from official program descriptions; see “How deep the reading went”. The papers belong to their authors.</p><p class="ck-footlinks"><a href="https://github.com/mehtama1234/semiconductor-conferences">Source on GitHub</a><a href="../earlier-index.html">The big picture</a><a href="../course-map.html">Every page</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></p></footer>
+</div>
+<script src="../kit/charts.js"></script>
+<script src="../kit/course.js"></script>
+<script src="../kit/site.js"></script>
+</body>
+</html>

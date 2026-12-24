@@ -6,7 +6,7 @@ Sources: the repository's own coded paper records (data/taxonomy-expanded-v1.jso
 (data/long-term-direction-atlas-v1.json) and the Markdown articles in reports/ and dac/reports/."""
 from __future__ import annotations
 
-import json, re, shutil, sys
+import html, json, re, shutil, sys
 from collections import Counter
 from pathlib import Path
 
@@ -20,8 +20,13 @@ MARK = "Si"
 DECK = "semiconductor-atlas-slides"
 VIDEO = "semiconductor-atlas-story"
 MANIFEST = False
-STORY_PAGES = ["index.html", "course-map.html"]
-SKIP_RESTYLE = ["presentation/"]
+# site/index.html, the theme-N pages and sources.html are the start page exported from the signal-desk-ui kit
+# (scripts/build_site_from_kit.sh; the list is in site/site.json). This build never writes or restyles them, and
+# its own landing page is earlier-index.html, which the start page links under "Earlier notes".
+LANDING = "earlier-index.html"
+KIT_EXPORT = [p for p in (json.loads((SITE / "site.json").read_text(encoding="utf-8")).get("pages", []) if (SITE / "site.json").exists() else []) if p.endswith(".html")]
+STORY_PAGES = [LANDING, "course-map.html"]
+SKIP_RESTYLE = ["presentation/", "sd-kit/"] + KIT_EXPORT
 PUBLISH_EXCLUDE = [r"^styles\.css$", r"^reader\.css$"]
 LEGACY_DROP = ["nav.topbar"]
 SHORT_TITLES: dict[str, str] = {}
@@ -89,7 +94,7 @@ SOURCE_LINE = (f"Built from {N_REC} paper records coded from ISCA 2026, DAC 2026
 SHARE_CREDIT = "Say it is an independent reading of public ISCA, DAC and ICCAD programs and papers, not an official conference page, and that most records come from program descriptions."
 VIDEO_DESC = "The semiconductor conference atlas as a narrated video of about four minutes, with captions."
 NAV = [
-    ("The big picture", "index.html", ["index.html"]),
+    ("The big picture", LANDING, [LANDING]),
     ("Themes", "themes.html", ["themes.html", "themes/"]),
     ("Subthemes", "subthemes.html", ["subthemes.html", "subthemes/", "explorer.html"]),
     ("Deep reads", "deep-reads.html", ["deep-reads.html", "deep-reads/"]),
@@ -107,17 +112,18 @@ SECTIONS = [
     {"dir": "directions", "index": "directions.html", "label": "What to watch"},
     {"dir": "comparisons", "index": "comparisons.html", "label": "Across the three conferences"},
     {"dir": "guide", "index": "guide.html", "label": "How to read the atlas"},
+    {"dir": "notes", "index": "notes.html", "label": "Every research note"},
 ]
 
 # ---------------------------------------------------------------- the Markdown articles that become pages
 THEME_POINT = {
     "ai-assisted-eda": "a model may propose a design, but only a tool check makes it count",
-    "analog-mixed-signal-and-emerging-devices": "when physics does the arithmetic, noise and drift set the accuracy",
+    "analog-mixed-signal-and-emerging-devices": "when a circuit computes with voltages and currents, noise and drift set the accuracy",
     "architecture-and-accelerators": "more arithmetic units help only when data arrives in time",
     "chiplets-3d-and-packaging": "splitting a chip into pieces trades cost for heat and wiring between dies",
     "design-methodology-and-tooling": "how a design is written down decides which choices a tool can see",
     "memory-interconnect-and-storage": "moving data, not computing it, often sets the time and energy",
-    "physical-design-and-manufacturing": "placement, wiring, timing and power all push on each other",
+    "physical-design-and-manufacturing": "placement, wiring, timing and power each limit the others",
     "power-reliability-and-security": "protection has a cost, so the fault or attack must be named first",
     "systems-applications-and-workloads": "judge a system by the useful work users get, not average speed",
     "verification-and-validation": "a check proves only what its stated property and tests cover",
@@ -180,6 +186,84 @@ MARKDOWN = [
 ]
 
 
+# ---------------------------------------------------------------- every other Markdown file a reader may open
+# Editorial sources are not pages of their own: the build folds each one into the theme or subtheme page named here.
+FOLDED = {"reports/theme-editorial": "themes", "reports/subtheme-editorial": "observed-subthemes"}
+NOT_READER = ("kit/", "site/", "publish/", ".github/", "node_modules/", ".pytest_cache/")
+
+
+esc = lambda v: html.escape(str(v), quote=True)
+
+
+def _all_markdown():
+    return sorted(p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*.md")
+                  if not p.relative_to(ROOT).as_posix().startswith(NOT_READER) and ".git/" not in p.as_posix())
+
+
+def _covered():
+    got = set(GUIDE_FILES)
+    for g in MARKDOWN:
+        if "glob" in g:
+            got |= {p.relative_to(ROOT).as_posix() for p in ROOT.glob(g["glob"]) if p.name not in g.get("skip", [])}
+    return got
+
+
+def note_name(src):
+    rel = src.relative_to(ROOT).as_posix().removesuffix(".md")
+    return re.sub(r"[^a-z0-9]+", "-", rel.lower()).strip("-")
+
+
+def note_files():
+    covered = _covered()
+    return [p for p in _all_markdown() if p not in covered and not any(p.startswith(d + "/") for d in FOLDED)]
+
+
+def _page_for(md, made):
+    """The site page that shows a Markdown file, or the page it is folded into."""
+    if md in made:
+        return made[md]
+    for d, out in FOLDED.items():
+        if md.startswith(d + "/"):
+            stem = md.rsplit("/", 1)[-1].removesuffix(".md")
+            folder = "themes" if out == "themes" else "subthemes"
+            return f"{folder}/{stem}.html"
+    return ""
+
+
+def notes_index(items):
+    """The notes page: every reader Markdown file in the repository, and the page that shows it."""
+    made = {}
+    for g in MARKDOWN:
+        srcs = [ROOT / f for f in g["files"]] if "files" in g else sorted(ROOT.glob(g["glob"]))
+        for src in srcs:
+            if src.name in g.get("skip", []):
+                continue
+            made[src.relative_to(ROOT).as_posix()] = f'{g["out"]}/{g.get("name", lambda s: s.stem)(src)}.html'
+    rows, groups = [], {}
+    for md in _all_markdown():
+        groups.setdefault(md.rsplit("/", 1)[0] if "/" in md else "(top folder)", []).append(md)
+    mds = _all_markdown()
+    folded = sum(1 for m in mds if any(m.startswith(d + "/") for d in FOLDED))
+    in_reports = sum(1 for m in mds if m.startswith("reports/"))
+    out = [f'<p>{len(mds)} Markdown files. The reports folder holds {in_reports} of them. Each row names the file and the page that shows it.</p>'
+           f'<p>{len(mds) - folded} files have a page of their own. {len(note_files())} of those pages are the notes pages, added for files that had no page before. '
+           f'The other {folded} files are under theme-editorial and subtheme-editorial. They are not pages of their own. The build puts their text into the theme or subtheme page of the same name.</p>']
+    for folder, mds in groups.items():
+        trs = []
+        for md in mds:
+            page = _page_for(md, made)
+            title = next((t for r, t, _ in items if r == page), "")
+            link = f'<a href="{page}">{esc(title or page)}</a>' if page else "No page"
+            trs.append(f"<tr><td><code>{esc(md)}</code></td><td>{link}</td></tr>")
+        fid = re.sub(r"[^a-z0-9]+", "-", folder.lower()).strip("-") or "top"
+        out.append(f'<h2 id="f-{fid}">{esc(folder)} ({len(mds)})</h2><div class="ck-tablewrap"><table><thead><tr><th scope="col">Markdown file</th><th scope="col">Page that shows it</th></tr></thead><tbody>{"".join(trs)}</tbody></table></div>')
+    return "".join(out)
+
+
+MARKDOWN.append({"files": note_files(), "out": "notes", "index": "notes.html", "title": "Every research note", "name": note_name, "index_body": notes_index,
+                 "intro": "Every Markdown file in the repository that a reader may open, shown as a page. Use the table to find the page for a file."})
+
+
 def prebuild(kit):
     """The old one-page atlas becomes explorer.html (kept, restyled); its search reads a copy of the taxonomy."""
     shutil.copyfile(Path(__file__).with_name("explorer-source.html"), SITE / "explorer.html")
@@ -195,7 +279,7 @@ MAP_GROUPS = [
     ("Go deeper: subthemes and the papers in them", f"{N_SUB} narrower problems, each with every paper and what its source shows.", ["subthemes.html", "deep-reads.html", "guide/expanded-taxonomy-v1.html"]),
     ("See what to watch: six directions and how to test them", "Hypotheses, the papers behind them and what would disprove them.", ["directions.html"] + [DIR_FILE[d] for d in DIR_ORDER] + ["comparisons.html", "guide/field-directions-and-hypotheses-v1.html"]),
     ("How the evidence was gathered and checked", "For reviewers: the rules, the protocol for comparing years, and the work still open.",
-     ["guide/research-atlas-index-v1.html", "guide/direction-review-gate-v1.html", "guide/longitudinal-protocol-v1.html", "guide/research-agenda-v1.html", "guide/evidence-summary-v1.html"]),
+     ["guide/research-atlas-index-v1.html", "guide/direction-review-gate-v1.html", "guide/longitudinal-protocol-v1.html", "guide/research-agenda-v1.html", "guide/evidence-summary-v1.html", "notes.html"]),
 ]
 MAP_BLURBS = {
     "guide/reading-guide-v1.html": ("How to read a paper record", "The six questions every paper must answer, and plain definitions of the terms."),
@@ -206,6 +290,7 @@ MAP_BLURBS = {
     "deep-reads.html": ("Papers read in full", f"{N_DEEP} papers checked against their full text or released files."),
     "directions.html": ("Six directions to watch", "Each with its evidence, its counter-evidence and its test."),
     "comparisons.html": ("The same direction, three conferences", "How each conference meets the same pressure."),
+    "notes.html": ("Every research note", "Every Markdown file in the repository, each shown as a page, with a table that names the page for each file."),
 }
 for t in THEMES:
     MAP_BLURBS[f"themes/{t['theme_id']}.html"] = (t["label"], f"{t['record_count']} papers. {THEME_POINT[t['theme_id']][:1].upper() + THEME_POINT[t['theme_id']][1:]}.")
@@ -278,7 +363,7 @@ SENTENCES = [
     ("1 · The direction", "Chip design is becoming a loop: propose, check, learn, try again.",
      f"Six directions recur across the {N_REC} papers. Most are about feeding checks, measurements and physical limits back into the next design choice.",
      "directions.html", "The six directions"),
-    ("2 · The weight", "Accelerators, memory and reliability draw the most papers.",
+    ("2 · The counts", "Accelerators, memory and reliability have the most papers.",
      f"Largest of {N_THEME} themes: {SHORT_THEME[T1['theme_id']]} ({T1['record_count']}), {SHORT_THEME[T2['theme_id']]} ({T2['record_count']}), {SHORT_THEME[T3['theme_id']]} ({T3['record_count']}).",
      "themes.html", "All ten themes"),
     ("3 · The caution", "Most papers were read from short descriptions, so these are hypotheses.",
@@ -312,34 +397,34 @@ def landing(kit):
     me = sys.modules[__name__]
     cards = [{"label": "Papers", "value": str(N_REC), "note": "ISCA, DAC and ICCAD"},
              {"label": "Themes", "value": str(N_THEME), "note": f"{N_SUB} subthemes"},
-             {"label": "From DAC", "value": f"{N_DAC} of {N_REC}", "note": "design tools lead"},
+             {"label": "From DAC", "value": f"{N_DAC} of {N_REC}", "note": "the design-software conference"},
              {"label": "Read in full", "value": str(N_FULL), "note": f"{N_DESC} from short descriptions"}]
     h1 = f'{esc(QUESTION)} <i>Toward a loop: propose a design, check it with tools, learn, try again.</i>'
-    lede = (f"Three conferences publish much of the new research on how chips and computers are designed, checked and built. "
-            f"This atlas sorts {N_REC} of their papers by the problem each one tackles, and explains each problem in plain words.")
+    lede = (f"ISCA, DAC and ICCAD are three research conferences. Together they publish much of the new research on how chips and computers are designed, checked and built. "
+            f"This atlas sorts {N_REC} of their papers by the problem each one works on, and explains each problem in plain words.")
     extra = ('<div class="rs-btns" style="margin-top:22px"><a class="ck-btn pri" href="themes.html">Start with the themes</a>'
              '<a class="ck-btn" href="#three">The story in three sentences</a></div>')
-    hero = boards.hero(me, "index.html", f"ISCA 2026 · DAC 2026 · ICCAD 2025 · {N_REC} papers", h1, lede, cards, extra, long=True)
+    hero = boards.hero(me, LANDING, f"ISCA 2026 · DAC 2026 · ICCAD 2025 · {N_REC} papers", h1, lede, cards, extra, long=True)
     parts = [R.strip_html([{"label": "Who it is for", "value": "engineers, researchers, students, technical leaders"},
                            {"label": "You need", "value": "a rough idea of what a processor and memory are"},
                            {"label": "Each term", "value": "is explained where it first appears"}], "The big picture")]
     three = "".join(f'<article class="card"><p class="rs-k">{a}</p><h3>{h}</h3><p>{e}</p><p class="ck-links"><a href="{href}">{link} →</a></p></article>' for a, h, e, href, link in SENTENCES)
     parts.append('<section class="ck-sec" id="three">' + R.section_head("The whole story", "What is the whole story in three sentences?", "Each sentence stands on its own. The line under it gives the numbers behind it.") + f'<div class="ck-grid g3">{three}</div></section>')
-    parts.append('<section class="ck-sec">' + R.section_head("The common thread", "Design is becoming a loop: measure, learn, decide, recheck",
+    parts.append('<section class="ck-sec">' + R.section_head("What recurs", "Design is becoming a loop: measure, learn, decide, recheck",
                  "Many papers feed a check, a measurement or a physical limit back into the next design choice. The fair question is what each turn of the loop costs.")
-                 + V.scene_panel(V.d_wheel("home-wheel"), "Four steps and a meter", "our drawing", "A fast predictor is only useful if the final design still passes the slow, accurate check. A fair claim counts every simulation, the recheck included.")["html"] + "</section>")
+                 + V.scene_panel(V.d_wheel("home-wheel"), "Four steps and a meter", "Illustrative", "A fast predictor is only useful if the final design still passes the slow, accurate check. A fair claim counts every simulation, the recheck included.")["html"] + "</section>")
     parts.append('<section class="ck-sec">' + R.section_head("Why data movement matters", "More arithmetic units help only when the data arrives in time",
                  "An accelerator is a chip built to do one kind of work fast. Its compute units sit idle when memory cannot feed them.")
-                 + V.scene_panel(V.s_accel("home-accel"), "An accelerator, from memory to result", "our drawing", "Numbers travel from big, far memory (DRAM) through small, near buffers (SRAM) into a grid of units. Pale units are waiting.")["html"]
-                 + R.panel_html({"panel": "Try it: when memory, not arithmetic, sets the speed", "chip": "illustration", "chart": V.roofline_chart(),
+                 + V.scene_panel(V.s_accel("home-accel"), "An accelerator, from memory to result", "Illustrative", "Numbers travel from big, far memory (DRAM) through small, near buffers (SRAM) into a grid of units. Pale units are waiting.")["html"]
+                 + R.panel_html({"panel": "Try it: when memory, not arithmetic, sets the speed", "chip": "Assumed", "chart": V.roofline_chart(),
                                  "caption": "Worked out from one formula: speed = the smaller of peak and bandwidth × operations per byte. Peak 100 and bandwidth 10 are made-up units, not a real chip."}) + "</section>")
     th = [(t["label"], t["record_count"]) for t in THEMES]
     parts.append('<section class="ck-sec">' + R.section_head("Where the papers go", f"Accelerators, memory and reliability draw the most papers",
                  f"Together the top three themes hold {T1['record_count'] + T2['record_count'] + T3['record_count']} of {N_REC} papers. A count shows where this sample's papers went. It is not market share or importance.")
-                 + '<div class="ck-pagefig">' + R.panel_html({"panel": f"Papers in each of the {N_THEME} themes", "chip": "counted",
+                 + '<div class="ck-pagefig">' + R.panel_html({"panel": f"Papers in each of the {N_THEME} themes", "chip": "Measured",
                     "chart": V.bars("Papers per theme", f"{T1['label']} leads with {T1['record_count']}.", th, em=th[0][0]),
                     "caption": f"Counted from data/taxonomy-expanded-v1.json. Each of the {N_REC} records sits in one theme."})
-                 + R.panel_html({"panel": "Papers from each conference", "chip": "counted",
+                 + R.panel_html({"panel": "Papers from each conference", "chip": "Measured",
                     "chart": V.bars("Papers per conference", f"DAC 2026 gives {N_DAC} of {N_REC}.", [("DAC 2026", N_DAC), ("ICCAD 2025", N_ICCAD), ("ISCA 2026", N_ISCA)], em="DAC 2026"),
                     "caption": f"ICCAD 2026 papers were not public yet, so its {N_ICCAD} papers come from 2025. ISCA adds {N_ISCA} selected architecture papers."}) + "</div></section>")
     dirs = "".join(f'<a class="ck-row" href="{DIR_FILE[d]}"><span class="rs-n">{i}</span><b>{DIR_SHORT[d]}</b><span>{DIR_BY[d]["first_principle"]}</span></a>' for i, d in enumerate(DIR_ORDER, 1))
@@ -347,19 +432,21 @@ def landing(kit):
                  "None is proven. Each page names the paper that pushes back and the result that would disprove it.") + f'<div class="ck-rows">{dirs}</div></section>')
     parts.append('<section class="ck-sec">' + R.section_head("How sure we are", f"Only {N_FULL} of {N_REC} papers were read from a full paper or preprint",
                  "A program description gives the problem and the claimed method, but rarely the test conditions. So every direction here is a question to test.")
-                 + V.scene_panel(V.depth_ladder("home-depth", N_DESC, N_ABS, N_FULL, N_DEEP), "How deep the reading went", "counted", f"Counted from the source of each record: {N_DESC} program descriptions, {N_ABS} abstracts or reports, {N_FULL} full papers or preprints. {N_DEEP} papers have a deep-read page.")["html"] + "</section>")
+                 + V.scene_panel(V.depth_ladder("home-depth", N_DESC, N_ABS, N_FULL, N_DEEP), "How deep the reading went", "Measured", f"Counted from the source of each record: {N_DESC} program descriptions, {N_ABS} abstracts or reports, {N_FULL} full papers or preprints. {N_DEEP} papers have a deep-read page.")["html"] + "</section>")
     rows = "".join(f'<a class="ck-row" href="{h}"><span class="rs-n">{i + 1}</span><b>{q}</b><span>{re.sub("<[^>]+>", "", d).replace(" →", "")}</span></a>' for i, (_, k2, q, d) in enumerate(DOORS) for h in [re.search(r'href="([^"]+)"', d).group(1)])
     parts.append('<section class="ck-sec">' + R.section_head("Where next", "Which question do you have?") + f'<div class="ck-rows">{rows}</div></section>')
     parts.append('<section class="ck-sec"><div class="ck-grid g2"><article class="card"><h3>Built from the repository’s own paper records</h3><p>Every number here is counted from the coded records when the site is built. Each paper card keeps its source link, what the source shows and what it leaves open.</p></article>'
                  '<article class="card warn"><h3>Not an official conference page, and not a ranking</h3><p>A paper count is not market share, adoption or importance. The sample is selected, and most records come from short descriptions.</p></article></div></section>')
-    close = boards.close_band(me, "index.html", "The big picture, in one line", "Chip design is turning into a loop of propose, check, learn and try again; most of the evidence is still short descriptions.", None, ("themes.html", "The ten themes"), [("themes.html", "Start with the themes"), ("presentation/index.html", "Slides"), ("video/index.html", "Video")])
-    page = boards.shell(me, "index.html", f"{NAME} · what ISCA, DAC and ICCAD say about where chip design is going",
+    close = boards.close_band(me, LANDING, "The big picture, in one line", "Chip design is turning into a loop: propose, check, learn and try again. Most of the evidence is still short descriptions.", None, ("themes.html", "The ten themes"), [("themes.html", "Start with the themes"), ("presentation/index.html", "Slides"), ("video/index.html", "Video")])
+    page = boards.shell(me, LANDING, f"{NAME} · what ISCA, DAC and ICCAD say about where chip design is going",
                         f"{QUESTION} {N_REC} papers from ISCA 2026, DAC 2026 and ICCAD 2025 sorted into {N_THEME} themes and {N_SUB} subthemes, with six directions to watch.", hero, "\n".join(parts), close)
-    (kit.site / "index.html").write_text(page, encoding="utf-8")
+    (kit.site / LANDING).write_text(page, encoding="utf-8")
 
 
 # ---------------------------------------------------------------- the restyled pages
 H1 = {
+    "notes.html": ("Every research note", "Every Markdown file, shown as a page",
+                   f"The project writes its research in {len(_all_markdown())} Markdown files. Markdown is plain text with simple marks for headings, lists and links. This page lists every file and links to the page that shows it."),
     "themes.html": ("Themes", "Ten themes, each explaining one technical problem before its papers", "Start with any theme; each ends with links to its subthemes and their papers."),
     "subthemes.html": ("Subthemes", f"{N_SUB} subthemes, grouped by theme, each with every paper in it", "The biggest subthemes come first inside each theme."),
     "deep-reads.html": ("Deep reads", f"{N_DEEP} papers read in full, and what the full text changed", "Each page compares the short program description with the full paper, preprint or released files."),
@@ -439,7 +526,7 @@ def page_hook(kit, rel, soup, main, info):
         info["eyebrow"] = f"Theme · {t['record_count']} papers · {t['subtheme_count']} subthemes"
         pt = THEME_POINT[t['theme_id']]
         info["h1"] = f"What do the {t['record_count']} papers on {t['label'][0].lower() + t['label'][1:] if t['label'][:2] != 'AI' else t['label']} work on?"
-        info["sub"] = f"{pt[0].upper() + pt[1:]}. The article explains the problem step by step first. Then it links every subtheme and its papers. Worked numbers are illustrations, not paper results."
+        info["sub"] = f"{pt[0].upper() + pt[1:]}. The article explains the problem step by step first. Then it links every subtheme and its papers. The worked examples use made-up numbers, not paper results."
     m = re.match(r"subthemes/([a-z0-9-]+)\.html$", rel)
     if m and m.group(1) in SUB:
         s, t = SUB[m.group(1)], SUB_THEME[m.group(1)]
@@ -478,6 +565,11 @@ def page_hook(kit, rel, soup, main, info):
         info["sub"] = "Each conference meets it at a different layer of the stack. A shared pressure is not a shared result, so each page names the fair comparison still needed."
     if rel.startswith("guide/"):
         info["eyebrow"] = "How to read the atlas"
+    if rel.startswith("notes/"):
+        src = next((f for f in note_files() if note_name(ROOT / f) == rel[6:-5]), "")
+        info["eyebrow"] = "Research note"
+        if src:
+            info["sub"] = f"This page shows the file {src} from the repository, laid out for reading. The words, numbers and sources are as the file has them."
     relabel(soup, main)
 
 
@@ -551,7 +643,7 @@ def slides(kit):
         "cover": K.slide("title", B, 1, n, f"ISCA 2026 · DAC 2026 · ICCAD 2025 · {N_REC} papers", (QUESTION, ""),
                          lead="Toward a loop: propose a design, check it with tools, learn, try again.", src="An independent reading of public programs and papers",
                          cards=[{"label": "Papers", "value": str(N_REC), "note": "ISCA, DAC and ICCAD"}, {"label": "Themes", "value": str(N_THEME), "note": f"{N_SUB} subthemes"},
-                                {"label": "From DAC", "value": f"{N_DAC} of {N_REC}", "note": "design tools lead"}, {"label": "Read in full", "value": str(N_FULL), "note": f"{N_DESC} from short descriptions"}]),
+                                {"label": "From DAC", "value": f"{N_DAC} of {N_REC}", "note": "the design-software conference"}, {"label": "Read in full", "value": str(N_FULL), "note": f"{N_DESC} from short descriptions"}]),
         "three": K.slide("number", B, 2, n, "The whole story", ("In three sentences.", "Each stands alone."), value=str(N_REC), label="papers behind three sentences",
                          text="Design becomes a loop; accelerators, memory and reliability lead; most evidence is still short descriptions.",
                          cards=[{"label": a, "value": v, "note": h} for (a, h, e, _, _), v in zip(SENTENCES, ["A loop", "Three lead", "Hypotheses"])], src=src),

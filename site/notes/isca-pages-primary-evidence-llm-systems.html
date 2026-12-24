@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3a2e26">
+<title>ISCA 2026: primary-evidence batch on LLM systems · Semiconductor conference atlas</title>
+<meta name="description" content="This page shows the file isca/pages/primary-evidence-llm-systems.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Semiconductor conference atlas">
+<meta property="og:title" content="ISCA 2026: primary-evidence batch on LLM systems · Semiconductor conference atlas">
+<meta property="og:description" content="This page shows the file isca/pages/primary-evidence-llm-systems.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:url" content="https://mehtama1234.github.io/semiconductor-conferences/notes/isca-pages-primary-evidence-llm-systems.html">
+<meta property="og:image" content="https://mehtama1234.github.io/semiconductor-conferences/presentation/slides/01-cover.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Semiconductor conference atlas: 582 papers from ISCA, DAC and ICCAD, sorted into 10 themes and six directions to watch.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mehtama1234.github.io/semiconductor-conferences/notes/isca-pages-primary-evidence-llm-systems.html">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/boards.css">
+<link rel="stylesheet" href="../kit/course.css">
+<link rel="stylesheet" href="../kit/slides.css">
+<link rel="stylesheet" href="../kit/math/katex.min.css">
+<link rel="stylesheet" href="../kit/site.css">
+<script>try{var t=localStorage.getItem('course-kit-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-kit="boards">
+<a class="ck-skip" href="#main">Skip to the content</a>
+<div class="root">
+<header class="rs-hero"><div class="rs-top"><a class="rs-brand" href="../earlier-index.html"><i>Si</i>Semiconductor conference atlas</a><span class="rs-r"><nav class="ck-nav" aria-label="Main sections of the site"><a href="../earlier-index.html">The big picture</a><a href="../themes.html">Themes</a><a href="../subthemes.html">Subthemes</a><a href="../deep-reads.html">Deep reads</a><a href="../directions.html">What to watch</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></nav><button type="button" class="ck-theme" aria-label="Change colour theme">Theme: auto</button></span></div><div class="rs-hg"><div><p class="eb">Research note</p><h1 class="rs-h1" id="page-title">ISCA 2026: <i>primary-evidence batch on LLM systems</i></h1><p class="rs-lede">This page shows the file isca/pages/primary-evidence-llm-systems.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.</p></div><ol class="ck-cards" aria-label="The numbers this page turns on"><svg viewBox="0 0 520 380" aria-hidden="true" preserveAspectRatio="none"><path d="M236 78 C 260 84, 260 128, 284 134"/></svg><li class="ck-card"><p class="k">1 · Sections</p><b>5 parts</b><span>each heading states its point</span></li><li class="ck-card"><p class="k">2 · Reading time</p><b>3 min</b><span>579 words at 200 a minute</span></li></ol></div></header>
+<main id="main" class="ck-main" tabindex="-1">
+<nav class="rs-selbar" aria-label="About this page"><span class="rs-sel"><b>You are here</b><a href="../course-map.html">Every page</a> › <a href="../notes.html">Every research note</a></span><span class="rs-crumb">Research note</span></nav><div class="ck-doc"> 
+
+
+<p>This page synthesizes four author-preprint-backed papers. The claims below are
+reported results from the cited preprints, not independent reproductions.</p>
+<div class="rs-sh"><h2 class="rs-h2">1. MoE inference is becoming a data-movement problem</h2></div>
+<p><strong>Patterns Behind Chaos</strong> profiles four 200B–1000B Mixture-of-Experts models
+over more than 24,000 requests. Its key move is to treat expert-selection
+traffic as the object of analysis, separating temporal and spatial patterns
+before proposing system changes.</p><p>The paper reports six design insights, a
+6.6x average speedup from lightweight changes on wafer-scale GPUs<span class="ck-gloss"> (a chip with thousands of small arithmetic units, first built for graphics)</span>, and up to
+1.25x speedup from prefill-aware expert placement on existing GPU systems. It
+also releases profiling traces.</p>
+<p>The important technical implication is narrower than “MoE is solved”: routing
+behavior can become an architecture input. The unresolved questions are how
+stable those patterns are across model families, request mixes, routing
+policies, and interconnect topologies.</p>
+<p>Source: <a href="https://arxiv.org/abs/2510.05497">author preprint</a>, <a href="https://huggingface.co/datasets/core12345/MoE_expert_selection_trace">released traces</a>.</p>
+<div class="rs-sh"><h2 class="rs-h2">2. Quantization is moving into the datapath</h2></div>
+<p><strong>OASIS</strong> addresses the mismatch between useful non-uniform weight/activation
+quantization<span class="ck-gloss"> (storing numbers with fewer bits)</span> and conventional low-precision compute. It uses Cartesian-product
+lookup tables to avoid dequantization, outlier-aware quantization and error
+compensation to protect quality, and a top-k outlier detector called Orizuru.</p><p>The preprint reports a 64x LUT-size reduction, 1024x higher parallelism than
+prior LUT-based GEMM<span class="ck-gloss"> (general matrix multiplication: multiplying two grids of numbers)</span>, 1.98% average accuracy drop versus FP16, 3.00x speedup,
+and 1.44x energy-efficiency improvement over FIGLUT.</p>
+<p>The deeper direction is co-design across quantization statistics, datapath
+organization, and outlier handling. The reported gains still need full-paper
+checks of model suite, accuracy metric, area, energy accounting, and sequence
+length.</p>
+<p>Source: <a href="https://arxiv.org/abs/2507.23035">author preprint</a>.</p>
+<div class="rs-sh"><h2 class="rs-h2">3. Distributed training is being decomposed into resource planes</h2></div>
+<p><strong>DisDP</strong> argues that model-sharded data parallelism serializes compute,
+network collectives, and optimizer-state storage. It proposes full
+disaggregation: SmartNIC/SmartSwitch offload for collectives and a
+SmartSwitch-enhanced parameter server for storage.</p><p>The abstract reports a
+3.98x improvement over state-of-the-art training systems on eight GPUs while
+training a 175B model.</p>
+<p>This is not merely a faster collective algorithm. It is a systems boundary
+proposal that assigns compute, network, and storage to different resources.
+The evidence still needs verification of the comparison systems, network
+topology, parameter-server bottlenecks, fault behavior, and scaling beyond the
+reported eight-GPU experiment.</p>
+<p>Source: <a href="https://arxiv.org/abs/2409.00918">author preprint</a>.</p>
+<div class="rs-sh"><h2 class="rs-h2">4. Thermal management becomes a distributed-systems concern</h2></div>
+<p><strong>Lit Silicon</strong> links thermal imbalance to concurrent computation/communication
+and shows how hotter GPUs become stragglers that slow cooler GPUs. It proposes
+performance/power models, detection and mitigation, and evaluates three power
+management strategies on two AMD Instinct MI300X systems, two workloads, and
+two LLM-training frameworks.</p><p>It reports up to 6% performance and 4% power
+improvements.</p>
+<p>The field direction is a shift from “GPU power” as a local device constraint to
+thermal coordination as a node-level scheduling and efficiency problem. The
+current evidence does not establish generality across GPU generations,
+cooling systems, cluster sizes, or workloads.</p>
+<p>Source: <a href="https://arxiv.org/abs/2511.09861">author preprint</a>.</p>
+<div class="rs-sh"><h2 class="rs-h2">Cross-paper interpretation</h2></div>
+<p>These four papers point to a common architecture pattern: performance is being
+won by exposing and coordinating hidden system state. MoE routing traffic,
+quantization outliers, resource-plane interference, and thermal stragglers are
+all treated as dynamic conditions that hardware/software boundaries must
+observe and respond to.</p>
+<p>That is a research direction, not a market or adoption claim. The evidence is
+small and selected: four preprints from a 173-item program inventory. Full
+paper extraction, artifact reproduction, and adjudication across the remaining
+ISCA records are required before ranking this as a conference-wide trend.</p><p class="mut">Written as <a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/isca/pages/primary-evidence-llm-systems.md">isca/pages/primary-evidence-llm-systems.md</a> in the course repository.</p>
+
+
+</div>
+</main>
+<footer class="rs-close"><p class="eb">This page, in one line</p><p class="rs-h2" style="max-width:26em">This page shows the file isca/pages/primary-evidence-llm-systems.md from the repository, laid out for reading.</p><div class="ck-next"><a href="isca-pages-primary-evidence-batch-2026-8.html"><span class="rs-k" style="color:var(--peach)">Previous</span><b>ISCA 2026 MTIA 300 evidence batch 8</b></a><a class="r" href="isca-reports-readme.html"><span class="rs-k" style="color:var(--peach)">Next</span><b>ISCA analysis outputs</b></a></div><div class="rs-btns"><a class="ck-btn pri" href="../notes.html">Back to Every research note</a></div><p class="rs-src">Built from 582 paper records coded from ISCA 2026, DAC 2026 and ICCAD 2025 (ICCAD 2026 papers were not yet public). Most records come from official program descriptions; see “How deep the reading went”. The papers belong to their authors.</p><p class="ck-footlinks"><a href="https://github.com/mehtama1234/semiconductor-conferences">Source on GitHub</a><a href="../earlier-index.html">The big picture</a><a href="../course-map.html">Every page</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></p></footer>
+</div>
+<script src="../kit/charts.js"></script>
+<script src="../kit/course.js"></script>
+<script src="../kit/site.js"></script>
+</body>
+</html>

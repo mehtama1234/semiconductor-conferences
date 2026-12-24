@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3a2e26">
+<title>P2 recovery routing batch 9 — 2026-09-07 · Semiconductor conference atlas</title>
+<meta name="description" content="This page shows the file reports/p2-recovery-batch-9-2026-09-07.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Semiconductor conference atlas">
+<meta property="og:title" content="P2 recovery routing batch 9 — 2026-09-07 · Semiconductor conference atlas">
+<meta property="og:description" content="This page shows the file reports/p2-recovery-batch-9-2026-09-07.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:url" content="https://mehtama1234.github.io/semiconductor-conferences/notes/reports-p2-recovery-batch-9-2026-09-07.html">
+<meta property="og:image" content="https://mehtama1234.github.io/semiconductor-conferences/presentation/slides/01-cover.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Semiconductor conference atlas: 582 papers from ISCA, DAC and ICCAD, sorted into 10 themes and six directions to watch.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mehtama1234.github.io/semiconductor-conferences/notes/reports-p2-recovery-batch-9-2026-09-07.html">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/boards.css">
+<link rel="stylesheet" href="../kit/course.css">
+<link rel="stylesheet" href="../kit/slides.css">
+<link rel="stylesheet" href="../kit/math/katex.min.css">
+<link rel="stylesheet" href="../kit/site.css">
+<script>try{var t=localStorage.getItem('course-kit-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-kit="boards">
+<a class="ck-skip" href="#main">Skip to the content</a>
+<div class="root">
+<header class="rs-hero"><div class="rs-top"><a class="rs-brand" href="../earlier-index.html"><i>Si</i>Semiconductor conference atlas</a><span class="rs-r"><nav class="ck-nav" aria-label="Main sections of the site"><a href="../earlier-index.html">The big picture</a><a href="../themes.html">Themes</a><a href="../subthemes.html">Subthemes</a><a href="../deep-reads.html">Deep reads</a><a href="../directions.html">What to watch</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></nav><button type="button" class="ck-theme" aria-label="Change colour theme">Theme: auto</button></span></div><div class="rs-hg"><div><p class="eb">Research note</p><h1 class="rs-h1 long" id="page-title">P2 recovery routing batch 9 — 2026-09-07. <i>This page shows the file reports/p2-recovery-batch-9-2026-09-07.md from the repository, laid out for reading.</i></h1><p class="rs-lede">The words, numbers and sources are as the file has them.</p></div><ol class="ck-cards" aria-label="The numbers this page turns on"><svg viewBox="0 0 520 380" aria-hidden="true" preserveAspectRatio="none"><path d="M236 78 C 260 84, 260 128, 284 134"/></svg><li class="ck-card"><p class="k">1 · Table</p><b>10 rows</b><span>one per case</span></li><li class="ck-card"><p class="k">2 · Reading time</p><b>2 min</b><span>420 words at 200 a minute</span></li></ol></div></header>
+<main id="main" class="ck-main" tabindex="-1">
+<nav class="rs-selbar" aria-label="About this page"><span class="rs-sel"><b>You are here</b><a href="../course-map.html">Every page</a> › <a href="../notes.html">Every research note</a></span><span class="rs-crumb">Research note</span></nav><div class="ck-doc"> 
+
+
+<p>This tranche extends ISCA 2026 routing across architecture-aware tensor
+optimization, analytic databases, PIM<span class="ck-gloss"> (processing in memory: logic placed inside the memory chip)</span>, and microarchitectural security.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Priority</th>
+<th>Paper ID</th>
+<th>Title</th>
+<th>Evidence needed before quantitative use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td><code>isca-2026-program-022</code></td>
+<td>QiMeng-Tensify: Scaling up Tensor Computation Optimization via Architecture-Aware LLM-Guided MCTS</td>
+<td>Search space, LLM<span class="ck-gloss"> (large language model: an AI model that reads and writes text)</span>/MCTS interaction, hardware targets, compiler stack, search budget, and matched tensor benchmarks</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td><code>isca-2026-program-023</code></td>
+<td>Taking Analytic Databases to the Bank</td>
+<td>Database operators, storage/memory architecture, workload scale, query suite, baseline<span class="ck-gloss"> (the existing method a new result is compared against)</span> system, and end-to-end latency<span class="ck-gloss"> (the wait for one result)</span>/throughput<span class="ck-gloss"> (how much work is finished per second)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td><code>isca-2026-program-025</code></td>
+<td>MERIDIAN: In-Memory Acceleration for RAG<span class="ck-gloss"> (retrieval-augmented generation: a language model that first looks up documents)</span> with Document Attention Decomposition</td>
+<td>Retrieval corpus, attention decomposition, memory technology, accuracy/recall, query latency, and CPU<span class="ck-gloss"> (the general-purpose processor that runs ordinary programs)</span>/GPU<span class="ck-gloss"> (a chip with thousands of small arithmetic units, first built for graphics)</span>/PIM baselines</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td><code>isca-2026-program-026</code></td>
+<td>PipeIMC: a Pipelined In-SRAM Computing Architecture</td>
+<td>SRAM<span class="ck-gloss"> (small, fast memory built on the chip itself)</span>/process assumptions, pipeline schedule, precision, workloads, area/energy accounting, and digital accelerator<span class="ck-gloss"> (a chip or block built to do one kind of work fast)</span> baseline</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td><code>isca-2026-program-027</code></td>
+<td>BAAP: Coupling Compute-in-SRAM with DRAM<span class="ck-gloss"> (the main memory chips, large but slower to reach)</span> Banks for Near-Memory Processing</td>
+<td>SRAM/DRAM organization, interconnect, process, workload mapping, data movement, and matched near-memory baseline</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td><code>isca-2026-program-028</code></td>
+<td>Towards Practical Interrupt Side-Channel Attacks on macOS for Apple Silicon</td>
+<td>Apple platform/version, attacker privilege, interrupt channel, leakage metric, attack success, noise model, and mitigations</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td><code>isca-2026-program-029</code></td>
+<td>Helium: Quantifying Microarchitectural Side-Channel Leakage with Probabilistic Guarantees</td>
+<td>Leakage model, probabilistic guarantee, hardware counters/traces, threat model, statistical budget, and competing analysis methods</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td><code>isca-2026-program-030</code></td>
+<td>LÆGIS: Pinpointing and Addressing Performance Overheads of GPU-based Confidential Computing</td>
+<td>GPU/TEE<span class="ck-gloss"> (trusted execution environment: a walled-off area that even the owner cannot read)</span> platform, workload suite, confidentiality boundary, overhead decomposition, mitigation mechanism, and non-confidential baseline</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td><code>isca-2026-program-031</code></td>
+<td>MC-ORAM: A Mask-Assisted and Counter-Based Non-Deterministic ORAM inside VM-Based TEEs</td>
+<td>ORAM security definition, VM/TEE platform, access traces, bandwidth<span class="ck-gloss"> (how many bytes a link can move per second)</span>/latency overhead, stash/counter assumptions, and prior ORAM baseline</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td><code>isca-2026-program-032</code></td>
+<td>TimeGaps Channels: Exploiting CPU Halted Time for Fun and Profit</td>
+<td>CPU/OS platform, attacker privilege, halted-time observability, channel capacity/error, workload interference, and defense evaluation</td>
+</tr>
+</tbody>
+</table>
+<p>These records remain official-program metadata routes until primary technical
+text and conditions are recovered; no numerical or directional claim is made.</p><p class="mut">Written as <a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/reports/p2-recovery-batch-9-2026-09-07.md">reports/p2-recovery-batch-9-2026-09-07.md</a> in the course repository.</p>
+
+
+</div>
+</main>
+<footer class="rs-close"><p class="eb">This page, in one line</p><p class="rs-h2" style="max-width:26em">This page shows the file reports/p2-recovery-batch-9-2026-09-07.md from the repository, laid out for reading.</p><div class="ck-next"><a href="reports-p2-recovery-batch-8-2026-09-07.html"><span class="rs-k" style="color:var(--peach)">Previous</span><b>P2 recovery routing batch 8 — 2026-09-07</b></a><a class="r" href="reports-p2-routing-reconciliation-2026-09-07.html"><span class="rs-k" style="color:var(--peach)">Next</span><b>P2 routing reconciliation — 2026-09-07</b></a></div><div class="rs-btns"><a class="ck-btn pri" href="../notes.html">Back to Every research note</a></div><p class="rs-src">Built from 582 paper records coded from ISCA 2026, DAC 2026 and ICCAD 2025 (ICCAD 2026 papers were not yet public). Most records come from official program descriptions; see “How deep the reading went”. The papers belong to their authors.</p><p class="ck-footlinks"><a href="https://github.com/mehtama1234/semiconductor-conferences">Source on GitHub</a><a href="../earlier-index.html">The big picture</a><a href="../course-map.html">Every page</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></p></footer>
+</div>
+<script src="../kit/charts.js"></script>
+<script src="../kit/course.js"></script>
+<script src="../kit/site.js"></script>
+</body>
+</html>

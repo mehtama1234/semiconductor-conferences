@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3a2e26">
+<title>Reliability and security loops · Semiconductor conference atlas</title>
+<meta name="description" content="This page shows the file reports/subthemes/reliability-security-loops.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Semiconductor conference atlas">
+<meta property="og:title" content="Reliability and security loops · Semiconductor conference atlas">
+<meta property="og:description" content="This page shows the file reports/subthemes/reliability-security-loops.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:url" content="https://mehtama1234.github.io/semiconductor-conferences/notes/reports-subthemes-reliability-security-loops.html">
+<meta property="og:image" content="https://mehtama1234.github.io/semiconductor-conferences/presentation/slides/01-cover.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Semiconductor conference atlas: 582 papers from ISCA, DAC and ICCAD, sorted into 10 themes and six directions to watch.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mehtama1234.github.io/semiconductor-conferences/notes/reports-subthemes-reliability-security-loops.html">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/boards.css">
+<link rel="stylesheet" href="../kit/course.css">
+<link rel="stylesheet" href="../kit/slides.css">
+<link rel="stylesheet" href="../kit/math/katex.min.css">
+<link rel="stylesheet" href="../kit/site.css">
+<script>try{var t=localStorage.getItem('course-kit-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-kit="boards">
+<a class="ck-skip" href="#main">Skip to the content</a>
+<div class="root">
+<header class="rs-hero"><div class="rs-top"><a class="rs-brand" href="../earlier-index.html"><i>Si</i>Semiconductor conference atlas</a><span class="rs-r"><nav class="ck-nav" aria-label="Main sections of the site"><a href="../earlier-index.html">The big picture</a><a href="../themes.html">Themes</a><a href="../subthemes.html">Subthemes</a><a href="../deep-reads.html">Deep reads</a><a href="../directions.html">What to watch</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></nav><button type="button" class="ck-theme" aria-label="Change colour theme">Theme: auto</button></span></div><div class="rs-hg"><div><p class="eb">Research note</p><h1 class="rs-h1 long" id="page-title">Reliability and security loops. <i>This page shows the file reports/subthemes/reliability-security-loops.md from the repository, laid out for reading.</i></h1><p class="rs-lede">The words, numbers and sources are as the file has them.</p></div><ol class="ck-cards" aria-label="The numbers this page turns on"><svg viewBox="0 0 520 380" aria-hidden="true" preserveAspectRatio="none"><path d="M236 78 C 260 84, 260 128, 284 134"/></svg><li class="ck-card"><p class="k">1 · Sections</p><b>10 parts</b><span>each heading states its point</span></li><li class="ck-card"><p class="k">2 · Reading time</p><b>3 min</b><span>571 words at 200 a minute</span></li></ol></div></header>
+<main id="main" class="ck-main" tabindex="-1">
+<nav class="rs-selbar" aria-label="About this page"><span class="rs-sel"><b>You are here</b><a href="../course-map.html">Every page</a> › <a href="../notes.html">Every research note</a></span><span class="rs-crumb">Research note</span></nav><div class="ck-doc"> 
+
+
+<p>This article groups several related subjects to explain a shared design question.</p>
+<div class="rs-sh"><h2 class="rs-h2">The problem</h2></div>
+<p>Systems can fail because of defects, environmental conditions, or attacks. Protection changes cost and may also change useful work or speed.</p>
+<div class="rs-sh"><h2 class="rs-h2">What changes in the design</h2></div>
+<p>The papers detect, prevent, correct, isolate, or recover from a stated fault or threat.</p>
+<div class="rs-sh"><h2 class="rs-h2">How to establish an improvement</h2></div>
+<p>The useful test names the fault or threat, measures protection cost and remaining risk, and states what cases are not covered.</p>
+<div class="rs-sh"><h2 class="rs-h2">Reliability, security and power all limit useful work</h2></div>
+<ul>
+<li><strong>Reliability</strong> asks whether a system keeps producing correct results under faults, such as flipped bits or failing parts.</li>
+<li><strong>Security</strong> asks what an adversary can observe or change.</li>
+<li><strong>Power</strong> is the rate of energy use. It affects electrical supply and temperature.</li>
+</ul>
+<p>They sit together here because protections and operating limits change how much useful work a system can do.</p>
+<div class="rs-sh"><h2 class="rs-h2">Every protection costs something, <i>so name the threat first</i></h2></div>
+<ul>
+<li><strong>Detecting</strong> a wrong value needs extra information, repeated work, or a check against a constraint.</li>
+<li><strong>Correcting</strong> it needs enough information to tell the possible errors apart.</li>
+<li><strong>Isolation</strong> may restrict sharing.</li>
+<li><strong>Recovery</strong> may stop work and restart it.</li>
+</ul>
+<p>So the benefit depends on which error or attack is being considered, and on the cost of the added work.</p>
+<div class="rs-sh"><h2 class="rs-h2">The subthemes protect against different things</h2></div>
+<ul>
+<li><strong>Fault tolerance</strong> keeps or recovers computation after faults.</li>
+<li><strong>Side-channel</strong> work studies information leaked through timing, power or shared resources, even when direct access is blocked.</li>
+<li><strong>Privacy-preserving computation</strong> changes how protected inputs are processed.</li>
+<li><strong>Energy</strong> methods change when or how hardware runs.</li>
+</ul>
+<p>Progress in one category does not show protection in another.</p>
+<div class="rs-sh"><h2 class="rs-h2">A fair test states the fault or attacker and measures work with protection on</h2></div>
+<ol>
+<li>State which faults can occur, or which actions an attacker can take.</li>
+<li>Measure undetected failures, false alarms, recovery time, and performance with protection switched on.</li>
+<li>Include energy per correct completed job.</li>
+<li>If faults are injected, say where and how.</li>
+</ol>
+<p>Results from that experiment apply to the tested fault model, until broader evidence exists.</p>
+<div class="rs-sh"><h2 class="rs-h2">The individual subjects</h2></div>
+<p>The grouping contains 37 selected records. Read its individual subjects below; their boundaries can overlap.</p>
+<ul>
+<li><a href="../subthemes/fault-tolerance-and-reliability.html">Fault tolerance and reliability</a></li>
+<li><a href="../subthemes/reliability-and-fault-tolerance.html">Reliability and fault tolerance</a></li>
+<li><a href="../subthemes/side-channel-and-hardware-security.html">Side channel and hardware security</a></li>
+<li><a href="../subthemes/power-integrity-and-reliability.html">Power integrity and reliability</a></li>
+<li><a href="../subthemes/hardware-security-validation.html">Hardware security validation</a></li>
+</ul>
+<div class="rs-sh"><h2 class="rs-h2">Technical cards</h2></div>
+<p>Evidence tier and exact source locations are provided in each linked article. The article preserves full recorded text, including limits and baselines.</p>
+<ul>
+<li><a href="../subthemes/reliability-and-fault-tolerance.html#paper-isca-2026-program-024">PuDGhost: Experimental Analysis of Computation Result Corruption in Processing-using-DRAM Operations on Real DRAM Chips and Implications for Future Systems</a></li>
+<li><a href="../subthemes/reliability-and-fault-tolerance.html#paper-isca-2026-program-009">ECC Enabled Reliable and Performant Processing-in-Memory</a></li>
+<li><a href="../subthemes/side-channel-and-hardware-security.html#paper-dac-2026-research848">TT-SEAL: TTD-Aware Selective Encryption for Adversarially-Robust and Low-Latency Edge AI</a></li>
+<li><a href="../subthemes/side-channel-and-hardware-security.html#paper-dac-2026-research3092">Securerouter: Encrypted Routing for Efficient Secure Inference</a></li>
+<li><a href="../subthemes/side-channel-and-hardware-security.html#paper-dac-2026-research3042">BREW-RC: Bit-Exact Recovery of ECCs from Write Timing in ReRAM Crossbars</a></li>
+<li><a href="../subthemes/side-channel-and-hardware-security.html#paper-dac-2026-research296">A Remote Side-Channel Attack on Post-Quantum Key Encapsulation Mechanisms: A Case Study of ML-KEM on Intel x86</a></li>
+<li><a href="../subthemes/fault-tolerance-and-reliability.html#paper-iccad-2025-1109">SERA-Float: A Soft Error Resilient Approximate Floating-Point Computing Format</a></li>
+<li><a href="../subthemes/side-channel-and-hardware-security.html#paper-iccad-2025-1000">Energon: Unveiling Transformers from GPU Power and Thermal Side-Channels</a></li>
+<li><a href="../subthemes/side-channel-and-hardware-security.html#paper-dac-2026-research2832">Nothing Left to Learn: Isomorphic Graph Transformations for Hardware IP Protection</a></li>
+<li><a href="../subthemes/hardware-security-validation.html#paper-dac-2026-research2804">Automated Discovery, Classification, and Systematic Security Verification Methodology for Undocumented Instructions</a></li>
+</ul>
+<div class="rs-sh"><h2 class="rs-h2">Limits and next evidence</h2></div>
+<p>This is a cross-cutting grouping within the selected sample. Its count measures the records included by the grouping rule.</p><p>Comparing methods requires the same workload, answer quality, hardware limits, and total evaluation budget. Open the individual records before treating a shared subject as a common result.</p>
+<p><a href="reports-directions-readme.html">Research directions</a> · <a href="../guide/expanded-taxonomy-v1.html">Complete subtheme index</a></p><p class="mut">Written as <a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/reports/subthemes/reliability-security-loops.md">reports/subthemes/reliability-security-loops.md</a> in the course repository.</p>
+
+
+</div>
+</main>
+<footer class="rs-close"><p class="eb">This page, in one line</p><p class="rs-h2" style="max-width:26em">This page shows the file reports/subthemes/reliability-security-loops.md from the repository, laid out for reading.</p><div class="ck-next"><a href="reports-subthemes-physical-aware-optimization.html"><span class="rs-k" style="color:var(--peach)">Previous</span><b>Physical-aware optimization</b></a><a class="r" href="reports-subthemes-tool-grounded-design.html"><span class="rs-k" style="color:var(--peach)">Next</span><b>Tool-grounded design and verification</b></a></div><div class="rs-btns"><a class="ck-btn pri" href="../notes.html">Back to Every research note</a></div><p class="rs-src">Built from 582 paper records coded from ISCA 2026, DAC 2026 and ICCAD 2025 (ICCAD 2026 papers were not yet public). Most records come from official program descriptions; see “How deep the reading went”. The papers belong to their authors.</p><p class="ck-footlinks"><a href="https://github.com/mehtama1234/semiconductor-conferences">Source on GitHub</a><a href="../earlier-index.html">The big picture</a><a href="../course-map.html">Every page</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></p></footer>
+</div>
+<script src="../kit/charts.js"></script>
+<script src="../kit/course.js"></script>
+<script src="../kit/site.js"></script>
+</body>
+</html>

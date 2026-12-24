@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3a2e26">
+<title>ICCAD 2025 program scope: numbered entries and omissions · Semiconductor conference atlas</title>
+<meta name="description" content="This page shows the file iccad/reports/program-scope-audit-v1.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Semiconductor conference atlas">
+<meta property="og:title" content="ICCAD 2025 program scope: numbered entries and omissions · Semiconductor conference atlas">
+<meta property="og:description" content="This page shows the file iccad/reports/program-scope-audit-v1.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:url" content="https://mehtama1234.github.io/semiconductor-conferences/notes/iccad-reports-program-scope-audit-v1.html">
+<meta property="og:image" content="https://mehtama1234.github.io/semiconductor-conferences/presentation/slides/01-cover.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Semiconductor conference atlas: 582 papers from ISCA, DAC and ICCAD, sorted into 10 themes and six directions to watch.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mehtama1234.github.io/semiconductor-conferences/notes/iccad-reports-program-scope-audit-v1.html">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/boards.css">
+<link rel="stylesheet" href="../kit/course.css">
+<link rel="stylesheet" href="../kit/slides.css">
+<link rel="stylesheet" href="../kit/math/katex.min.css">
+<link rel="stylesheet" href="../kit/site.css">
+<script>try{var t=localStorage.getItem('course-kit-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-kit="boards">
+<a class="ck-skip" href="#main">Skip to the content</a>
+<div class="root">
+<header class="rs-hero"><div class="rs-top"><a class="rs-brand" href="../earlier-index.html"><i>Si</i>Semiconductor conference atlas</a><span class="rs-r"><nav class="ck-nav" aria-label="Main sections of the site"><a href="../earlier-index.html">The big picture</a><a href="../themes.html">Themes</a><a href="../subthemes.html">Subthemes</a><a href="../deep-reads.html">Deep reads</a><a href="../directions.html">What to watch</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></nav><button type="button" class="ck-theme" aria-label="Change colour theme">Theme: auto</button></span></div><div class="rs-hg"><div><p class="eb">Research note</p><h1 class="rs-h1" id="page-title">ICCAD 2025 program scope: <i>numbered entries and omissions</i></h1><p class="rs-lede">This page shows the file iccad/reports/program-scope-audit-v1.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.</p></div><ol class="ck-cards" aria-label="The numbers this page turns on"><svg viewBox="0 0 520 380" aria-hidden="true" preserveAspectRatio="none"><path d="M236 78 C 260 84, 260 128, 284 134"/></svg><li class="ck-card"><p class="k">1 · Table</p><b>4 rows</b><span>one per case</span></li><li class="ck-card"><p class="k">2 · Reading time</p><b>3 min</b><span>626 words at 200 a minute</span></li></ol></div></header>
+<main id="main" class="ck-main" tabindex="-1">
+<nav class="rs-selbar" aria-label="About this page"><span class="rs-sel"><b>You are here</b><a href="../course-map.html">Every page</a> › <a href="../notes.html">Every research note</a></span><span class="rs-crumb">Research note</span></nav><div class="ck-doc"> 
+
+
+<p>Assessment: 2026-09-06. Source: retained official <code>ICCAD_2025_Program_v8.pdf</code>,
+registered as <code>iccad-2025-program-pdf-fallback</code>. The
+<a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/iccad/data/program-scope-audit-v1.json">machine-readable audit</a> binds the source hash
+to each numbered entry's PDF page and first heading line. The scan covers PDF
+pages 38–129; it is not a census of unnumbered talks or workshop contributions.
+The later-discovered <a href="iccad-reports-program-v8-v20-comparison-v1.html">v20 comparison</a> preserves
+the same numbered-title population but flags author-field and page-anchor changes.
+This scope ledger remains tied to its v8 hash.</p>
+<div class="rs-sh"><h2 class="rs-h2">Reconciliation</h2></div>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th style="text-align: right;">Numbered entries</th>
+<th>Current 319-row inventory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Explicit student research competition oral entries</td>
+<td style="text-align: right;">10</td>
+<td>Included, already labeled nonregular</td>
+</tr>
+<tr>
+<td>Regular-session papers</td>
+<td style="text-align: right;">266</td>
+<td>Individually mapped to 50 regular sessions</td>
+</tr>
+<tr>
+<td>Explicitly labeled invited papers</td>
+<td style="text-align: right;">43</td>
+<td>Recovered with full titles/authors and nonregular flags</td>
+</tr>
+<tr>
+<td>Total numbered headings found</td>
+<td style="text-align: right;">319</td>
+<td>All represented, no orphan inventory IDs</td>
+</tr>
+</tbody>
+</table>
+<p>The collector's legacy <code>PAPER_LINE</code> accepts only one-to-four-digit identifiers. All 43
+previously omitted headings have five-digit identifiers and explicitly begin “Invited Paper”.
+For example, PDF page 45 visually confirms IDs 20034–20036 in the special session
+on agile and open hardware design and verification. This is a collection-scope
+defect, not evidence that invited papers lacked technical content or publication.
+A separate bold-title-aware extraction path now recovers these entries and is
+integrated into collector rebuilds. The invited label is retained as metadata,
+not inserted into the normalized title. Single-author cases on page 59 and the
+unmarked Archana/Pandey author wrap on page 105 were visually checked; the latter
+has a guarded correction. Full title/author blocks were reviewed in extracted text.
+This metadata review is not independent scientific acceptance.</p>
+<p>The welcome message on PDF page 7, visually checked, states that 266 papers were
+accepted and organized into 50 sessions, with 14 special sessions additionally
+featured. The <a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/iccad/data/session-scope-v1.json">session ledger</a> now maps each numbered
+title to its preceding session heading, room marker and chair label, carrying
+session context across continuation pages.</p><p>This structural cross-check identifies
+266 papers in 50 regular sessions, 43 invited papers in 11 special sessions with
+numbered entries, and ten SRC presentations in one session. It is not independent
+reviewer acceptance.</p><p>The 11 counted special sessions do not replace the conference's
+14-session total: sessions without numbered papers are outside this mapping. Do not label all 319 numbered entries as regular papers.</p>
+<p>Exact title matching exposed three legacy parser defects: GradMap (303, PDF
+page 49), SO3-Cell (414, page 61) and K-PACT (1350, page 100). Comma-containing
+wrapped title lines had been treated as author lines.</p><p>The
+<a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/iccad/data/title-author-repairs-v1.json">repair ledger</a> preserves before/after values,
+source hash and visually checked page anchors. Collector rebuilds apply guarded,
+idempotent repairs before session identity checks; unknown title/type conflicts
+fail rather than silently assigning a session.</p>
+<div class="rs-sh"><h2 class="rs-h2">Consequence for themes and temporal comparisons</h2></div>
+<p>The earlier inventory underrepresented invited material. The recovered headings
+include open hardware, generative analog/RF design, chiplet<span class="ck-gloss"> (a small die that is combined with others in one package)</span> architecture,
+privacy-preserving computation and other subjects.</p><p>Those are discovery signals
+from headings—not technical findings or measured topic prevalence. Mixing them
+into a subsequent edition without matching paper types would change the population
+being compared and could create artificial thematic shifts.</p>
+<p>The cross-conference queue now contains 1,589 captured rows, up from 1,546 after
+adding these 43 entries. That is still not proof that unnumbered talks or all
+workshop contributions have been inventoried.</p><p>The audit's first heading lines
+remain explicitly incomplete and must not enter title-frequency scans; the
+inventory holds the recovered complete titles. Invited and SRC rows are excluded
+from regular-paper comparisons, even though general inventory counts include them.</p>
+<p>Next: pursue comparable technical evidence within explicitly separated regular,
+invited and student groups. Preserve current IDs,
+SRC corrections and historical denominators. No technical coding or independent
+review is established by this scope audit.</p>
+<p>Reproduce with <code>PYTHONPATH=.:src python3 scripts/audit_iccad_program_scope.py</code>.
+Rebuild session mappings with <code>PYTHONPATH=.:src python3 scripts/build_iccad_session_scope.py</code>;
+add <code>--integrate</code> to apply the verified mappings to the inventory.</p><p class="mut">Written as <a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/iccad/reports/program-scope-audit-v1.md">iccad/reports/program-scope-audit-v1.md</a> in the course repository.</p>
+
+
+</div>
+</main>
+<footer class="rs-close"><p class="eb">This page, in one line</p><p class="rs-h2" style="max-width:26em">This page shows the file iccad/reports/program-scope-audit-v1.md from the repository, laid out for reading.</p><div class="ck-next"><a href="iccad-reports-readme.html"><span class="rs-k" style="color:var(--peach)">Previous</span><b>ICCAD analysis outputs</b></a><a class="r" href="iccad-reports-program-v8-v20-comparison-v1.html"><span class="rs-k" style="color:var(--peach)">Next</span><b>ICCAD program v8 versus v20</b></a></div><div class="rs-btns"><a class="ck-btn pri" href="../notes.html">Back to Every research note</a></div><p class="rs-src">Built from 582 paper records coded from ISCA 2026, DAC 2026 and ICCAD 2025 (ICCAD 2026 papers were not yet public). Most records come from official program descriptions; see “How deep the reading went”. The papers belong to their authors.</p><p class="ck-footlinks"><a href="https://github.com/mehtama1234/semiconductor-conferences">Source on GitHub</a><a href="../earlier-index.html">The big picture</a><a href="../course-map.html">Every page</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></p></footer>
+</div>
+<script src="../kit/charts.js"></script>
+<script src="../kit/course.js"></script>
+<script src="../kit/site.js"></script>
+</body>
+</html>

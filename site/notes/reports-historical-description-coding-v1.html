@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3a2e26">
+<title>Historical DAC technical coding — 2026-09-06 · Semiconductor conference atlas</title>
+<meta name="description" content="This page shows the file reports/historical-description-coding-v1.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Semiconductor conference atlas">
+<meta property="og:title" content="Historical DAC technical coding — 2026-09-06 · Semiconductor conference atlas">
+<meta property="og:description" content="This page shows the file reports/historical-description-coding-v1.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:url" content="https://mehtama1234.github.io/semiconductor-conferences/notes/reports-historical-description-coding-v1.html">
+<meta property="og:image" content="https://mehtama1234.github.io/semiconductor-conferences/presentation/slides/01-cover.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Semiconductor conference atlas: 582 papers from ISCA, DAC and ICCAD, sorted into 10 themes and six directions to watch.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mehtama1234.github.io/semiconductor-conferences/notes/reports-historical-description-coding-v1.html">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/boards.css">
+<link rel="stylesheet" href="../kit/course.css">
+<link rel="stylesheet" href="../kit/slides.css">
+<link rel="stylesheet" href="../kit/math/katex.min.css">
+<link rel="stylesheet" href="../kit/site.css">
+<script>try{var t=localStorage.getItem('course-kit-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-kit="boards">
+<a class="ck-skip" href="#main">Skip to the content</a>
+<div class="root">
+<header class="rs-hero"><div class="rs-top"><a class="rs-brand" href="../earlier-index.html"><i>Si</i>Semiconductor conference atlas</a><span class="rs-r"><nav class="ck-nav" aria-label="Main sections of the site"><a href="../earlier-index.html">The big picture</a><a href="../themes.html">Themes</a><a href="../subthemes.html">Subthemes</a><a href="../deep-reads.html">Deep reads</a><a href="../directions.html">What to watch</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></nav><button type="button" class="ck-theme" aria-label="Change colour theme">Theme: auto</button></span></div><div class="rs-hg"><div><p class="eb">Research note</p><h1 class="rs-h1" id="page-title">Historical DAC technical coding — 2026-09-06</h1><p class="rs-lede">This page shows the file reports/historical-description-coding-v1.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.</p></div><ol class="ck-cards" aria-label="The numbers this page turns on"><svg viewBox="0 0 520 380" aria-hidden="true" preserveAspectRatio="none"><path d="M236 78 C 260 84, 260 128, 284 134"/><path d="M398 198 C 378 238, 196 152, 166 182"/></svg><li class="ck-card"><p class="k">1 · Sections</p><b>3 parts</b><span>each heading states its point</span></li><li class="ck-card"><p class="k">2 · Table</p><b>21 rows</b><span>one per case</span></li><li class="ck-card"><p class="k">3 · Reading time</p><b>5 min</b><span>1,030 words at 200 a minute</span></li></ol></div></header>
+<main id="main" class="ck-main" tabindex="-1">
+<nav class="rs-selbar" aria-label="About this page"><span class="rs-sel"><b>You are here</b><a href="../course-map.html">Every page</a> › <a href="../notes.html">Every research note</a></span><span class="rs-crumb">Research note</span></nav><div class="ck-doc"> 
+
+
+<p>Twenty-one DAC 2025 descriptions are coded in
+<a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/data/historical-description-coding-v1.jsonl"><code>historical-description-coding-v1.jsonl</code></a>.
+Selection follows paper-ID order among captured substantive descriptions not
+already in the temporal pilot. This is a recoverability-biased sample, not a
+representative population. Together with the pilot's three historical records,
+all 24 captured historical descriptions now have technical drafts;
+395 inventory records still lack substantive descriptions. This completes a
+description-level coding pass over the accessible snapshot, not historical
+full-paper analysis or independent adjudication.</p>
+<div class="rs-sh"><h2 class="rs-h2">Mechanisms and evidence limits</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Contribution</th>
+<th>Unsupported inference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>research002: cloud ESSDs</td>
+<td>Characterizes two AWS/Alibaba offerings against local-SSD expectations</td>
+<td>Four observations and five implications are not enumerated; specific storage advice cannot be extracted</td>
+</tr>
+<tr>
+<td>research008: ALLMod</td>
+<td>Balances hybrid bit-group workloads and result-fusion timing for LUT<span class="ck-gloss"> (look-up table: a small memory that stores a function's answers)</span> modular reduction</td>
+<td>Up-to-1.65×/3× area-efficiency gains at 128/8192 bits are not end-to-end HE/ZKP speedups</td>
+</tr>
+<tr>
+<td>research010: G-SpNN</td>
+<td>Reformulates passivity enforcement as GPU<span class="ck-gloss"> (a chip with thousands of small arithmetic units, first built for graphics)</span> neural-network training</td>
+<td>Average 7.63× convergence speedup versus DAO is not complete circuit-simulation speedup</td>
+</tr>
+<tr>
+<td>research021: MOSS</td>
+<td>Combines RTL<span class="ck-gloss"> (register-transfer level: hardware written as code, before it becomes gates)</span> LLM<span class="ck-gloss"> (large language model: an AI model that reads and writes text)</span> embeddings, DFF-aware GNN<span class="ck-gloss"> (graph neural network: an AI model that reads a graph of connected items)</span> features and sequential propagation</td>
+<td>Reported 95.2% arrival-time accuracy has no supplied metric definition or dataset split; it is not signoff correctness</td>
+</tr>
+<tr>
+<td>research023: EPICS</td>
+<td>Uses SCC-aware loop fusion and lazy event updates for fault simulation</td>
+<td>Reported 5.94× speedup with equal coverage lacks named tools, fault model and CPU<span class="ck-gloss"> (the general-purpose processor that runs ordinary programs)</span>; it is not safety certification</td>
+</tr>
+<tr>
+<td>research024: PastATPG</td>
+<td>Integrates partial-assignment SAT<span class="ck-gloss"> (satisfiability: the puzzle of finding true/false values that meet every rule)</span> and structural test compaction</td>
+<td>Speed wins in some cases do not imply universal tool superiority; no numeric result is supplied</td>
+</tr>
+<tr>
+<td>research034: SAPO</td>
+<td>Adds mean-variance structure and data-informed eigenvalue settings to HHL</td>
+<td>Reported complexity/accuracy improvements use different HHL baselines; neither is demonstrated classical-to-quantum wall-clock advantage</td>
+</tr>
+<tr>
+<td>research039: SSDL-ILT</td>
+<td>Uses self-supervised learning to emit masks and controllable SRAFs</td>
+<td>Up-to-12,000× speedup lacks training/amortization boundaries; few-shot adaptation is not zero-shot generalization or fabrication validation</td>
+</tr>
+<tr>
+<td>research048: ChatLS</td>
+<td>Uses multimodal retrieval and prompting to customize synthesis scripts</td>
+<td>Qualitative performance lacks PPA<span class="ck-gloss"> (power, performance and area: the three main costs of a chip design)</span>, correctness, tool versions and search budget</td>
+</tr>
+<tr>
+<td>research051: Hydra</td>
+<td>Combines expert-popularity mapping, CAM permutation handling and softmax hardware on chiplets</td>
+<td>22 nm evaluation does not establish measured silicon; power reductions are not energy-per-token savings</td>
+</tr>
+<tr>
+<td>research054: CAE-DFKD</td>
+<td>Changes embedding-level data-free distillation to improve transferability</td>
+<td>Qualitative learning results do not establish hardware acceleration, privacy guarantees or EDA<span class="ck-gloss"> (electronic design automation: the software that designs and checks chips)</span> benefits</td>
+</tr>
+<tr>
+<td>research068: NeuralMesh</td>
+<td>Predicts thermal distributions to guide coarse FEM mesh optimization</td>
+<td>Up-to-45× is mesh-generation speedup; within-0.8% accuracy versus COMSOL is not measured-silicon validation</td>
+</tr>
+<tr>
+<td>research085: EPOC</td>
+<td>Combines ZX-calculus, partitioning and synthesis for pulse generation</td>
+<td>Circuit-latency reductions of 31.74%/76.80% use different baselines; they are not compiler-runtime reductions</td>
+</tr>
+<tr>
+<td>research097: EDGE</td>
+<td>Uses database techniques for Boolean decomposition</td>
+<td>Up-to-21× runtime improvement and at-least-15% node reduction lack named benchmarks; graph nodes are not silicon area</td>
+</tr>
+<tr>
+<td>research1016: PiSPICE</td>
+<td>Uses pre-layout adjoint sensitivity to retain essential parasitics</td>
+<td>Maximum 17.27× speedup and less-than-0.78% error versus Spectre lack detailed conditions; introductory scale is not verified test scale</td>
+</tr>
+<tr>
+<td>research1017: SDM-PEB</td>
+<td>Models spatial/depth dependencies with a learned state-space PEB surrogate<span class="ck-gloss"> (a fast model that stands in for a slow simulation)</span></td>
+<td>Accuracy and efficiency improvements are qualitative; commercial-model comparison is not wafer validation</td>
+</tr>
+<tr>
+<td>research103: IMR relocation</td>
+<td>Uses deduplication reference counts to place stable data on overlapped tracks</td>
+<td>Average 37.57% accumulated read/write latency<span class="ck-gloss"> (the wait for one result)</span> reduction is not tail latency and depends on workload/reference behavior</td>
+</tr>
+<tr>
+<td>research1034: PairGraph</td>
+<td>Reuses frequently traversed structures for concurrent pairwise graph queries</td>
+<td>Five baseline-specific speedup ranges cannot be pooled into a mean or assumed resource-normalized</td>
+</tr>
+<tr>
+<td>research1039: Blaze</td>
+<td>Combines value/bit sparsity with approximate orchestration and reconfigurable attention hardware</td>
+<td>No numerical result, accuracy-loss bound or named baseline is supplied</td>
+</tr>
+<tr>
+<td>research1042: LightRIM</td>
+<td>Uses hashing and randomized CPU-budgeted integrity measurement</td>
+<td>Less-than-0.7% overhead does not establish complete TOCTOU prevention or quantified attack coverage</td>
+</tr>
+<tr>
+<td>research105: QHD community detection</td>
+<td>Alternates multilevel QUBO formulation and quantum-inspired optimization</td>
+<td>Up-to-5.49% modularity improvement is not demonstrated quantum hardware advantage or a global-optimum guarantee</td>
+</tr>
+</tbody>
+</table>
+<p>All statements are description-level source reports or coding interpretations. Exact official URLs, source-ledger row locators, dates, missing conditions and
+metric qualifiers accompany each record.</p><p>Full papers and experiment tables have
+not been extracted for this batch. Missing numbers remain empty arrays, not
+zeros.</p><p>Independent review remains pending.</p>
+<div class="rs-sh"><h2 class="rs-h2">Taxonomy decisions</h2></div>
+<p>ALLMod is hardware arithmetic, not AI-assisted design merely because it uses
+design-space exploration. MOSS is learned EDA representation, not an AI execution
+accelerator<span class="ck-gloss"> (a chip or block built to do one kind of work fast)</span> or demonstrated autonomous RTL generator.</p><p>EPICS and PastATPG share
+the testing branch but address fault simulation and test generation respectively. G-SpNN provisionally uses simulation/emulation/testing: learned macromodeling is
+not well represented by existing finer branches.</p><p>Mechanism labels are candidates,
+not approved sub-subtheme IDs.</p>
+<p>The second batch adds two further boundary issues. CAE-DFKD has no natural
+ML-method branch in the current taxonomy: its domain-workload assignment is
+explicitly provisional and should not support hardware/EDA synthesis.</p><p>SSDL-ILT's
+mask generation provisionally uses the learned layout-synthesis branch; neither
+assignment silently creates a new approved mechanism ID. SAPO is quantum
+algorithm evidence, not an investment recommendation.</p>
+<p>LightRIM also needs a finer taxonomy boundary: runtime kernel integrity is not
+physical side-channel<span class="ck-gloss"> (a leak of secrets through power use, timing or other physical signs)</span> defense despite its provisional placement in the security
+branch. PairGraph handles graph queries, not necessarily GNN inference<span class="ck-gloss"> (running a trained AI model to get answers)</span>.</p><p>EPOC and
+the QHD community method are respectively quantum compilation and quantum-inspired
+optimization; they should not be counted as equivalent hardware capabilities.</p>
+<div class="rs-sh"><h2 class="rs-h2">Next work</h2></div>
+<p>Capture labels have been reconciled and <a href="reports-draft-review-packets-v1.html">source-separated draft review packets</a>
+are prepared. Recover full-paper conditions and missing historical sources,
+obtain independent review, and adjudicate provisional taxonomy branches.</p><p>Develop comparable
+2026 populations after historical coding; do not force every case into a pair. These drafts do not increase the separate 90-record selected adjudication ledger
+or grant acceptance to synthesis claims.</p><p class="mut">Written as <a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/reports/historical-description-coding-v1.md">reports/historical-description-coding-v1.md</a> in the course repository.</p>
+
+
+</div>
+</main>
+<footer class="rs-close"><p class="eb">This page, in one line</p><p class="rs-h2" style="max-width:26em">This page shows the file reports/historical-description-coding-v1.md from the repository, laid out for reading.</p><div class="ck-next"><a href="reports-execution-plan.html"><span class="rs-k" style="color:var(--peach)">Previous</span><b>Execution plan — 2026-09-07</b></a><a class="r" href="reports-independent-review-handoff-v1.html"><span class="rs-k" style="color:var(--peach)">Next</span><b>Independent review handoff — v1</b></a></div><div class="rs-btns"><a class="ck-btn pri" href="../notes.html">Back to Every research note</a></div><p class="rs-src">Built from 582 paper records coded from ISCA 2026, DAC 2026 and ICCAD 2025 (ICCAD 2026 papers were not yet public). Most records come from official program descriptions; see “How deep the reading went”. The papers belong to their authors.</p><p class="ck-footlinks"><a href="https://github.com/mehtama1234/semiconductor-conferences">Source on GitHub</a><a href="../earlier-index.html">The big picture</a><a href="../course-map.html">Every page</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></p></footer>
+</div>
+<script src="../kit/charts.js"></script>
+<script src="../kit/course.js"></script>
+<script src="../kit/site.js"></script>
+</body>
+</html>

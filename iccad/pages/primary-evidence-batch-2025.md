@@ -42,7 +42,7 @@ cooling assumptions require full-paper verification.
 
 Source: [preprint](https://arxiv.org/abs/2508.07252).
 
-## Evidence-derived interpretation
+## What the three papers suggest together: design tools take in physical uncertainty and system behaviour
 
 The three papers suggest a broad ICCAD direction in which design automation is
 increasingly coupled to physical uncertainty and system-level behavior:

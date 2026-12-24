@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3a2e26">
+<title>End-to-end research program: from first principles to long-term semiconductor insight · Semiconductor conference atlas</title>
+<meta name="description" content="This page shows the file reports/end-to-end-research-program-v1.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Semiconductor conference atlas">
+<meta property="og:title" content="End-to-end research program: from first principles to long-term semiconductor insight · Semiconductor conference atlas">
+<meta property="og:description" content="This page shows the file reports/end-to-end-research-program-v1.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:url" content="https://mehtama1234.github.io/semiconductor-conferences/notes/reports-end-to-end-research-program-v1.html">
+<meta property="og:image" content="https://mehtama1234.github.io/semiconductor-conferences/presentation/slides/01-cover.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Semiconductor conference atlas: 582 papers from ISCA, DAC and ICCAD, sorted into 10 themes and six directions to watch.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mehtama1234.github.io/semiconductor-conferences/notes/reports-end-to-end-research-program-v1.html">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/boards.css">
+<link rel="stylesheet" href="../kit/course.css">
+<link rel="stylesheet" href="../kit/slides.css">
+<link rel="stylesheet" href="../kit/math/katex.min.css">
+<link rel="stylesheet" href="../kit/site.css">
+<script>try{var t=localStorage.getItem('course-kit-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-kit="boards">
+<a class="ck-skip" href="#main">Skip to the content</a>
+<div class="root">
+<header class="rs-hero"><div class="rs-top"><a class="rs-brand" href="../earlier-index.html"><i>Si</i>Semiconductor conference atlas</a><span class="rs-r"><nav class="ck-nav" aria-label="Main sections of the site"><a href="../earlier-index.html">The big picture</a><a href="../themes.html">Themes</a><a href="../subthemes.html">Subthemes</a><a href="../deep-reads.html">Deep reads</a><a href="../directions.html">What to watch</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></nav><button type="button" class="ck-theme" aria-label="Change colour theme">Theme: auto</button></span></div><div class="rs-hg"><div><p class="eb">Research note</p><h1 class="rs-h1" id="page-title">End-to-end research program: <i>from first principles to long-term semiconductor insight</i></h1><p class="rs-lede">This page shows the file reports/end-to-end-research-program-v1.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.</p></div><ol class="ck-cards" aria-label="The numbers this page turns on"><svg viewBox="0 0 520 380" aria-hidden="true" preserveAspectRatio="none"><path d="M236 78 C 260 84, 260 128, 284 134"/><path d="M398 198 C 378 238, 196 152, 166 182"/></svg><li class="ck-card"><p class="k">1 · Sections</p><b>7 parts</b><span>each heading states its point</span></li><li class="ck-card"><p class="k">2 · Table</p><b>18 rows</b><span>one per case</span></li><li class="ck-card"><p class="k">3 · Reading time</p><b>10 min</b><span>1,942 words at 200 a minute</span></li></ol></div></header>
+<main id="main" class="ck-main" tabindex="-1">
+<nav class="rs-selbar" aria-label="About this page"><span class="rs-sel"><b>You are here</b><a href="../course-map.html">Every page</a> › <a href="../notes.html">Every research note</a></span><span class="rs-crumb">Research note</span></nav><div class="ck-doc"> 
+
+
+<div class="rs-sh"><h2 class="rs-h2">North-star question</h2></div>
+<p>How is the design of computing systems changing as algorithms, models,
+architectures, memories, interconnects, compilers, physical implementation,
+reliability, security, and manufacturing become one coupled optimization
+problem—and which changes are durable enough to matter beyond one paper,
+conference, or product cycle?</p>
+<p>This project is not a paper-counting exercise. It is a mechanism-first research
+program. The unit of analysis is a constrained design decision, supported by a
+paper, a page-level explanation, and the conditions under which the decision
+works or fails.</p>
+<div class="rs-sh"><h2 class="rs-h2">What the finished product must let a reader do</h2></div>
+<p>A technically engaged reader should be able to:</p>
+<ol>
+<li>Start with a first-principles concept such as computation, movement,
+   information, uncertainty, physical feasibility, or failure cost.</li>
+<li>Follow that concept into a field-level theme and then into subthemes and
+   concrete mechanisms.</li>
+<li>Read an explanatory page that says what problem is being solved, what is
+   actually changed, why it should work, and what it costs.</li>
+<li>Open the exact paper record and source passage behind each material claim.</li>
+<li>Compare how ISCA, DAC, and ICCAD attack related constraints at different
+   layers of the stack.</li>
+<li>Separate a recurring capability from a measured temporal trend, and a
+   promising hypothesis from an established result.</li>
+<li>See what evidence would falsify or strengthen each long-term insight.</li>
+</ol>
+<p>The deliverable is therefore a connected research atlas, not a flat literature
+list.</p>
+<div class="rs-sh"><h2 class="rs-h2">First-principles model of the field</h2></div>
+<p>Every paper should be explainable as a transformation of a constrained system.
+The common schema is:</p>
+<pre><code class="language-text">workload / objective
+        ↓
+representation and algorithm
+        ↓
+mapping and execution
+        ↓
+data movement and coordination
+        ↓
+physical realization
+        ↓
+observed result under limits, uncertainty, and failure modes
+</code></pre>
+<p>The core questions are:</p>
+<table>
+<thead>
+<tr>
+<th>First-principles object</th>
+<th>Question to ask of every paper</th>
+<th>Typical evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Objective</td>
+<td>What is being optimized or protected?</td>
+<td>latency<span class="ck-gloss"> (the wait for one result)</span>, energy, area, yield, accuracy, security, cost</td>
+</tr>
+<tr>
+<td>Workload</td>
+<td>What real or synthetic demand creates the pressure?</td>
+<td>model, trace, graph, benchmark, traffic, design suite</td>
+</tr>
+<tr>
+<td>Representation</td>
+<td>What structure is exposed, compressed, predicted, or searched?</td>
+<td>tensors, graphs, RTL<span class="ck-gloss"> (register-transfer level: hardware written as code, before it becomes gates)</span>, layouts, memory regions, faults</td>
+</tr>
+<tr>
+<td>Mechanism</td>
+<td>What new operation changes the feasible design space?</td>
+<td>scheduler, compiler, accelerator<span class="ck-gloss"> (a chip or block built to do one kind of work fast)</span>, surrogate<span class="ck-gloss"> (a fast model that stands in for a slow simulation)</span>, verifier, ECC<span class="ck-gloss"> (error-correcting code: extra bits that find and fix flipped bits)</span></td>
+</tr>
+<tr>
+<td>Constraint</td>
+<td>What cannot be ignored?</td>
+<td>bandwidth<span class="ck-gloss"> (how many bytes a link can move per second)</span>, capacity, timing, thermal, process, threat model</td>
+</tr>
+<tr>
+<td>Boundary</td>
+<td>Where does the method stop being valid?</td>
+<td>scale, precision, drift, baseline<span class="ck-gloss"> (the existing method a new result is compared against)</span>, simulator, fabrication</td>
+</tr>
+<tr>
+<td>Feedback</td>
+<td>What observes the result and updates the next decision?</td>
+<td>profiling, simulation, formal proof, silicon, retraining</td>
+</tr>
+<tr>
+<td>Transfer</td>
+<td>Does the result survive a new workload, platform, or edition?</td>
+<td>held-out tests, cross-platform data, artifact reproduction</td>
+</tr>
+</tbody>
+</table>
+<p>This model is deliberately deeper than an “AI / hardware / EDA<span class="ck-gloss"> (electronic design automation: the software that designs and checks chips)</span>” split. It
+allows a compiler paper, a chiplet<span class="ck-gloss"> (a small die that is combined with others in one package)</span> paper, a security paper, and a placement
+paper to be compared by the constraint they make executable and the feedback
+loop they close.</p>
+<div class="rs-sh"><h2 class="rs-h2">Theme architecture</h2></div>
+<p>The taxonomy is a navigation system, not the conclusion. Each record should
+carry one primary path and any meaningful secondary paths:</p>
+<pre><code class="language-text">first-principles pressure
+  → field theme
+    → subtheme
+      → mechanism / capability
+        → paper evidence
+          → condition-aware result
+            → cross-conference relation
+              → long-term insight or unresolved question
+</code></pre>
+<p>The current ten-theme map is the working spine:</p>
+<table>
+<thead>
+<tr>
+<th>Theme</th>
+<th>What it explains</th>
+<th>Page-backed entry points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI-assisted EDA</td>
+<td>learned search, generation, and tool-grounded design loops</td>
+<td><a href="dac-pages-ai-eda-and-accelerator-evidence-batch.html">DAC AI/EDA and accelerator evidence</a>; <a href="iccad-pages-ai-and-security-evidence-batch.html">ICCAD AI and security evidence</a></td>
+</tr>
+<tr>
+<td>Architecture and accelerators</td>
+<td>specialized execution and algorithm–hardware co-design</td>
+<td><a href="dac-pages-topical-capability-map-2026.html">DAC topical capability map</a>; <a href="isca-pages-codo-dataflow-compiler.html">ISCA CODO</a></td>
+</tr>
+<tr>
+<td>Memory, interconnect, and storage</td>
+<td>movement, locality, capacity, contention, and placement as computation</td>
+<td><a href="dac-pages-data-movement-memory-and-integration.html">DAC data movement and integration</a>; <a href="isca-pages-llm-memory-and-wafer-scale-v0.html">ISCA LLM memory and wafer-scale</a></td>
+</tr>
+<tr>
+<td>Chiplets, 3D, and packaging</td>
+<td>partitioning, thermal coupling, package boundaries, and integration</td>
+<td><a href="dac-pages-data-movement-memory-and-integration.html">DAC data movement and integration</a>; <a href="iccad-pages-topical-capability-map-2025-fallback.html">ICCAD topical capability map</a></td>
+</tr>
+<tr>
+<td>Physical design and manufacturing</td>
+<td>timing, placement, process variation, power delivery, and signoff</td>
+<td><a href="iccad-pages-topical-capability-map-2025-fallback.html">ICCAD topical capability map</a></td>
+</tr>
+<tr>
+<td>Power, reliability, and security</td>
+<td>energy, faults, attacks, protection, and recovery as design constraints</td>
+<td><a href="dac-pages-reliability-security-and-verification.html">DAC reliability, security, and verification</a>; <a href="isca-pages-memory-ecc-pim-reliability.html">ISCA memory ECC/PIM reliability</a></td>
+</tr>
+<tr>
+<td>Verification and validation</td>
+<td>proving, testing, emulating, and measuring correctness</td>
+<td><a href="iccad-pages-ai-and-security-evidence-batch.html">ICCAD AI and security evidence</a>; <a href="dac-pages-reliability-security-and-verification.html">DAC reliability, security, and verification</a></td>
+</tr>
+<tr>
+<td>Design methodology and tooling</td>
+<td>compilers, synthesis, search, benchmarks, and reproducibility</td>
+<td><a href="isca-pages-codo-dataflow-compiler.html">ISCA CODO</a>; <a href="dac-pages-ai-eda-and-accelerator-evidence-batch.html">DAC AI/EDA and accelerator evidence</a></td>
+</tr>
+<tr>
+<td>Systems, applications, and workloads</td>
+<td>datacenter, edge, scientific, robotics, and domain-specific pressure</td>
+<td><a href="dac-pages-topical-capability-map-2026.html">DAC topical capability map</a>; <a href="isca-pages-primary-evidence-llm-systems.html">ISCA primary evidence pages</a></td>
+</tr>
+<tr>
+<td>Analog, mixed-signal, and emerging devices</td>
+<td>non-von-Neumann, analog, photonic, quantum, and emerging-memory tradeoffs</td>
+<td><a href="dac-pages-evidence-batch-3.html">DAC evidence batch 3</a>; <a href="iccad-pages-topical-capability-map-2025-fallback.html">ICCAD topical capability map</a></td>
+</tr>
+</tbody>
+</table>
+<h3>Required depth inside each theme</h3>
+<p>Every theme page should answer the same six questions:</p>
+<ol>
+<li>What system pressure creates this theme?</li>
+<li>What subthemes represent genuinely different mechanisms?</li>
+<li>Which papers are representative, contradictory, or boundary cases?</li>
+<li>What conditions make the reported result meaningful?</li>
+<li>What does another conference add, remove, or assume differently?</li>
+<li>What observation would show that the theme is not durable?</li>
+</ol>
+<p>Subthemes must remain mechanism-specific. For example, “data movement” is too
+wide by itself; its useful subthemes include near-memory execution, tiering,
+expert placement, KV-cache management, CXL<span class="ck-gloss"> (Compute Express Link: a standard link that lets chips share memory)</span> coordination, and PIM<span class="ck-gloss"> (processing in memory: logic placed inside the memory chip)</span> scheduling.
+Likewise “AI for EDA” must distinguish search, generation, tool feedback,
+formal verification, and benchmark/evaluator design.</p>
+<div class="rs-sh"><h2 class="rs-h2">The long-term insight program</h2></div>
+<p>The six canonical direction pages now provide the durable navigation layer:
+<a href="../directions/01-constraints-become-executable.html">constraints become executable</a>,
+<a href="../directions/02-data-movement-as-contract.html">data movement as contract</a>,
+<a href="../directions/03-closed-loop-design.html">closed-loop design</a>,
+<a href="../directions/04-reliability-security-upstream.html">reliability and security upstream</a>,
+<a href="../directions/05-physical-reality-in-the-loop.html">physical reality in the loop</a>, and
+<a href="../directions/06-evaluation-as-research.html">evaluation as research</a>. The sections
+below preserve the conceptual synthesis; those pages carry the repeatable
+evidence-and-falsification template.</p>
+<p>The machine-readable <a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/data/long-term-direction-atlas-v1.json">direction atlas</a>
+and <a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/data/direction-condition-register-v1.json">condition register</a> make the
+paper-to-direction links and missing workload, hardware/process, baseline,
+metric, limit, and locator fields explicit. The condition register is the
+active queue for the next evidence-extraction batches.</p>
+<p>The <a href="reports-cross-conference-direction-atlas-v1.html">cross-conference direction atlas</a>
+records whether an ISCA/DAC/ICCAD relationship is complementary layering, a
+shared pressure at different layers, a methodological bridge, or a measurement
+contract. It keeps venue roles and evidence asymmetry explicit.</p>
+<p>The <a href="../guide/longitudinal-protocol-v1.html">longitudinal protocol</a> defines the claim ladder
+and promotion gates for future editions. It prevents a capability snapshot from
+being silently promoted into a trend or performance conclusion.</p>
+<p>The current corpus supports the following durable research hypotheses. They are
+not declared trends; each is a claim to pursue through additional pages,
+matched evidence, counterexamples, and time-separated coding.</p>
+<h3>1. Constraints are becoming executable</h3>
+<p>Design constraints that used to appear as late-stage checks—timing, thermal
+headroom, memory traffic, fault models, security invariants, or fabrication
+rules—are increasingly being placed inside search, mapping, scheduling,
+generation, or training loops.</p>
+<p>Evidence path: <a href="dac-pages-ai-eda-and-accelerator-evidence-batch.html">DAC AI/EDA</a>,
+<a href="iccad-pages-ai-and-security-evidence-batch.html">ICCAD AI/security</a>,
+<a href="isca-pages-codo-dataflow-compiler.html">ISCA CODO</a>.</p>
+<p>Long-term test: do these feedback loops improve held-out designs and real
+execution, or do they optimize proxies and narrow benchmarks?</p>
+<h3>2. Data movement is becoming an algorithmic contract</h3>
+<p>Placement, locality, migration, topology, contention, and memory capacity are
+increasingly treated as part of the algorithm rather than implementation detail.</p>
+<p>Evidence path: <a href="dac-pages-data-movement-memory-and-integration.html">DAC data movement</a>,
+<a href="isca-pages-llm-memory-and-wafer-scale-v0.html">ISCA LLM memory</a>.</p>
+<p>Long-term test: do movement-aware methods retain quality and end-to-end benefit
+when workload, recall/accuracy target, capacity, and bandwidth are matched?</p>
+<h3>3. The useful unit of innovation is the closed loop</h3>
+<p>The strongest recurring pattern is not “more AI” or “more hardware,” but a loop
+that observes a system, changes a design decision, evaluates the consequence,
+and feeds that result back into the next decision.</p>
+<p>Evidence path: <a href="dac-pages-topical-capability-map-2026.html">DAC topical map</a>,
+<a href="iccad-pages-topical-capability-map-2025-fallback.html">ICCAD topical map</a>,
+<a href="dac-pages-reliability-security-and-verification.html">DAC verification/security</a>.</p>
+<p>Long-term test: which loops remain stable under distribution shift, tool-version
+changes, process variation, faults, attacks, and cost limits?</p>
+<h3>4. Reliability and security are moving upstream</h3>
+<p>Fault tolerance, side-channel<span class="ck-gloss"> (a leak of secrets through power use, timing or other physical signs)</span> exposure, memory safety, error correction, and
+security validation increasingly shape architecture and mapping choices before
+implementation rather than appearing only as post-design checks.</p>
+<p>Evidence path: <a href="dac-pages-reliability-security-and-verification.html">DAC reliability/security</a>,
+<a href="isca-pages-memory-ecc-pim-reliability.html">ISCA memory reliability</a>.</p>
+<p>Long-term test: are protection mechanisms evaluated against realistic failure
+costs and adversaries, or only against local proxy metrics?</p>
+<h3>5. Physical reality is re-entering abstraction layers</h3>
+<p>Thermal behavior, process variation, package boundaries, power delivery, and
+device non-idealities are becoming inputs to system, compiler, architecture,
+and search decisions.</p>
+<p>Evidence path: <a href="iccad-pages-topical-capability-map-2025-fallback.html">ICCAD topical map</a>,
+<a href="dac-pages-evidence-batch-3.html">DAC evidence batch 3</a>.</p>
+<p>Long-term test: do physics-aware surrogates transfer to signoff and silicon,
+and what error budget is acceptable for each design decision?</p>
+<h3>6. Evaluation infrastructure is itself a research frontier</h3>
+<p>Benchmarks, artifacts, formal gates, trace capture, and reproducibility systems
+increasingly determine whether a claimed capability can be trusted or compared.</p>
+<p>Evidence path: <a href="dac-pages-ai-eda-and-accelerator-evidence-batch.html">DAC AI/EDA</a>,
+<a href="iccad-pages-ai-and-security-evidence-batch.html">ICCAD AI/security</a>, and the
+project’s <a href="reports-adversarial-judge-protocol-v1.html">review protocol</a>.</p>
+<p>Long-term test: can an independent group reproduce the decision boundary,
+conditions, and failure cases—not merely the headline score?</p>
+<div class="rs-sh"><h2 class="rs-h2">How to pursue the program</h2></div>
+<h3>Phase A — Build the conceptual atlas</h3>
+<ul>
+<li>Keep the first-principles model and taxonomy stable enough for comparison.</li>
+<li>Create one canonical page per theme, then one page per high-value subtheme.</li>
+<li>Give every page a paper table with evidence tier, mechanism, conditions,
+  limits, and cross-conference role.</li>
+<li>Link each synthesis sentence to a page and each page claim to a record or
+  source locator.</li>
+</ul>
+<h3>Phase B — Deepen representative mechanisms</h3>
+<ul>
+<li>Prioritize the 37 synthesis anchors and the records that could falsify them.</li>
+<li>Extract workload/model, hardware/process, baseline, metric, budget, and
+  tradeoff conditions from primary papers or artifacts.</li>
+<li>Keep description-only, preprint, company, artifact-only, and full-paper
+  evidence visibly separate.</li>
+<li>Produce a bounded mechanism page before making a long-term statement.</li>
+</ul>
+<h3>Phase C — Compare across conferences</h3>
+<p>Use conferences as different observation points in the same system:</p>
+<ul>
+<li>ISCA emphasizes architecture, execution, memory, and systems behavior.</li>
+<li>DAC emphasizes design automation, optimization, verification, and emerging
+  design flows.</li>
+<li>ICCAD connects algorithms and tools to physical design, devices, process,
+  and implementation constraints.</li>
+</ul>
+<p>For every proposed connection, state whether it is a shared mechanism, a shared
+pressure, a complementary layer, or merely similar vocabulary.</p>
+<h3>Phase D — Establish long-term evidence</h3>
+<ul>
+<li>Define matched populations and evidence tiers before comparing editions.</li>
+<li>Track missingness instead of interpreting absent papers as negative evidence.</li>
+<li>Add counterexamples and negative results deliberately.</li>
+<li>Revisit each insight with new editions and record whether it strengthens,
+  weakens, splits, or is abandoned.</li>
+<li>Obtain independent review for records supporting accepted synthesis claims.</li>
+</ul>
+<h3>Phase E — Publish the living research package</h3>
+<p>The package should contain:</p>
+<ul>
+<li>a first-principles conceptual primer;</li>
+<li>theme and subtheme pages;</li>
+<li>paper-level evidence pages;</li>
+<li>cross-conference mechanism maps;</li>
+<li>long-term insight and challenge pages;</li>
+<li>temporal comparison reports;</li>
+<li>review and provenance ledgers;</li>
+<li>reproducible build and validation commands;</li>
+<li>an explicit “what we do not know” register.</li>
+</ul>
+<div class="rs-sh"><h2 class="rs-h2">Current pursuit queue</h2></div>
+<p>The immediate work is not to add more unstructured paper summaries. It is to
+turn the strongest existing evidence into linked, condition-aware explanations:</p>
+<ol>
+<li>Convert the six long-term hypotheses above into canonical direction pages
+   with supporting, opposing, and missing evidence sections.</li>
+<li>Create subtheme pages for tool-grounded design, movement-aware systems,
+   reliability/security loops, physical-aware optimization, and evaluation
+   infrastructure.</li>
+<li>Use the <a href="reports-direction-condition-register-v1.html">condition register</a> to attach
+   the 37 synthesis anchors to those pages, then add at least one
+   counterexample or boundary case per direction.</li>
+<li>Finish primary condition extraction for the anchor records.</li>
+<li>Run independent review and record verdicts separately from deterministic
+   validation.</li>
+<li>Only then make edition-level claims about persistence, acceleration, or
+   decline.</li>
+</ol>
+<p>The project is successful when it can explain not only what papers appeared,
+but what constraints the field is learning to represent, which feedback loops
+are becoming central, where the abstractions break, and what evidence would
+change the story.</p><p class="mut">Written as <a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/reports/end-to-end-research-program-v1.md">reports/end-to-end-research-program-v1.md</a> in the course repository.</p>
+
+
+</div>
+</main>
+<footer class="rs-close"><p class="eb">This page, in one line</p><p class="rs-h2" style="max-width:26em">This page shows the file reports/end-to-end-research-program-v1.md from the repository, laid out for reading.</p><div class="ck-next"><a href="reports-editorial-audit-v1.html"><span class="rs-k" style="color:var(--peach)">Previous</span><b>Audit of the research articles and browser reading experience</b></a><a class="r" href="reports-evidence-gap-register-v1.html"><span class="rs-k" style="color:var(--peach)">Next</span><b>End-to-end evidence-gap register — 2026-09-07</b></a></div><div class="rs-btns"><a class="ck-btn pri" href="../notes.html">Back to Every research note</a></div><p class="rs-src">Built from 582 paper records coded from ISCA 2026, DAC 2026 and ICCAD 2025 (ICCAD 2026 papers were not yet public). Most records come from official program descriptions; see “How deep the reading went”. The papers belong to their authors.</p><p class="ck-footlinks"><a href="https://github.com/mehtama1234/semiconductor-conferences">Source on GitHub</a><a href="../earlier-index.html">The big picture</a><a href="../course-map.html">Every page</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></p></footer>
+</div>
+<script src="../kit/charts.js"></script>
+<script src="../kit/course.js"></script>
+<script src="../kit/site.js"></script>
+</body>
+</html>

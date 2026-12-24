@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3a2e26">
+<title>Synthesis mapping reconciliation — 2026-09-06 · Semiconductor conference atlas</title>
+<meta name="description" content="This page shows the file reports/synthesis-mapping-review-2026-09-06.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Semiconductor conference atlas">
+<meta property="og:title" content="Synthesis mapping reconciliation — 2026-09-06 · Semiconductor conference atlas">
+<meta property="og:description" content="This page shows the file reports/synthesis-mapping-review-2026-09-06.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:url" content="https://mehtama1234.github.io/semiconductor-conferences/notes/reports-synthesis-mapping-review-2026-09-06.html">
+<meta property="og:image" content="https://mehtama1234.github.io/semiconductor-conferences/presentation/slides/01-cover.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Semiconductor conference atlas: 582 papers from ISCA, DAC and ICCAD, sorted into 10 themes and six directions to watch.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mehtama1234.github.io/semiconductor-conferences/notes/reports-synthesis-mapping-review-2026-09-06.html">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/boards.css">
+<link rel="stylesheet" href="../kit/course.css">
+<link rel="stylesheet" href="../kit/slides.css">
+<link rel="stylesheet" href="../kit/math/katex.min.css">
+<link rel="stylesheet" href="../kit/site.css">
+<script>try{var t=localStorage.getItem('course-kit-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-kit="boards">
+<a class="ck-skip" href="#main">Skip to the content</a>
+<div class="root">
+<header class="rs-hero"><div class="rs-top"><a class="rs-brand" href="../earlier-index.html"><i>Si</i>Semiconductor conference atlas</a><span class="rs-r"><nav class="ck-nav" aria-label="Main sections of the site"><a href="../earlier-index.html">The big picture</a><a href="../themes.html">Themes</a><a href="../subthemes.html">Subthemes</a><a href="../deep-reads.html">Deep reads</a><a href="../directions.html">What to watch</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></nav><button type="button" class="ck-theme" aria-label="Change colour theme">Theme: auto</button></span></div><div class="rs-hg"><div><p class="eb">Research note</p><h1 class="rs-h1" id="page-title">Synthesis mapping reconciliation — 2026-09-06</h1><p class="rs-lede">This page shows the file reports/synthesis-mapping-review-2026-09-06.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.</p></div><ol class="ck-cards" aria-label="The numbers this page turns on"><svg viewBox="0 0 520 380" aria-hidden="true" preserveAspectRatio="none"><path d="M236 78 C 260 84, 260 128, 284 134"/></svg><li class="ck-card"><p class="k">1 · Table</p><b>4 rows</b><span>one per case</span></li><li class="ck-card"><p class="k">2 · Reading time</p><b>1 min</b><span>277 words at 200 a minute</span></li></ol></div></header>
+<main id="main" class="ck-main" tabindex="-1">
+<nav class="rs-selbar" aria-label="About this page"><span class="rs-sel"><b>You are here</b><a href="../course-map.html">Every page</a> › <a href="../notes.html">Every research note</a></span><span class="rs-crumb">Research note</span></nav><div class="ck-doc"> 
+
+
+<p>Status: researcher reconciliation, not independent adjudication.</p>
+<p>The prior reference checks established that IDs existed, but did not establish
+that the referenced mechanism supported the associated prose. This pass compares
+the affected records' methods with the specific subskills named in the synthesis.</p>
+<table>
+<thead>
+<tr>
+<th>Direction</th>
+<th>Prior problem</th>
+<th>Correction and scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tool-grounded AI design</td>
+<td>DAC research031 is exact quantum synthesis; its record has no LLM<span class="ck-gloss"> (large language model: an AI model that reads and writes text)</span> design mechanism</td>
+<td>Replace with research1110 (LLM/HLS<span class="ck-gloss"> (high-level synthesis: turning ordinary program code into hardware)</span> implementation), research865 (LLM HLS exploration), and research535 (evaluated technology-map code evolution)</td>
+</tr>
+<tr>
+<td>Reliability/security</td>
+<td>ICCAD 1080 is RSizing; it does not support the stated telemetry attack example</td>
+<td>Use ICCAD 1000, Energon, for the confidentiality attack; retain RSizing under variation-aware search</td>
+</tr>
+<tr>
+<td>Physical integration</td>
+<td>ICCAD 1000 is Energon, not the chiplet<span class="ck-gloss"> (a small die that is combined with others in one package)</span> design case described in the prose</td>
+<td>Use ICCAD 1207, MAHL, for chiplet design-flow integration, with manufacturing readiness unproven</td>
+</tr>
+<tr>
+<td>Search/modeling</td>
+<td>Exact quantum synthesis and multi-fidelity exploration were named without their direct references</td>
+<td>Add research031 for exact quantum resource optimization and research1186 (XSearch) for multi-fidelity exploration</td>
+</tr>
+</tbody>
+</table>
+<p>Affected references now carry a mapping rationale and an explicit non-independent
+review label. This does not certify all other references or numerical claims.</p><p>The combined search direction contains distinct methods: an exact T library is
+not itself evidence of learned search, physics awareness, or multi-fidelity
+evaluation. Subskill-level interpretation must preserve these distinctions.</p>
+<p>The packets and work queue are regenerated from the revised map. Independent
+review remains required; neither the reference count nor a successful ID join
+is a measure of scientific support.</p><p class="mut">Written as <a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/reports/synthesis-mapping-review-2026-09-06.md">reports/synthesis-mapping-review-2026-09-06.md</a> in the course repository.</p>
+
+
+</div>
+</main>
+<footer class="rs-close"><p class="eb">This page, in one line</p><p class="rs-h2" style="max-width:26em">This page shows the file reports/synthesis-mapping-review-2026-09-06.md from the repository, laid out for reading.</p><div class="ck-next"><a href="reports-supplementary-assessment-index-v1.html"><span class="rs-k" style="color:var(--peach)">Previous</span><b>Supplementary assessment index — v1</b></a><a class="r" href="reports-taxonomy-coding-guide-v1.html"><span class="rs-k" style="color:var(--peach)">Next</span><b>Evidence-derived taxonomy and coding guide v1</b></a></div><div class="rs-btns"><a class="ck-btn pri" href="../notes.html">Back to Every research note</a></div><p class="rs-src">Built from 582 paper records coded from ISCA 2026, DAC 2026 and ICCAD 2025 (ICCAD 2026 papers were not yet public). Most records come from official program descriptions; see “How deep the reading went”. The papers belong to their authors.</p><p class="ck-footlinks"><a href="https://github.com/mehtama1234/semiconductor-conferences">Source on GitHub</a><a href="../earlier-index.html">The big picture</a><a href="../course-map.html">Every page</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></p></footer>
+</div>
+<script src="../kit/charts.js"></script>
+<script src="../kit/course.js"></script>
+<script src="../kit/site.js"></script>
+</body>
+</html>

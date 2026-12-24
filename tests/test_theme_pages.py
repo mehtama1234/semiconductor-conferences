@@ -1709,7 +1709,7 @@ def test_paper_evidence_links_to_authored_explanation_without_duplicate_summary(
     build(ROOT)
     page = (ROOT / 'reports/observed-subthemes/neuromorphic-quantum-and-non-von-neumann.md').read_text()
     assert '## What the papers are trying to change' not in page
-    assert 'These are evidence records, not substitutes for the explanations above.' in page
+    assert 'These are evidence records. They do not replace the explanations above.' in page
     for paper_id in ('iccad-2025-130', 'dac-2026-research1718', 'dac-2026-research1036', 'dac-2026-research2805', 'dac-2026-research2293', 'dac-2026-research1268', 'dac-2026-research1016', 'iccad-2025-1094'):
         assert page.count(f'<span id="explanation-{paper_id}"></span>') == 1
         assert page.count(f'<span id="paper-{paper_id}"></span>') == 1
@@ -11134,11 +11134,11 @@ def test_observed_subtheme_coverage_language_matches_record_count() -> None:
         assert count > 0, page.name
         if count == 1:
             assert 'This subject has 1 record in the selected sample.' in content
-            assert 'This subject is represented by one paper' in content
+            assert 'This subject has one paper. One paper supports a case study.' in content
         else:
             assert f'This subject has {count} records in the selected sample.' in content
-            assert 'Multiple papers in this selected sample permit comparison' in content
-            assert 'This subject is represented by one paper' not in content
+            assert 'Several papers in this selected sample let their mechanisms be compared' in content
+            assert 'This subject has one paper. One paper supports a case study.' not in content
 
 
 def test_theme_pages_cover_the_coded_theme_sample() -> None:
@@ -11160,7 +11160,7 @@ def test_theme_pages_keep_source_and_uncertainty_boundaries() -> None:
         assert "Problem:" in text
         assert "Mechanism / artifact:" in text
         assert "source URL" in text
-        assert "Missing fields are evidence gaps" in text
+        assert "An empty field is a gap in the evidence" in text
 
 
 def test_authored_subtheme_sections_survive_generation_with_paper_anchors() -> None:

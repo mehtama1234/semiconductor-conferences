@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3a2e26">
+<title>ISCA 2026 topical analysis: memory, ECC, and PIM reliability · Semiconductor conference atlas</title>
+<meta name="description" content="This page shows the file isca/pages/memory-ecc-pim-reliability.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Semiconductor conference atlas">
+<meta property="og:title" content="ISCA 2026 topical analysis: memory, ECC, and PIM reliability · Semiconductor conference atlas">
+<meta property="og:description" content="This page shows the file isca/pages/memory-ecc-pim-reliability.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:url" content="https://mehtama1234.github.io/semiconductor-conferences/notes/isca-pages-memory-ecc-pim-reliability.html">
+<meta property="og:image" content="https://mehtama1234.github.io/semiconductor-conferences/presentation/slides/01-cover.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Semiconductor conference atlas: 582 papers from ISCA, DAC and ICCAD, sorted into 10 themes and six directions to watch.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mehtama1234.github.io/semiconductor-conferences/notes/isca-pages-memory-ecc-pim-reliability.html">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/boards.css">
+<link rel="stylesheet" href="../kit/course.css">
+<link rel="stylesheet" href="../kit/slides.css">
+<link rel="stylesheet" href="../kit/math/katex.min.css">
+<link rel="stylesheet" href="../kit/site.css">
+<script>try{var t=localStorage.getItem('course-kit-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-kit="boards">
+<a class="ck-skip" href="#main">Skip to the content</a>
+<div class="root">
+<header class="rs-hero"><div class="rs-top"><a class="rs-brand" href="../earlier-index.html"><i>Si</i>Semiconductor conference atlas</a><span class="rs-r"><nav class="ck-nav" aria-label="Main sections of the site"><a href="../earlier-index.html">The big picture</a><a href="../themes.html">Themes</a><a href="../subthemes.html">Subthemes</a><a href="../deep-reads.html">Deep reads</a><a href="../directions.html">What to watch</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></nav><button type="button" class="ck-theme" aria-label="Change colour theme">Theme: auto</button></span></div><div class="rs-hg"><div><p class="eb">Research note</p><h1 class="rs-h1" id="page-title">ISCA 2026 topical analysis: <i>memory, ECC, and PIM reliability</i></h1><p class="rs-lede">This page shows the file isca/pages/memory-ecc-pim-reliability.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.</p></div><ol class="ck-cards" aria-label="The numbers this page turns on"><svg viewBox="0 0 520 380" aria-hidden="true" preserveAspectRatio="none"><path d="M236 78 C 260 84, 260 128, 284 134"/><path d="M398 198 C 378 238, 196 152, 166 182"/></svg><li class="ck-card"><p class="k">1 · Sections</p><b>7 parts</b><span>each heading states its point</span></li><li class="ck-card"><p class="k">2 · Table</p><b>5 rows</b><span>one per case</span></li><li class="ck-card"><p class="k">3 · Reading time</p><b>5 min</b><span>956 words at 200 a minute</span></li></ol></div></header>
+<main id="main" class="ck-main" tabindex="-1">
+<nav class="rs-selbar" aria-label="About this page"><span class="rs-sel"><b>You are here</b><a href="../course-map.html">Every page</a> › <a href="../notes.html">Every research note</a></span><span class="rs-crumb">Research note</span></nav><div class="ck-doc"> 
+
+
+<p>This page synthesizes a selected ISCA 2026 cluster around processing-in-memory,
+high-bandwidth memory, and error protection. It is a mechanism map, not a count of
+how common each direction is in the full program.</p><p>The evidence is asymmetric:
+Cerberus, COSM, and PuDGhost are supported by author preprints; the ECC-enabled
+PIM<span class="ck-gloss"> (processing in memory: logic placed inside the memory chip)</span> paper is supported by an institutional publication abstract; HBM-CASO remains
+a secondary indexed discovery record pending primary verification.</p>
+<div class="rs-sh"><h2 class="rs-h2">The cluster is four different technical problems</h2></div>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Mechanism</th>
+<th>Detailed subskill</th>
+<th>Evidence status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU<span class="ck-gloss"> (the general-purpose processor that runs ordinary programs)</span> and PIM interfere in shared memory</td>
+<td>Idle-window admission and low-interference control</td>
+<td>Cooperative scheduling under bank and bus contention</td>
+<td>Primary preprint: COSM</td>
+</tr>
+<tr>
+<td>ECC<span class="ck-gloss"> (error-correcting code: extra bits that find and fix flipped bits)</span> layers duplicate or interfere</td>
+<td>Encode once, decode many, ordered recovery</td>
+<td>Cross-layer ECC resource and correction-budget coordination</td>
+<td>Primary preprint: Cerberus</td>
+</tr>
+<tr>
+<td>PuD results depend on unintended data</td>
+<td>Column screening and compute-row layout</td>
+<td>Physical interference characterization and layout-aware mitigation</td>
+<td>Primary preprint: PuDGhost</td>
+</tr>
+<tr>
+<td>PIM protection can serialize execution</td>
+<td>Rank-level ECC, Codeword Flip, bank pipelining</td>
+<td>ECC-aware correction scheduling inside bank-PIM</td>
+<td>Institutional abstract: ECC-enabled PIM</td>
+</tr>
+<tr>
+<td>HBM<span class="ck-gloss"> (high-bandwidth memory: memory dies stacked beside the processor)</span> system and on-die ECC are mismatched</td>
+<td>Stronger on-die codeword and delayed batch verification</td>
+<td>Coordinating processor-visible and memory-internal protection</td>
+<td>Secondary index only: HBM-CASO</td>
+</tr>
+</tbody>
+</table>
+<p>These are related because they all reject a clean separation between “memory
+hardware” and “system policy.” They should not be collapsed into one claim about
+PIM adoption: their objectives differ between throughput<span class="ck-gloss"> (how much work is finished per second)</span>, fault containment,
+silent-data-corruption risk, correction overhead, and protection-code flexibility.</p>
+<div class="rs-sh"><h2 class="rs-h2">1. Runtime contention: COSM</h2></div>
+<p>COSM treats CPU/PIM concurrency as a scheduling problem. PIM is useful only when
+its commands do not create enough bank conflict or bus congestion to damage CPU
+service.</p><p>The reported solution combines a low-interference PIM control interface
+with an idleness-aware scheduler that inserts PIM work into windows in the CPU
+access sequence. Its preprint reports up to 2.8x PIM throughput with less than
+2.0% CPU performance loss across concurrent LLM<span class="ck-gloss"> (large language model: an AI model that reads and writes text)</span>, mobile-application, and compute
+kernels.</p>
+<p>The subskill is not merely issuing PIM commands. It is estimating and exploiting
+slack<span class="ck-gloss"> (time to spare before a signal would arrive too late)</span> in a live memory-access schedule while preserving the latency<span class="ck-gloss"> (the wait for one result)</span> contract of a
+general-purpose CPU.</p><p>Open questions include the exact DRAM<span class="ck-gloss"> (the main memory chips, large but slower to reach)</span>/PIM platform, energy
+cost, scheduler overhead, and behavior under different CPU traffic distributions. See <a href="isca-pages-primary-evidence-batch-2026-2.html">the detailed COSM batch page</a>.</p>
+<div class="rs-sh"><h2 class="rs-h2">2. Protection coordination: Cerberus</h2></div>
+<p>Cerberus addresses the three-layer protection stack of on-die ECC, link ECC, and
+system ECC. Its Encode-Once, Decode-Many organization reuses controller encoding
+for link-level detection/retry, device repair, and end-to-end recovery. Decoder
+ordering, complementary parity/syndrome structures, and a correction budget are
+used to avoid miscorrection amplification.</p>
+<p>The subskill is cross-layer recovery orchestration: protection layers are
+designed as a coordinated pipeline rather than independent codes whose
+redundancy and correction decisions happen to interact. The current preprint
+evidence supports the mechanism and fault context, but not a complete quantitative
+comparison of area, latency, energy, or every HBM configuration.</p><p>See <a href="isca-pages-primary-evidence-batch-2026-2.html">the detailed
+Cerberus section</a>.</p>
+<div class="rs-sh"><h2 class="rs-h2">3. Physical interference: PuDGhost</h2></div>
+<p>PuDGhost tests whether a PuD column really sees only its intended operands. On 96
+real DDR4 chips from 12 modules, the study reports output effects of up to 10%
+from adjacent non-activated rows and up to 48% from concurrently computing
+columns for random inputs.</p><p>It evaluates robust column screening and row layouts
+that insert dedicated rows between compute rows.</p>
+<p>The subskill is empirical physical-to-architectural validation. It turns an
+abstract reliability assumption into a measurable dependency on neighboring data,
+column concurrency, row placement, and chip organization.</p><p>The result is not a
+generic “PIM is unreliable” claim: it identifies concrete interference channels
+and candidate mitigations. Transfer to other DRAM generations, voltage/temperature
+conditions, and the full cost of screening/layout changes remains unverified.</p><p>See
+<a href="isca-pages-primary-evidence-batch-2026-4.html">the detailed PuDGhost page</a>.</p>
+<div class="rs-sh"><h2 class="rs-h2">4. Correction scheduling: <i>ECC-enabled bank-PIM</i></h2></div>
+<p>The ECC-enabled PIM record describes a reliable bank-PIM design for variable-
+retention-time scaling errors and multi-bit faults. It combines rank-level ECC,
+Codeword Flip masking for weak cells, and odd-even bank pipelining.</p><p>The
+institutional abstract reports 90% PIM-unit utilization, up to 400x lower
+five-year silent-data-corruption likelihood than traditional bank-PIM, and
+potential 4x performance over rankPIM in selected microbenchmarks.</p>
+<p>The subskill is keeping correction from becoming a serialized afterthought. ECC
+work, bank scheduling, and PIM utilization are co-designed.</p><p>Because the current
+source is an institutional abstract, the exact fault model, correction latency,
+area/energy overhead, and LLM evaluation must not be inferred from the headline
+claims. See <a href="isca-pages-primary-evidence-batch-2026-5.html">the detailed ECC-enabled PIM page</a>.</p>
+<div class="rs-sh"><h2 class="rs-h2">5. Pending question: HBM-CASO</h2></div>
+<p>The indexed HBM-CASO summary describes coordination between system-level and
+on-die ECC, including a stronger on-die codeword and delayed verification over a
+batch of writes. This is a plausible bridge between Cerberus-style cross-layer
+protection and concrete HBM implementation constraints, but the project has not
+recovered an authorized primary abstract or full paper.</p><p>It remains in the
+<a href="isca-pages-indexed-evidence-queue.html">indexed-evidence queue</a> and contributes no
+adjudicated record or quantitative trend conclusion.</p>
+<div class="rs-sh"><h2 class="rs-h2">What this cluster supports—and what it does not</h2></div>
+<p>The selected evidence supports a more precise capability map for future hardware
+systems:</p>
+<ol>
+<li>Schedule near-data computation around interference budgets.</li>
+<li>Coordinate protection codes across memory-stack boundaries.</li>
+<li>Measure physical interference on real memory devices before trusting idealized
+   PIM semantics.</li>
+<li>Pipeline fault correction so reliability does not erase utilization.</li>
+</ol>
+<p>This does not establish that any one ECC scheme, PIM architecture, or HBM mode
+will dominate. It also does not establish program-wide prevalence, product
+adoption, or a market forecast. Those claims require full-corpus adjudication,
+comparable historical editions, and independent adversarial review.</p><p class="mut">Written as <a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/isca/pages/memory-ecc-pim-reliability.md">isca/pages/memory-ecc-pim-reliability.md</a> in the course repository.</p>
+
+
+</div>
+</main>
+<footer class="rs-close"><p class="eb">This page, in one line</p><p class="rs-h2" style="max-width:26em">This page shows the file isca/pages/memory-ecc-pim-reliability.md from the repository, laid out for reading.</p><div class="ck-next"><a href="isca-pages-llm-memory-and-wafer-scale-v0.html"><span class="rs-k" style="color:var(--peach)">Previous</span><b>ISCA 2026: LLM systems, memory locality, and wafer-scale execution</b></a><a class="r" href="isca-pages-primary-evidence-batch-2026-2.html"><span class="rs-k" style="color:var(--peach)">Next</span><b>ISCA 2026 primary evidence batch 2</b></a></div><div class="rs-btns"><a class="ck-btn pri" href="../notes.html">Back to Every research note</a></div><p class="rs-src">Built from 582 paper records coded from ISCA 2026, DAC 2026 and ICCAD 2025 (ICCAD 2026 papers were not yet public). Most records come from official program descriptions; see “How deep the reading went”. The papers belong to their authors.</p><p class="ck-footlinks"><a href="https://github.com/mehtama1234/semiconductor-conferences">Source on GitHub</a><a href="../earlier-index.html">The big picture</a><a href="../course-map.html">Every page</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></p></footer>
+</div>
+<script src="../kit/charts.js"></script>
+<script src="../kit/course.js"></script>
+<script src="../kit/site.js"></script>
+</body>
+</html>

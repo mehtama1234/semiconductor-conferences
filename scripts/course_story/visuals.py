@@ -6,9 +6,9 @@ proof, a placed and routed block with a timing path, an analog crossbar, a desig
 and a package cross-section with stacked dies. Each theme scene marks the part a subtheme or paper works on.
 
 Numbers: every count on a card, chart or drawing is counted at build time from data/taxonomy-expanded-v1.json or
-data/long-term-direction-atlas-v1.json (chip "counted"), or is quoted from the page's own report (chip "from the
-papers"). The few made-up values that drive the interactive charts are listed in ILLUSTRATION, stated with their
-formula in the caption, and carry the chip "illustration". scripts/check_drawings.py re-checks every number."""
+data/long-term-direction-atlas-v1.json, or from the page's own report, and carries the house label "Measured".
+Drawings with no numbers carry "Illustrative". The few made-up values that drive the interactive charts are listed in
+ILLUSTRATION, stated with their formula in the caption, and carry "Assumed". scripts/check_drawings.py re-checks every number."""
 from __future__ import annotations
 
 import html, json, math, re, sys
@@ -47,7 +47,7 @@ def depth(tier):
     return "abs"
 
 
-ILLUSTRATION = {100, 10, 0.2, 0.5, 0.1, 0.05, 1.0, 12, 40, 2}   # chart inputs and the quoted example messages, each labelled   # made-up inputs of the interactive charts, each labelled "illustration"
+ILLUSTRATION = {100, 10, 0.2, 0.5, 0.1, 0.05, 1.0, 12, 40, 2}   # chart inputs and the quoted example messages, each labelled "Assumed"
 
 
 # ------------------------------------------------------------------------------------------- drawing helpers
@@ -987,13 +987,13 @@ def theme_visuals(tid, uid):
              {"label": "Subthemes", "value": str(t["subtheme_count"]), "note": "narrower problems"},
              {"label": "Largest subtheme", "value": f"{subs[0]['record_count']} papers", "note": nice(subs[0]["label"])},
              {"label": "Top conference", "value": conf_line(Counter(t["conference_counts"])).split(" · ")[0], "note": "all: " + conf_line(Counter(t["conference_counts"]))}]
-    panels = [scene_panel(SCENE[tid](uid), "The problem in one drawing", "our drawing",
+    panels = [scene_panel(SCENE[tid](uid), "The problem in one drawing", "Illustrative",
                           "Each numbered part is one place where this theme's papers act. The subtheme pages ring the part they work on.")]
     if tid in THEME_CHART:
         f, title, cap = THEME_CHART[tid]
-        panels.append({"panel": title, "chip": "illustration", "chart": f(), "caption": cap})
+        panels.append({"panel": title, "chip": "Assumed", "chart": f(), "caption": cap})
     items = [(s["label"], s["record_count"]) for s in subs[:12]]
-    panels.append({"panel": f"Papers in each subtheme, largest {len(items)} of {t['subtheme_count']}", "chip": "counted",
+    panels.append({"panel": f"Papers in each subtheme, largest {len(items)} of {t['subtheme_count']}", "chip": "Measured",
                    "chart": bars("Papers per subtheme", f"{subs[0]['label']} has the most, {subs[0]['record_count']}.", items, em=items[0][0]),
                    "caption": f"Counted from data/taxonomy-expanded-v1.json: {t['record_count']} papers in {t['subtheme_count']} subthemes. A count shows where this sample's papers went, not how important a subject is."})
     return {"cards": cards, "panels": panels}
@@ -1015,10 +1015,10 @@ def page_visuals(rel):
                  {"label": "Read from", "value": f"{dd['desc']} of {s['record_count']}", "note": "short program descriptions"},
                  {"label": "Part it changes", "value": f"Part {at + 1}", "note": STATIONS[t['theme_id']][at]},
                  {"label": "Parent theme", "value": f"{t['record_count']} papers", "note": t["label"]}]
-        panels = [scene_panel(SCENE[t["theme_id"]]("s" + uid, at, (a, b)), f"Where these papers act: part {at + 1} of {t['label'].lower()}", "our drawing",
+        panels = [scene_panel(SCENE[t["theme_id"]]("s" + uid, at, (a, b)), f"Where these papers act: part {at + 1} of {t['label'].lower()}", "Illustrative",
                               f"The drawing shows the whole {t['label'].lower()} problem; the rust ring marks part {at + 1}, {STATIONS[t['theme_id']][at].lower()}. The words in the box are ours, from the explanation below.")]
         items = [(lab, n) for lab, n in (("Program description", dd["desc"]), ("Abstract or report", dd["abs"]), ("Full paper or preprint", dd["full"])) if n]
-        panels.append({"panel": f"What the {s['record_count']} paper records were read from", "chip": "counted",
+        panels.append({"panel": f"What the {s['record_count']} paper records were read from", "chip": "Measured",
                        "chart": bars("Records by source", f"{dd['desc']} of {s['record_count']} come from the short program description.", items, em="Full paper or preprint" if dd["full"] else None),
                        "caption": "Counted from the source tier of each record in data/taxonomy-expanded-v1.json. A program description gives the claim, rarely the test conditions."})
         return {"cards": cards, "panels": panels}
@@ -1031,7 +1031,7 @@ def page_visuals(rel):
                      {"label": "Deepest source", "value": rung, "note": "found in a bounded search"},
                      {"label": "Part it changes", "value": f"Part {at + 1}", "note": STATIONS[tid][at]},
                      {"label": "Repeated by us", "value": "no", "note": "nothing rerun"}]
-            return {"cards": cards, "panels": [scene_panel(SCENE[tid]("d" + uid, at, (a, b)), f"Where this paper acts: part {at + 1} of {THEME_BY[tid]['label'].lower()}", "our drawing",
+            return {"cards": cards, "panels": [scene_panel(SCENE[tid]("d" + uid, at, (a, b)), f"Where this paper acts: part {at + 1} of {THEME_BY[tid]['label'].lower()}", "Illustrative",
                     "The rust ring marks the part this paper changes. The first line in the box says what it does; the second says what reading the full source found.")]}
     m = re.match(r"directions/0\d-([a-z-]+)$", rel.removesuffix(".html"))
     if m and m.group(1) in DIRS:
@@ -1042,15 +1042,15 @@ def page_visuals(rel):
                  {"label": "Skills it covers", "value": str(len(d["subskills"])), "note": "named mechanisms"},
                  {"label": "Independent reviews", "value": str(d["independent_review_count"]), "note": "none yet"},
                  {"label": "Status", "value": "hypothesis", "note": "not a measured trend"}]
-        panels = [scene_panel(DIR_SCENE[d["direction_id"]]("r" + uid), "The direction in one drawing", "our drawing", d["first_principle"])]
-        panels.append({"panel": "Where the evidence papers come from", "chip": "counted",
+        panels = [scene_panel(DIR_SCENE[d["direction_id"]]("r" + uid), "The direction in one drawing", "Illustrative", d["first_principle"])]
+        panels.append({"panel": "Where the evidence papers come from", "chip": "Measured",
                        "chart": bars("Evidence papers per conference", f"{len(ev)} papers back this direction.", [(CONF_NAME[k], v) for k, v in sorted(conf.items(), key=lambda kv: -kv[1])]),
                        "caption": "Counted from data/long-term-direction-atlas-v1.json. A paper can back more than one direction."})
         return {"cards": cards, "panels": panels}
     if rel.startswith("comparisons/") and stem in DIRS:
         r = venue_refs(stem)
         cards = [{"label": v, "value": f"{r[v]} refs", "note": "evidence references"} for v in ("ISCA", "DAC", "ICCAD")]
-        return {"cards": cards, "panels": [scene_panel(c_layers("c" + uid, stem), "One direction, three layers", "from the papers",
+        return {"cards": cards, "panels": [scene_panel(c_layers("c" + uid, stem), "One direction, three layers", "Measured",
                 "Each band is one conference's layer. The rust blocks count the evidence references in the table below; the words are ours, from the same table.")]}
     if rel in ("guide/evidence-summary-v1.html", "guide/reading-guide-v1.html", "guide/research-atlas-index-v1.html", "deep-reads.html"):
         n = TAX["record_count"]
@@ -1064,7 +1064,7 @@ def page_visuals(rel):
                  {"label": "Descriptions only", "value": str(tiers["desc"]), "note": f"of {n} records"},
                  {"label": "Full papers", "value": str(tiers["full"]), "note": "or preprints"},
                  {"label": "Deep reads", "value": str(n_deep), "note": "checked in depth"}]
-        return {"cards": cards, "panels": [scene_panel(depth_ladder("g" + uid, tiers["desc"], tiers["abs"], tiers["full"], n_deep), "How deep the reading went", "counted",
+        return {"cards": cards, "panels": [scene_panel(depth_ladder("g" + uid, tiers["desc"], tiers["abs"], tiers["full"], n_deep), "How deep the reading went", "Measured",
                 f"Counted from data/taxonomy-expanded-v1.json and dac/reports/: {tiers['desc']} records from program descriptions, {tiers['full']} from full papers or preprints.")]}
     if rel in ("guide/expanded-taxonomy-v1.html", "themes.html", "subthemes.html", "explorer.html"):
         th = sorted(TAX["themes"], key=lambda x: -x["record_count"])
@@ -1073,22 +1073,37 @@ def page_visuals(rel):
                  {"label": "Subthemes", "value": str(TAX["observed_subtheme_count"]), "note": "narrower problems"},
                  {"label": "Largest theme", "value": f"{th[0]['record_count']} papers", "note": th[0]["label"]},
                  {"label": "Smallest theme", "value": f"{th[-1]['record_count']} papers", "note": th[-1]["label"]}]
-        return {"cards": cards, "panels": [{"panel": f"Papers in each of the {TAX['theme_count']} themes", "chip": "counted",
+        return {"cards": cards, "panels": [{"panel": f"Papers in each of the {TAX['theme_count']} themes", "chip": "Measured",
                 "chart": bars("Papers per theme", f"{th[0]['label']} leads with {th[0]['record_count']}.", items, em=items[0][0]),
                 "caption": f"Counted from data/taxonomy-expanded-v1.json. Each of the {TAX['record_count']} records sits in one theme."}]}
+    if rel == "notes.html":
+        from course_story import content as C
+        mds = C._all_markdown()
+        made = len(C.note_files())
+        folded = sum(1 for m in mds if any(m.startswith(d + "/") for d in C.FOLDED))
+        per = Counter(m.split("/")[0] if "/" in m else "top folder" for m in mds)
+        per = Counter({("reports" if k == "reports" else k): v for k, v in per.items()})
+        items = sorted(per.items(), key=lambda kv: -kv[1])
+        cards = [{"label": "Markdown files", "value": str(len(mds)), "note": "in the repository"},
+                 {"label": "Shown on this site", "value": str(len(mds) - folded), "note": "one page each"},
+                 {"label": "Added as notes", "value": str(made), "note": "had no page before"},
+                 {"label": "Folded in", "value": str(folded), "note": "editorial text inside theme and subtheme pages"}]
+        return {"cards": cards, "panels": [{"panel": "Markdown files in each top folder", "chip": "Measured",
+                "chart": bars("Markdown files per folder", f"{items[0][0]} holds {items[0][1]} of {len(mds)}.", items, em=items[0][0]),
+                "caption": f"Counted from the repository when the site is built: {len(mds)} Markdown files outside kit/ and site/."}]}
     if rel in ("directions.html", "comparisons.html", "guide/field-directions-and-hypotheses-v1.html", "guide/direction-review-gate-v1.html"):
         items = [(DIRS[d]["label"], len(DIRS[d]["evidence"])) for d in DIR_ORDER]
         cards = [{"label": "Directions", "value": "6", "note": "each a hypothesis"},
                  {"label": "Most evidence", "value": f"{max(v for _, v in items)} papers", "note": max(items, key=lambda kv: kv[1])[0]},
                  {"label": "Least evidence", "value": f"{min(v for _, v in items)} papers", "note": min(items, key=lambda kv: kv[1])[0]},
                  {"label": "Independent reviews", "value": "0", "note": "for every direction"}]
-        return {"cards": cards, "panels": [scene_panel(d_wheel("w" + uid), "The common thread: design as a loop", "our drawing",
+        return {"cards": cards, "panels": [scene_panel(d_wheel("w" + uid), "What recurs: design as a loop", "Illustrative",
                 "Most directions feed a check, a measurement or a physical limit back into the next design choice."),
-                {"panel": "Evidence papers behind each direction", "chip": "counted",
+                {"panel": "Evidence papers behind each direction", "chip": "Measured",
                  "chart": bars("Evidence papers per direction", "A paper can back more than one direction.", items),
                  "caption": "Counted from data/long-term-direction-atlas-v1.json."}]}
     if rel in ("guide/longitudinal-protocol-v1.html", "guide/research-agenda-v1.html"):
-        return {"panels": [scene_panel(d_bench("b" + uid), "What a fair comparison needs", "our drawing",
+        return {"panels": [scene_panel(d_bench("b" + uid), "What a fair comparison needs", "Illustrative",
                 "A result is comparable across years only when the tasks, the rule for success, its version and the spread are all stated.")]}
     return {}
 

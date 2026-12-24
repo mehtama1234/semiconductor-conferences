@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3a2e26">
+<title>Evidence-derived taxonomy and coding guide v1 · Semiconductor conference atlas</title>
+<meta name="description" content="This page shows the file reports/taxonomy-coding-guide-v1.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Semiconductor conference atlas">
+<meta property="og:title" content="Evidence-derived taxonomy and coding guide v1 · Semiconductor conference atlas">
+<meta property="og:description" content="This page shows the file reports/taxonomy-coding-guide-v1.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:url" content="https://mehtama1234.github.io/semiconductor-conferences/notes/reports-taxonomy-coding-guide-v1.html">
+<meta property="og:image" content="https://mehtama1234.github.io/semiconductor-conferences/presentation/slides/01-cover.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Semiconductor conference atlas: 582 papers from ISCA, DAC and ICCAD, sorted into 10 themes and six directions to watch.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mehtama1234.github.io/semiconductor-conferences/notes/reports-taxonomy-coding-guide-v1.html">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/boards.css">
+<link rel="stylesheet" href="../kit/course.css">
+<link rel="stylesheet" href="../kit/slides.css">
+<link rel="stylesheet" href="../kit/math/katex.min.css">
+<link rel="stylesheet" href="../kit/site.css">
+<script>try{var t=localStorage.getItem('course-kit-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-kit="boards">
+<a class="ck-skip" href="#main">Skip to the content</a>
+<div class="root">
+<header class="rs-hero"><div class="rs-top"><a class="rs-brand" href="../earlier-index.html"><i>Si</i>Semiconductor conference atlas</a><span class="rs-r"><nav class="ck-nav" aria-label="Main sections of the site"><a href="../earlier-index.html">The big picture</a><a href="../themes.html">Themes</a><a href="../subthemes.html">Subthemes</a><a href="../deep-reads.html">Deep reads</a><a href="../directions.html">What to watch</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></nav><button type="button" class="ck-theme" aria-label="Change colour theme">Theme: auto</button></span></div><div class="rs-hg"><div><p class="eb">Research note</p><h1 class="rs-h1 long" id="page-title">Evidence-derived taxonomy and coding guide v1. <i>This page shows the file reports/taxonomy-coding-guide-v1.md from the repository, laid out for reading.</i></h1><p class="rs-lede">The words, numbers and sources are as the file has them.</p></div><ol class="ck-cards" aria-label="The numbers this page turns on"><svg viewBox="0 0 520 380" aria-hidden="true" preserveAspectRatio="none"><path d="M236 78 C 260 84, 260 128, 284 134"/></svg><li class="ck-card"><p class="k">1 · Sections</p><b>3 parts</b><span>each heading states its point</span></li><li class="ck-card"><p class="k">2 · Reading time</p><b>8 min</b><span>1,515 words at 200 a minute</span></li></ol></div></header>
+<main id="main" class="ck-main" tabindex="-1">
+<nav class="rs-selbar" aria-label="About this page"><span class="rs-sel"><b>You are here</b><a href="../course-map.html">Every page</a> › <a href="../notes.html">Every research note</a></span><span class="rs-crumb">Research note</span></nav><div class="ck-doc"> 
+
+
+<p>This guide turns the taxonomy IDs in <code>data/taxonomy-v1-evidence.json</code> into
+operational coding rules. It is derived from the 72 adjudicated records across
+DAC 2026, ICCAD 2025 fallback, and ISCA 2026. It is provisional until the
+remaining corpora are adjudicated.</p>
+<div class="rs-sh"><h2 class="rs-h2">Coding unit and evidence ladder</h2></div>
+<p>The unit is one paper, not one keyword or one presentation session. Every
+adjudicated row must answer: what technical problem is being solved, what
+mechanism/artifact is proposed, what workload or design corpus is evaluated,
+what hardware/process assumptions apply, what baselines are used, which metrics
+are reported, and what the evidence cannot establish.</p>
+<p>Evidence strength is recorded separately from taxonomy confidence:</p>
+<ol>
+<li><code>metadata_only</code> — title, author, session, DOI, or CFP scope. Discovery only;
+   no technical classification.</li>
+<li><code>secondary_excerpt</code> — indexed summary or abstract not yet verified against a
+   primary/authorized source. May create a review hypothesis, never a final
+   trend claim.</li>
+<li><code>medium_official_description</code> — official conference description contains a
+   substantive problem/mechanism/result summary, but not the full paper tables.</li>
+<li><code>high_primary_preprint</code> or <code>high_primary_author_pdf</code> — author preprint/PDF
+   supports the technical fields. Numerical claims still require limits and
+   should not be treated as independently reproduced.</li>
+<li><code>medium_institutional_abstract</code> — an institutional publication record or
+   repository exposes a substantive abstract and bibliographic identity, but no
+   captured full paper. Use for mechanism-level classification with stricter
+   limits on numerical and implementation claims.</li>
+<li><code>medium_company_author_source</code> — an official company or lead-author source
+   exposes implementation or deployment context for an exact program record,
+   but may frame results selectively and is not a substitute for the paper.</li>
+</ol>
+<p>The deepest label is earned only when the mechanism—not merely the application
+area—distinguishes the paper. For example, “LLM<span class="ck-gloss"> (large language model: an AI model that reads and writes text)</span>” is a workload; “row-aligned
+sparse-attention PIM<span class="ck-gloss"> (processing in memory: logic placed inside the memory chip)</span>” is a sub-subskill.</p>
+<div class="rs-sh"><h2 class="rs-h2">Theme boundary rules</h2></div>
+<h3>AI-assisted EDA</h3>
+<p>Use when learning or generative models change a design-automation activity:
+placement, HLS<span class="ck-gloss"> (high-level synthesis: turning ordinary program code into hardware)</span>, verification, synthesis, mapping, or code generation. Do not
+use for an ordinary AI accelerator<span class="ck-gloss"> (a chip or block built to do one kind of work fast)</span> unless the paper changes the design flow.</p>
+<p>Observed sub-subskills:</p>
+<ul>
+<li><code>preference-optimized-pcb-placement</code> — learned constraint-graph generation
+  expresses user preferences in modular PCB placement; require placement
+  objective and preference mechanism.</li>
+<li><code>llm-generated-hls-architecture-optimization</code> — an LLM generates or changes
+  synthesizable dataflow architecture; require synthesis success and hardware
+  evaluation, not just generated code.</li>
+<li><code>llm-global-reasoning-for-hls-dse</code> — an LLM navigates HLS directives as a
+  Pareto<span class="ck-gloss"> (Pareto front: the designs that no other design beats on every cost at once)</span>/search controller; require search budget and Pareto-quality evidence.</li>
+<li><code>llm-evolution-of-technology-mapping</code> — an agent evolves core mapping code,
+  not merely scripts or prompts; require code-validity and regression checks.</li>
+<li><code>reinforcement-learning-verilog-generation</code> — RL<span class="ck-gloss"> (reinforcement learning: learning by trial, from rewards)</span> uses compilation/simulation
+  feedback to generate HDL; require reward signal, testbench, and functional
+  correctness evidence.</li>
+</ul>
+<h3>Architecture and accelerators</h3>
+<p>Use when the primary contribution changes hardware organization, execution,
+memory placement, or architecture/software coordination. Keep EDA<span class="ck-gloss"> (electronic design automation: the software that designs and checks chips)</span> tooling in
+AI-assisted EDA or design methodology when the artifact is the design flow.</p>
+<p>The <code>distributed-and-wafer-scale-inference</code> branch is reserved for wafer-scale
+or similarly distributed LLM execution where topology-aware mapping, routing,
+and fault handling are the mechanism. Use <code>fault-tolerant-wafer-scale-llm-
+mapping</code> only when the evidence names both the distributed topology/mapping
+problem and an explicit fault-tolerance or degraded-node mechanism; an ordinary
+distributed inference<span class="ck-gloss"> (running a trained AI model to get answers)</span> accelerator belongs in the closest existing branch.</p>
+<p>Observed sub-subskills:</p>
+<ul>
+<li><code>ai-accelerator-microarchitecture</code> family — datapath, buffering, PIM, or
+  quantization<span class="ck-gloss"> (storing numbers with fewer bits)</span> hardware whose objective is AI execution. Distinguish the
+  specific mechanism below rather than collapsing every paper to “AI chip.”</li>
+<li><code>gigabyte-embedded-dram-kv-cache-buffering</code> — large on-chip eDRAM buffers,
+  KV-priority mapping, and eviction co-designed for LLM serving.</li>
+<li><code>asynchronous-pim-speculative-decoding</code> — draft/verify model decoupling across
+  PIM and NPU<span class="ck-gloss"> (neural processing unit: a chip built to run AI models)</span> with adaptive scheduling and acceptance-aware control.</li>
+<li><code>outlier-aware-lut-quantized-gemm</code> — non-uniform dual-side quantization,
+  LUT-based GEMM<span class="ck-gloss"> (general matrix multiplication: multiplying two grids of numbers)</span>, and explicit outlier detection/compensation.</li>
+<li><code>architecture-software-co-design</code> family — hardware and software/runtime
+  decisions are jointly optimized. Observed mechanisms include
+  <code>kl-guided-moe-pruning-and-restoration</code>,
+  <code>generative-sequential-cpu-design-space-exploration</code>,
+  <code>silicon-calibrated-hierarchical-cim-exploration</code>, and
+  <code>moe-data-movement-forecasting-and-placement</code>.</li>
+<li><code>specialized-ai-accelerators</code> family — accelerator organization specialized
+  to a non-generic model/data structure. Observed mechanisms include
+  topology-driven heterogeneous GNN<span class="ck-gloss"> (graph neural network: an AI model that reads a graph of connected items)</span> acceleration, adaptive-sparsity
+  hyper-dimensional graph learning, tensor-core 3D Gaussian splatting, and
+  sort-free Gaussian-splatting acceleration.</li>
+</ul>
+<h3>Chiplets, 3D integration, and packaging</h3>
+<p>Use when package/interposer<span class="ck-gloss"> (a thin wiring layer that joins dies side by side)</span>/stack organization or physical integration is a
+first-order design variable. Do not infer manufacturing readiness from a
+thermal or simulation result.</p>
+<p>Observed sub-subskills:</p>
+<ul>
+<li><code>analytical-3d-ic-thermal-simulation</code> — analytical acceleration of 3D-IC
+  thermal evaluation.</li>
+<li><code>modular-reduced-order-chiplet-thermal-modeling</code> — reusable reduced-order
+  thermal modules with interface-port coupling for chiplet<span class="ck-gloss"> (a small die that is combined with others in one package)</span> scenarios.</li>
+<li><code>thermal-aware-3d-stacked-llm-inference</code> — heterogeneous 3D-stacked compute,
+  thermal balancing, and bandwidth<span class="ck-gloss"> (how many bytes a link can move per second)</span> scheduling for LLM inference.</li>
+<li><code>metal-density-constrained-package-power-plane-synthesis</code> — package power
+  plane synthesis under metal-density and integrity constraints.</li>
+</ul>
+<h3>Design methodology and tooling</h3>
+<p>Use for compilers, synthesis, search, and reproducibility artifacts where the
+design flow—not the target application—is the contribution.</p>
+<p>Observed sub-subskills:</p>
+<ul>
+<li><code>mlir-two-level-dataflow-accelerator-generation</code> — compiler-level repair and
+  optimization of coarse/fine dataflow plus scheduling for generated FPGA<span class="ck-gloss"> (a chip whose circuits can be rewired after it is made)</span>
+  accelerators.</li>
+<li><code>differentiable-task-graph-partitioning</code> — differentiable partition decisions
+  over task graphs with explicit communication/cut constraints.</li>
+<li><code>zero-shot-reinforcement-learning-for-logic-optimization</code> — zero-shot RL
+  policy transfer for logic optimization without per-design retraining.</li>
+<li><code>exact-t-cost-quantum-circuit-synthesis</code> — exact synthesis minimizing a
+  T-cost or equivalent quantum resource objective.</li>
+</ul>
+<h3>Memory, interconnect, and storage</h3>
+<p>Use when data placement, communication, persistence, or memory hierarchy is the
+technical bottleneck. Require a stated movement/locality mechanism, not merely
+an accelerator with memory attached.</p>
+<p>Observed sub-subskills:</p>
+<ul>
+<li><code>near-memory-communication-lower-bounds</code> — theoretical or measured bounds on
+  communication close to memory.</li>
+<li><code>cxl-near-memory-ann-search</code> — CXL<span class="ck-gloss"> (Compute Express Link: a standard link that lets chips share memory)</span>/near-memory placement for approximate
+  nearest-neighbor search.</li>
+<li><code>disaggregated-compute-network-storage-training</code> — separate compute, network,
+  and optimizer-state storage planes for distributed LLM training.</li>
+<li><code>os-hardware-cxl-tiered-memory</code> — OS/hardware coordination for CXL tiering.</li>
+<li><code>row-aligned-sparse-attention-pim</code> — DRAM-row alignment and activation-aware
+  scheduling for sparse attention without cache rewrites.</li>
+<li><code>concurrent-pim-cpu-mobile-scheduling</code> — idleness-aware admission of PIM work
+  into CPU<span class="ck-gloss"> (the general-purpose processor that runs ordinary programs)</span> access schedules under shared-bank and shared-bus interference.</li>
+<li><code>cross-layer-ecc-encode-once-decode-many</code> — coordinated on-die, link, and
+  system ECC<span class="ck-gloss"> (error-correcting code: extra bits that find and fix flipped bits)</span> using shared encoding, ordered decoding, and a correction budget.</li>
+<li><code>processing-using-dram-interference-reliability</code> — measurement of unintended
+  row/column coupling during simultaneous multiple-row activation plus physical
+  layout and column-screening mitigations.</li>
+</ul>
+<h3>Physical design and manufacturing</h3>
+<p>Use for placement, timing, clocking, DRC<span class="ck-gloss"> (design-rule check: does the layout obey the factory's spacing rules?)</span>, process-aware sizing, and layout
+constraints. Distinguish physical-design optimization from thermal/reliability
+analysis when the latter is the main contribution.</p>
+<p>Observed sub-subskills:</p>
+<ul>
+<li><code>fpga-accelerated-design-rule-checking</code> — layout partitioning and sparse
+  writeback mapped to FPGA DRC execution.</li>
+<li><code>differentiable-clock-tree-synthesis</code> — continuous probabilistic modeling of
+  discrete CTS topology and buffer sizing.</li>
+<li><code>robust-bayesian-analog-sizing</code> — process-variation-aware analog sizing with
+  heteroscedastic surrogates and Monte Carlo refinement.</li>
+<li><code>gpu-accelerated-static-timing-analysis</code> — warp-level orchestration for
+  irregular-graph STA and timing-driven placement.</li>
+<li><code>statistical-sequential-constraint-characterization</code> — calibrated current or
+  statistical models that reduce sequential signoff characterization cost.</li>
+</ul>
+<h3>Power, reliability, and security</h3>
+<p>Keep energy/thermal efficiency, fault tolerance, integrity, and security as
+separate subthemes even when a paper crosses them. A security claim requires a
+threat model; a reliability claim requires a fault/variation model.</p>
+<p>Observed sub-subskills:</p>
+<ul>
+<li><code>full-stack-npu-fault-mitigation</code> and
+  <code>fault-tolerant-block-floating-point-npu</code> — cross-layer or arithmetic-level
+  detection/recovery for NPU faults.</li>
+<li><code>ml-early-thermal-placement-optimization</code> — learned early power/temperature
+  prediction coupled to placement changes.</li>
+<li><code>thermal-imbalance-concurrent-gpu-execution</code> — thermal stragglers coupled to
+  overlapped multi-GPU execution and power management.</li>
+<li><code>physics-informed-joint-em-ir-modeling</code> — physics-informed joint
+  electromigration/IR-drop modeling.</li>
+<li><code>remote-power-leakage-in-post-quantum-kem</code> — remotely observed power leakage
+  used to recover ML-KEM secrets on a real processor.</li>
+<li><code>diffusion-model-watermarking-acceleration</code>,
+  <code>adversarial-attacks-on-moe-offloading</code>, and
+  <code>gpu-power-thermal-transformer-side-channel-leakage</code> — distinct attack or
+  defense mechanisms that must retain their threat models and attack surfaces.</li>
+<li><code>ecc-aware-reliable-bank-pim</code> — rank-level ECC, weak-cell masking, and bank
+  pipelining designed together so correction does not erase PIM utilization.</li>
+</ul>
+<h3>Verification and validation</h3>
+<p>Use for formal properties, simulation/emulation, test generation, and bug
+finding. Generated assertions are not equivalent to proven properties unless
+the evidence says so.</p>
+<p>Observed sub-subskills:</p>
+<ul>
+<li><code>hierarchical-learning-for-sequential-formal-analysis</code> — learned hierarchy
+  for sequential formal reasoning or analysis.</li>
+<li><code>structure-guided-llm-sva-generation</code> — AST-fingerprint retrieval guiding
+  SystemVerilog Assertion generation.</li>
+<li><code>llm-assisted-hls-logic-debugging</code> — dataset/model pipeline for locating,
+  classifying, and correcting HLS logic bugs.</li>
+</ul>
+<div class="rs-sh"><h2 class="rs-h2">Adjudication boundary tests</h2></div>
+<p>For every row, the reviewer must answer “yes” to all applicable questions:</p>
+<ul>
+<li>Does the evidence explicitly support the selected mechanism, rather than only
+  the title or application?</li>
+<li>Could the paper be assigned to a neighboring sub-subtheme? If yes, record the
+  alternative and why the selected mechanism is more specific.</li>
+<li>Are every numerical metric and baseline<span class="ck-gloss"> (the existing method a new result is compared against)</span> present in the cited evidence?</li>
+<li>Is the workload/design corpus named, and are hardware/process assumptions
+  separated from observed results?</li>
+<li>Does the limits field identify what is missing, rather than merely saying
+  “more work is needed”?</li>
+<li>Is the confidence level consistent with source type and not with the reviewer’s
+  enthusiasm?</li>
+</ul>
+<p>The current deterministic preflight checks schema, taxonomy validity, URL
+provenance, and evidence vocabulary. It does not answer these semantic
+questions; the adversarial protocol below is still required.</p><p class="mut">Written as <a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/reports/taxonomy-coding-guide-v1.md">reports/taxonomy-coding-guide-v1.md</a> in the course repository.</p>
+
+
+</div>
+</main>
+<footer class="rs-close"><p class="eb">This page, in one line</p><p class="rs-h2" style="max-width:26em">This page shows the file reports/taxonomy-coding-guide-v1.md from the repository, laid out for reading.</p><div class="ck-next"><a href="reports-synthesis-mapping-review-2026-09-06.html"><span class="rs-k" style="color:var(--peach)">Previous</span><b>Synthesis mapping reconciliation — 2026-09-06</b></a><a class="r" href="reports-technology-direction-synthesis-v1.html"><span class="rs-k" style="color:var(--peach)">Next</span><b>Semiconductor technology direction synthesis — v1 provisional</b></a></div><div class="rs-btns"><a class="ck-btn pri" href="../notes.html">Back to Every research note</a></div><p class="rs-src">Built from 582 paper records coded from ISCA 2026, DAC 2026 and ICCAD 2025 (ICCAD 2026 papers were not yet public). Most records come from official program descriptions; see “How deep the reading went”. The papers belong to their authors.</p><p class="ck-footlinks"><a href="https://github.com/mehtama1234/semiconductor-conferences">Source on GitHub</a><a href="../earlier-index.html">The big picture</a><a href="../course-map.html">Every page</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></p></footer>
+</div>
+<script src="../kit/charts.js"></script>
+<script src="../kit/course.js"></script>
+<script src="../kit/site.js"></script>
+</body>
+</html>

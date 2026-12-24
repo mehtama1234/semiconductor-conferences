@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3a2e26">
+<title>Evaluation infrastructure · Semiconductor conference atlas</title>
+<meta name="description" content="This page shows the file reports/subthemes/evaluation-infrastructure.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Semiconductor conference atlas">
+<meta property="og:title" content="Evaluation infrastructure · Semiconductor conference atlas">
+<meta property="og:description" content="This page shows the file reports/subthemes/evaluation-infrastructure.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:url" content="https://mehtama1234.github.io/semiconductor-conferences/notes/reports-subthemes-evaluation-infrastructure.html">
+<meta property="og:image" content="https://mehtama1234.github.io/semiconductor-conferences/presentation/slides/01-cover.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Semiconductor conference atlas: 582 papers from ISCA, DAC and ICCAD, sorted into 10 themes and six directions to watch.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mehtama1234.github.io/semiconductor-conferences/notes/reports-subthemes-evaluation-infrastructure.html">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/boards.css">
+<link rel="stylesheet" href="../kit/course.css">
+<link rel="stylesheet" href="../kit/slides.css">
+<link rel="stylesheet" href="../kit/math/katex.min.css">
+<link rel="stylesheet" href="../kit/site.css">
+<script>try{var t=localStorage.getItem('course-kit-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-kit="boards">
+<a class="ck-skip" href="#main">Skip to the content</a>
+<div class="root">
+<header class="rs-hero"><div class="rs-top"><a class="rs-brand" href="../earlier-index.html"><i>Si</i>Semiconductor conference atlas</a><span class="rs-r"><nav class="ck-nav" aria-label="Main sections of the site"><a href="../earlier-index.html">The big picture</a><a href="../themes.html">Themes</a><a href="../subthemes.html">Subthemes</a><a href="../deep-reads.html">Deep reads</a><a href="../directions.html">What to watch</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></nav><button type="button" class="ck-theme" aria-label="Change colour theme">Theme: auto</button></span></div><div class="rs-hg"><div><p class="eb">Research note</p><h1 class="rs-h1 long" id="page-title">Evaluation infrastructure. <i>This page shows the file reports/subthemes/evaluation-infrastructure.md from the repository, laid out for reading.</i></h1><p class="rs-lede">The words, numbers and sources are as the file has them.</p></div><ol class="ck-cards" aria-label="The numbers this page turns on"><svg viewBox="0 0 520 380" aria-hidden="true" preserveAspectRatio="none"><path d="M236 78 C 260 84, 260 128, 284 134"/></svg><li class="ck-card"><p class="k">1 · Sections</p><b>10 parts</b><span>each heading states its point</span></li><li class="ck-card"><p class="k">2 · Reading time</p><b>3 min</b><span>557 words at 200 a minute</span></li></ol></div></header>
+<main id="main" class="ck-main" tabindex="-1">
+<nav class="rs-selbar" aria-label="About this page"><span class="rs-sel"><b>You are here</b><a href="../course-map.html">Every page</a> › <a href="../notes.html">Every research note</a></span><span class="rs-crumb">Research note</span></nav><div class="ck-doc"> 
+
+
+<p>This article groups several related subjects to explain a shared design question.</p>
+<div class="rs-sh"><h2 class="rs-h2">The problem</h2></div>
+<p>A number is not meaningful unless the task, input set, correctness rule, time limit, and comparison are known.</p>
+<div class="rs-sh"><h2 class="rs-h2">What changes in the design</h2></div>
+<p>The papers improve benchmarks, test systems, emulators, proof procedures, artifacts, or measurement rules.</p>
+<div class="rs-sh"><h2 class="rs-h2">How to establish an improvement</h2></div>
+<p>The useful test makes the evaluation repeatable and shows what was tested, what was not tested, and how much the evaluation cost.</p>
+<div class="rs-sh"><h2 class="rs-h2">A design is correct only relative to a written requirement</h2></div>
+<p>A requirement can describe an output, a sequence of states, a timing limit, or information that must stay private.</p>
+<ul>
+<li><strong>Verification</strong> checks whether the design meets those statements.</li>
+<li><strong>Validation</strong> asks whether the statements and the design meet the intended use.</li>
+</ul>
+<p>The two questions can need different experiments.</p>
+<div class="rs-sh"><h2 class="rs-h2">Tests try some behaviors; <i>proofs cover only what they assume</i></h2></div>
+<p>A circuit can have very many input combinations and internal states.</p>
+<ul>
+<li><strong>Simulation</strong> tries selected runs and compares them with the expected result. A test that never reaches a faulty state cannot expose that fault.</li>
+<li><strong>Formal verification</strong> reasons about a specified set of behaviors. Its conclusion depends on the model, the assumptions and the property proved.</li>
+</ul>
+<p>A timeout is an unresolved check, not a pass.</p>
+<div class="rs-sh"><h2 class="rs-h2">The subthemes run tests faster, prove properties, <i>or choose better inputs</i></h2></div>
+<ul>
+<li><strong>Simulation</strong> methods run a model faster.</li>
+<li><strong>Emulation</strong> builds a version of the design on other hardware to run tests.</li>
+<li><strong>Formal</strong> methods search for violations or prove properties.</li>
+<li><strong>Test generation</strong> picks inputs likely to expose errors.</li>
+<li><strong>Coverage</strong> measures say which behaviors were exercised. They need a definition to mean anything.</li>
+</ul>
+<div class="rs-sh"><h2 class="rs-h2">A fair test uses known faults and reports what was missed</h2></div>
+<ol>
+<li>Use known faults, or independently established reference behavior, to judge detection.</li>
+<li>State design sizes, properties, test budget, unresolved checks, false alarms and missed faults.</li>
+<li>When a generated test raises a score, check whether it finds new errors on designs outside the development set.</li>
+</ol>
+<p>More tests help only if they improve the relevant coverage or detection.</p>
+<div class="rs-sh"><h2 class="rs-h2">The individual subjects</h2></div>
+<p>The grouping contains 31 selected records. Read its individual subjects below; their boundaries can overlap.</p>
+<ul>
+<li><a href="../subthemes/reproducibility-artifacts-and-benchmarks.html">Reproducibility artifacts and benchmarks</a></li>
+<li><a href="../subthemes/simulation-emulation-and-testing.html">Simulation emulation and testing</a></li>
+<li><a href="../subthemes/formal-and-functional-verification.html">Formal and functional verification</a></li>
+<li><a href="../subthemes/hardware-security-validation.html">Hardware security validation</a></li>
+</ul>
+<div class="rs-sh"><h2 class="rs-h2">Technical cards</h2></div>
+<p>Evidence tier and exact source locations are provided in each linked article. The article preserves full recorded text, including limits and baselines.</p>
+<ul>
+<li><a href="../subthemes/simulation-emulation-and-testing.html#paper-dac-2026-research358">Lyra: A Hardware-Accelerated RISC-V Verification Framework with Generative Model-Based Processor Fuzzing</a></li>
+<li><a href="../subthemes/formal-and-functional-verification.html#paper-dac-2026-research3200">STELLAR: Structure-Guided LLM Assertion Retrieval and Generation for Formal Verification</a></li>
+<li><a href="../subthemes/simulation-emulation-and-testing.html#paper-dac-2026-research2880">Uvmarvel: an Automated LLM-Aided UVM Machine for Subsystem-Level RTL Verification</a></li>
+<li><a href="../subthemes/hardware-security-validation.html#paper-dac-2026-research2804">Automated Discovery, Classification, and Systematic Security Verification Methodology for Undocumented Instructions</a></li>
+<li><a href="../subthemes/simulation-emulation-and-testing.html#paper-iccad-2025-1027">HLSDebugger: Identification and Correction of Logic Bugs in HLS Code with LLM Solutions</a></li>
+<li><a href="../subthemes/simulation-emulation-and-testing.html#paper-iccad-2025-114">RIROS: A Parallel RTL Fault SImulation FRamework with TwO-Dimensional Parallelism and Unified Schedule</a></li>
+<li><a href="../subthemes/simulation-emulation-and-testing.html#paper-iccad-2025-1137">Software-Style Hardware Debugging: A Hardware Generation, Simulation and Debugging Framework</a></li>
+<li><a href="../subthemes/simulation-emulation-and-testing.html#paper-iccad-2025-1117">Uncertainty-Guided Live Measurement Sequencing for Fast SAR ADC Linearity Testing</a></li>
+<li><a href="../subthemes/simulation-emulation-and-testing.html#paper-dac-2026-research2760">Notsotiny: A Large, Living Benchmark for RTL Code Generation</a></li>
+<li><a href="../subthemes/simulation-emulation-and-testing.html#paper-dac-2026-research2348">Vten: Tensor-Centric Verification Framework for Domain-Specific Accelerators</a></li>
+</ul>
+<div class="rs-sh"><h2 class="rs-h2">Limits and next evidence</h2></div>
+<p>This is a cross-cutting grouping within the selected sample. Its count measures the records included by the grouping rule.</p><p>Comparing methods requires the same workload, answer quality, hardware limits, and total evaluation budget. Open the individual records before treating a shared subject as a common result.</p>
+<p><a href="reports-directions-readme.html">Research directions</a> · <a href="../guide/expanded-taxonomy-v1.html">Complete subtheme index</a></p><p class="mut">Written as <a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/reports/subthemes/evaluation-infrastructure.md">reports/subthemes/evaluation-infrastructure.md</a> in the course repository.</p>
+
+
+</div>
+</main>
+<footer class="rs-close"><p class="eb">This page, in one line</p><p class="rs-h2" style="max-width:26em">This page shows the file reports/subthemes/evaluation-infrastructure.md from the repository, laid out for reading.</p><div class="ck-next"><a href="reports-subthemes-readme.html"><span class="rs-k" style="color:var(--peach)">Previous</span><b>Subtheme atlas</b></a><a class="r" href="reports-subthemes-movement-aware-systems.html"><span class="rs-k" style="color:var(--peach)">Next</span><b>Movement-aware systems</b></a></div><div class="rs-btns"><a class="ck-btn pri" href="../notes.html">Back to Every research note</a></div><p class="rs-src">Built from 582 paper records coded from ISCA 2026, DAC 2026 and ICCAD 2025 (ICCAD 2026 papers were not yet public). Most records come from official program descriptions; see “How deep the reading went”. The papers belong to their authors.</p><p class="ck-footlinks"><a href="https://github.com/mehtama1234/semiconductor-conferences">Source on GitHub</a><a href="../earlier-index.html">The big picture</a><a href="../course-map.html">Every page</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></p></footer>
+</div>
+<script src="../kit/charts.js"></script>
+<script src="../kit/course.js"></script>
+<script src="../kit/site.js"></script>
+</body>
+</html>

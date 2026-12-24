@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3a2e26">
+<title>P2 recovery routing batch 67 — 2026-09-07 · Semiconductor conference atlas</title>
+<meta name="description" content="This page shows the file reports/p2-recovery-batch-67-2026-09-07.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Semiconductor conference atlas">
+<meta property="og:title" content="P2 recovery routing batch 67 — 2026-09-07 · Semiconductor conference atlas">
+<meta property="og:description" content="This page shows the file reports/p2-recovery-batch-67-2026-09-07.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:url" content="https://mehtama1234.github.io/semiconductor-conferences/notes/reports-p2-recovery-batch-67-2026-09-07.html">
+<meta property="og:image" content="https://mehtama1234.github.io/semiconductor-conferences/presentation/slides/01-cover.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Semiconductor conference atlas: 582 papers from ISCA, DAC and ICCAD, sorted into 10 themes and six directions to watch.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mehtama1234.github.io/semiconductor-conferences/notes/reports-p2-recovery-batch-67-2026-09-07.html">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/boards.css">
+<link rel="stylesheet" href="../kit/course.css">
+<link rel="stylesheet" href="../kit/slides.css">
+<link rel="stylesheet" href="../kit/math/katex.min.css">
+<link rel="stylesheet" href="../kit/site.css">
+<script>try{var t=localStorage.getItem('course-kit-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-kit="boards">
+<a class="ck-skip" href="#main">Skip to the content</a>
+<div class="root">
+<header class="rs-hero"><div class="rs-top"><a class="rs-brand" href="../earlier-index.html"><i>Si</i>Semiconductor conference atlas</a><span class="rs-r"><nav class="ck-nav" aria-label="Main sections of the site"><a href="../earlier-index.html">The big picture</a><a href="../themes.html">Themes</a><a href="../subthemes.html">Subthemes</a><a href="../deep-reads.html">Deep reads</a><a href="../directions.html">What to watch</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></nav><button type="button" class="ck-theme" aria-label="Change colour theme">Theme: auto</button></span></div><div class="rs-hg"><div><p class="eb">Research note</p><h1 class="rs-h1" id="page-title">P2 recovery routing batch 67 — 2026-09-07</h1><p class="rs-lede">This page shows the file reports/p2-recovery-batch-67-2026-09-07.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.</p></div><ol class="ck-cards" aria-label="The numbers this page turns on"><svg viewBox="0 0 520 380" aria-hidden="true" preserveAspectRatio="none"><path d="M236 78 C 260 84, 260 128, 284 134"/></svg><li class="ck-card"><p class="k">1 · Table</p><b>10 rows</b><span>one per case</span></li><li class="ck-card"><p class="k">2 · Reading time</p><b>2 min</b><span>424 words at 200 a minute</span></li></ol></div></header>
+<main id="main" class="ck-main" tabindex="-1">
+<nav class="rs-selbar" aria-label="About this page"><span class="rs-sel"><b>You are here</b><a href="../course-map.html">Every page</a> › <a href="../notes.html">Every research note</a></span><span class="rs-crumb">Research note</span></nav><div class="ck-doc"> 
+
+
+<p>This DAC-specific tranche covers reserved-opcode emulation detection, streaming
+VLM retrieval, stage-aware MoE expert management, sparse video-diffusion
+attention, Apple-Silicon TLB side channels, processor upper-bound modeling,
+post-layout design-evolution graphs, Versal GEMM<span class="ck-gloss"> (general matrix multiplication: multiplying two grids of numbers)</span> co-optimization, zoned-storage
+write reordering, and near-memory RAG<span class="ck-gloss"> (retrieval-augmented generation: a language model that first looks up documents)</span>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Priority</th>
+<th>Paper ID</th>
+<th>Title</th>
+<th>Evidence needed before quantitative use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td><code>dac-2026-research663</code></td>
+<td>Emudrop: A Minimalistic, Hardware-Based Emulation Detection Approach Through Intel Reserved Opcodes</td>
+<td>Intel CPU<span class="ck-gloss"> (the general-purpose processor that runs ordinary programs)</span>/platform, emulation threat model, opcode behavior, detection accuracy/overhead, and software baseline<span class="ck-gloss"> (the existing method a new result is compared against)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td><code>dac-2026-research670</code></td>
+<td>LiveVLM: Efficient Online Video Understanding via Streaming-Oriented KV<span class="ck-gloss"> (key-value: the stored notes a language model keeps about earlier words)</span> Cache and Retrieval</td>
+<td>VLM/video suite, streaming/cache/retrieval policy, quality, latency<span class="ck-gloss"> (the wait for one result)</span>/memory/energy, and offline baseline</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td><code>dac-2026-research675</code></td>
+<td>SAEM: Stage-Aware Expert Management for Memory-Efficient MoE Inference in Chain-of-Thought Reasoning</td>
+<td>CoT/MoE models, stage policy, memory limit, quality, latency/throughput<span class="ck-gloss"> (how much work is finished per second)</span>/energy, and standard expert manager baseline</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td><code>dac-2026-research680</code></td>
+<td>SPADE: An Input-Adaptive Sparse Attention Engine for Fast Video Diffusion Models Inference</td>
+<td>Video-diffusion suite, sparsity policy, accelerator<span class="ck-gloss"> (a chip or block built to do one kind of work fast)</span> target, quality, frame latency/energy, and dense baseline</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td><code>dac-2026-research681</code></td>
+<td>Mistletunnel: Attacking KASLR on Apple M-Series Silicon with a Novel TLB Side Channel</td>
+<td>Apple CPU/platform, TLB channel/threat model, victim/key workload, success/noise/query budget, and mitigation baseline</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td><code>dac-2026-research690</code></td>
+<td>Idealsim: Efficient Ideal Scenario Modeling for Processor Upper-Bound Performance Analysis</td>
+<td>Processor/microarchitecture, workload suite, idealization assumptions, bound accuracy, runtime, and detailed simulator baseline</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td><code>dac-2026-research692</code></td>
+<td>DiffDEG: Diffusion-Enhanced Design Evolution Graph Representation Learning for Post-Layout Optimization</td>
+<td>Layout/design corpus, graph/diffusion model, optimization target, PPA<span class="ck-gloss"> (power, performance and area: the three main costs of a chip design)</span>/timing/DRC<span class="ck-gloss"> (design-rule check: does the layout obey the factory's spacing rules?)</span>, training split, and prior optimizer baseline</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td><code>dac-2026-research693</code></td>
+<td>MALIWAN: Performance and Energy Efficiency Co-Optimization of GEMM on Versal ACAP Architectures</td>
+<td>Versal device, GEMM suite, mapping/tuning policy, correctness, throughput/energy/area, and vendor/library baseline</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td><code>dac-2026-research698</code></td>
+<td>Freezone: An On-Device Out-of-Order Writes Reordering Scheme for Consumer Zoned Storage</td>
+<td>Zoned-storage device, write workloads, reordering policy, correctness, latency/throughput/endurance, and ordered baseline</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td><code>dac-2026-research701</code></td>
+<td>RAGNMP: Leveraging Elimination Tree to Accelerate RAG with Near-Memory Processing</td>
+<td>RAG models/corpora, near-memory device, elimination-tree policy, answer quality, latency/energy, and CPU/GPU<span class="ck-gloss"> (a chip with thousands of small arithmetic units, first built for graphics)</span> baseline</td>
+</tr>
+</tbody>
+</table>
+<p>These are DAC-specific source-recovery priorities and condition checklists, not
+technical rankings or temporal trend evidence.</p><p class="mut">Written as <a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/reports/p2-recovery-batch-67-2026-09-07.md">reports/p2-recovery-batch-67-2026-09-07.md</a> in the course repository.</p>
+
+
+</div>
+</main>
+<footer class="rs-close"><p class="eb">This page, in one line</p><p class="rs-h2" style="max-width:26em">This page shows the file reports/p2-recovery-batch-67-2026-09-07.md from the repository, laid out for reading.</p><div class="ck-next"><a href="reports-p2-recovery-batch-66-2026-09-07.html"><span class="rs-k" style="color:var(--peach)">Previous</span><b>P2 recovery routing batch 66 — 2026-09-07</b></a><a class="r" href="reports-p2-recovery-batch-68-2026-09-07.html"><span class="rs-k" style="color:var(--peach)">Next</span><b>P2 recovery routing batch 68 — 2026-09-07</b></a></div><div class="rs-btns"><a class="ck-btn pri" href="../notes.html">Back to Every research note</a></div><p class="rs-src">Built from 582 paper records coded from ISCA 2026, DAC 2026 and ICCAD 2025 (ICCAD 2026 papers were not yet public). Most records come from official program descriptions; see “How deep the reading went”. The papers belong to their authors.</p><p class="ck-footlinks"><a href="https://github.com/mehtama1234/semiconductor-conferences">Source on GitHub</a><a href="../earlier-index.html">The big picture</a><a href="../course-map.html">Every page</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></p></footer>
+</div>
+<script src="../kit/charts.js"></script>
+<script src="../kit/course.js"></script>
+<script src="../kit/site.js"></script>
+</body>
+</html>

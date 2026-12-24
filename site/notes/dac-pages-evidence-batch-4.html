@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3a2e26">
+<title>DAC 2026 evidence batch 4: models, artifacts, and design-space search · Semiconductor conference atlas</title>
+<meta name="description" content="This page shows the file dac/pages/evidence-batch-4.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Semiconductor conference atlas">
+<meta property="og:title" content="DAC 2026 evidence batch 4: models, artifacts, and design-space search · Semiconductor conference atlas">
+<meta property="og:description" content="This page shows the file dac/pages/evidence-batch-4.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:url" content="https://mehtama1234.github.io/semiconductor-conferences/notes/dac-pages-evidence-batch-4.html">
+<meta property="og:image" content="https://mehtama1234.github.io/semiconductor-conferences/presentation/slides/01-cover.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Semiconductor conference atlas: 582 papers from ISCA, DAC and ICCAD, sorted into 10 themes and six directions to watch.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mehtama1234.github.io/semiconductor-conferences/notes/dac-pages-evidence-batch-4.html">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/boards.css">
+<link rel="stylesheet" href="../kit/course.css">
+<link rel="stylesheet" href="../kit/slides.css">
+<link rel="stylesheet" href="../kit/math/katex.min.css">
+<link rel="stylesheet" href="../kit/site.css">
+<script>try{var t=localStorage.getItem('course-kit-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-kit="boards">
+<a class="ck-skip" href="#main">Skip to the content</a>
+<div class="root">
+<header class="rs-hero"><div class="rs-top"><a class="rs-brand" href="../earlier-index.html"><i>Si</i>Semiconductor conference atlas</a><span class="rs-r"><nav class="ck-nav" aria-label="Main sections of the site"><a href="../earlier-index.html">The big picture</a><a href="../themes.html">Themes</a><a href="../subthemes.html">Subthemes</a><a href="../deep-reads.html">Deep reads</a><a href="../directions.html">What to watch</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></nav><button type="button" class="ck-theme" aria-label="Change colour theme">Theme: auto</button></span></div><div class="rs-hg"><div><p class="eb">Research note</p><h1 class="rs-h1" id="page-title">DAC 2026 evidence batch 4: <i>models, artifacts, and design-space search</i></h1><p class="rs-lede">This page shows the file dac/pages/evidence-batch-4.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.</p></div><ol class="ck-cards" aria-label="The numbers this page turns on"><svg viewBox="0 0 520 380" aria-hidden="true" preserveAspectRatio="none"><path d="M236 78 C 260 84, 260 128, 284 134"/></svg><li class="ck-card"><p class="k">1 · Sections</p><b>6 parts</b><span>each heading states its point</span></li><li class="ck-card"><p class="k">2 · Reading time</p><b>3 min</b><span>616 words at 200 a minute</span></li></ol></div></header>
+<main id="main" class="ck-main" tabindex="-1">
+<nav class="rs-selbar" aria-label="About this page"><span class="rs-sel"><b>You are here</b><a href="../course-map.html">Every page</a> › <a href="../notes.html">Every research note</a></span><span class="rs-crumb">Research note</span></nav><div class="ck-doc"> 
+
+
+<p>These five official presentation descriptions broaden the evidence sample beyond
+LLM<span class="ck-gloss"> (large language model: an AI model that reads and writes text)</span> accelerator<span class="ck-gloss"> (a chip or block built to do one kind of work fast)</span> microarchitecture. They cover device simulation, mixed-precision
+inference<span class="ck-gloss"> (running a trained AI model to get answers)</span>, multi-fidelity exploration, reproducible datasets, and formal
+verification assistance. They remain medium-confidence description-level
+adjudications.</p>
+<div class="rs-sh"><h2 class="rs-h2">Diffusion surrogates for TCAD</h2></div>
+<p><strong>FUSE-TCAD</strong> replaces expensive coupled-PDE simulation in a device-design loop
+with a conditional diffusion surrogate<span class="ck-gloss"> (a fast model that stands in for a slow simulation)</span> that generates joint physical fields
+rather than only scalar device metrics. Geometry and bias are controllable, and
+Sobolev-edge regularization preserves gradients at junctions.</p><p>On SOI-FET data,
+the description reports transfer learning with 20% target-domain data, more than
+30x speedup over commercial TCAD<span class="ck-gloss"> (simulation of how a transistor is made and behaves)</span>, and relative error within 0.8%.</p>
+<p>The important subskill is field-preserving surrogate modeling: the model remains
+useful for physical analysis because it retains spatially coupled fields. The
+public description does not specify resolution, PDE<span class="ck-gloss"> (partial differential equation: an equation for how a quantity spreads in space and time)</span> residuals, leakage controls,
+or commercial measurement conditions.</p>
+<div class="rs-sh"><h2 class="rs-h2">Multiplication fusion for quantized LLMs</h2></div>
+<p><strong>FuseDot</strong> observes that identical low-bit weights create repeated
+multiplications in mixed-precision inference. Its MFDP paradigm fuses those
+operations, then uses index-driven matrix multiplication, hierarchical
+reordering, and cross-PE multiplier sharing. It reports 1.51–1.98x speedup and
+1.19–1.51x energy-efficiency improvement over state-of-the-art accelerators.</p>
+<p>This is a concrete example of a workload-specific arithmetic contract: the
+quantization<span class="ck-gloss"> (storing numbers with fewer bits)</span> pattern changes the datapath and the sharing structure. Model
+suite, accuracy impact, memory traffic, area, and baseline<span class="ck-gloss"> (the existing method a new result is compared against)</span> configurations remain
+unresolved.</p>
+<div class="rs-sh"><h2 class="rs-h2">Multi-fidelity microarchitecture exploration</h2></div>
+<p><strong>XSearch</strong> uses Bayesian optimization across coarse and fine simulators. Low-
+fidelity evaluations expand the candidate set; high-fidelity evaluations
+calibrate the search and protect against inaccurate rankings. The method is
+applied to the open-source XiangShan processor.</p>
+<p>The contribution is not simply “Bayesian optimization.” It is an explicit
+accuracy–cost management strategy for architectural search, with cross-fidelity
+calibration as the critical mechanism. The description gives no search budget,
+objective, simulator error, convergence curve, or quantitative baseline result.</p>
+<div class="rs-sh"><h2 class="rs-h2">Reproducible post-layout capacitance data</h2></div>
+<p><strong>CapBench</strong> is both a dataset and a measurement protocol: 14 OpenROAD runs,
+three technology nodes, 61,855 3D windows, RWCap labels validated against
+Raphael, and multiple input representations. CNNs achieve 1.75% error, while
+GNNs<span class="ck-gloss"> (graph neural network: an AI model that reads a graph of connected items)</span> are up to 41.4x faster with 10.2% error, making the accuracy–speed tradeoff
+visible instead of hiding it behind a single winner.</p>
+<p>This record is especially valuable for the broader project because it supplies a
+reproducibility artifact rather than only a new model. The remaining questions
+are split leakage, per-node performance, absolute runtime, licensing, and
+whether the transfer-learning splits represent real foundry variation.</p>
+<div class="rs-sh"><h2 class="rs-h2">Multi-agent assertion generation</h2></div>
+<p><strong>ChatSVA</strong> decomposes SystemVerilog Assertion generation into modular data,
+augmentation, validation, and verification tasks through an AgentBridge
+multi-agent platform. It reports 98.66% syntax pass, 96.12% function pass,
+139.5 assertions per design, and 82.50% function coverage, with a public web
+service.</p>
+<p>The technical skill is constrained generation with executable validation, not
+free-form code generation. Pass rates do not establish formal proof completeness:
+the design suite, oracle construction, duplicate properties, model/prompt
+configuration, cost, and comparison systems are still required.</p>
+<div class="rs-sh"><h2 class="rs-h2">Cross-record interpretation</h2></div>
+<p>Together these records show a recurring pattern in the current DAC evidence:
+learned methods become useful when attached to a concrete engineering loop,
+representation, simulator hierarchy, dataset, or executable checker. This is a
+mechanism-level synthesis, not a claim about venue-wide prevalence or temporal
+direction. Machine-readable records are in
+<code>dac/data/adjudicated-2026-batch-4.jsonl</code>.</p><p class="mut">Written as <a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/dac/pages/evidence-batch-4.md">dac/pages/evidence-batch-4.md</a> in the course repository.</p>
+
+
+</div>
+</main>
+<footer class="rs-close"><p class="eb">This page, in one line</p><p class="rs-h2" style="max-width:26em">This page shows the file dac/pages/evidence-batch-4.md from the repository, laid out for reading.</p><div class="ck-next"><a href="dac-pages-evidence-batch-3.html"><span class="rs-k" style="color:var(--peach)">Previous</span><b>DAC 2026 evidence batch 3: deeper mechanisms</b></a><a class="r" href="dac-pages-reliability-security-and-verification.html"><span class="rs-k" style="color:var(--peach)">Next</span><b>DAC 2026: reliability, security, and verification as first-class constraints</b></a></div><div class="rs-btns"><a class="ck-btn pri" href="../notes.html">Back to Every research note</a></div><p class="rs-src">Built from 582 paper records coded from ISCA 2026, DAC 2026 and ICCAD 2025 (ICCAD 2026 papers were not yet public). Most records come from official program descriptions; see “How deep the reading went”. The papers belong to their authors.</p><p class="ck-footlinks"><a href="https://github.com/mehtama1234/semiconductor-conferences">Source on GitHub</a><a href="../earlier-index.html">The big picture</a><a href="../course-map.html">Every page</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></p></footer>
+</div>
+<script src="../kit/charts.js"></script>
+<script src="../kit/course.js"></script>
+<script src="../kit/site.js"></script>
+</body>
+</html>

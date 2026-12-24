@@ -8,7 +8,7 @@ Start with the [research atlas index](reports/research-atlas-index-v1.md) for th
 
 The project studies themes, subthemes, and sub-subthemes in semiconductor and computer-system research, then asks what those patterns imply about the direction of the field. The collection policy is 2026-first: use 2026 paper data when publicly available, and use the latest complete accessible edition as a clearly labeled fallback when it is not. Initial labels are hypotheses until paper-level evidence is collected and adjudicated.
 
-## Structure
+## What each folder holds
 
 - `isca/` — International Symposium on Computer Architecture
 - `dac/` — Design Automation Conference
@@ -23,7 +23,7 @@ Do not treat conference-paper counts as market share, industrial adoption, or co
 
 `python3 scripts/course_story/build.py all <kokoro-model-folder>` rebuilds the reader site in `site/`: a landing page that answers "what do these conferences say about where the field is going?", every theme, subtheme, deep read, direction and comparison article rendered from `reports/` in one house style, slides (present view, presenter view with notes, PDF, PowerPoint), a narrated video with captions, a share page, the `publish/` folder of web-served files, and an end-to-end browser test. Run `build.py pages` alone after regenerating any report.
 
-## Website
+## How the website start page is built
 
 `site/index.html` is the conference's start page, built from the signal-desk-ui kit: one page for each theme, a sources page
 with every number, its source and where in it, and the kit's own CSS, one script and fonts in `site/sd-kit/`. It makes

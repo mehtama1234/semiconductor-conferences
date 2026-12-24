@@ -108,15 +108,15 @@ def evidence_card(row, level=3, assessments=()):
 
 
 def theme_article(theme, label, items, selected, root=None):
-    lines = [f'# {label}', '', f'This article explains the subject and then connects it to {len(items)} papers in the selected research sample.', '',
-             'A subtheme groups related technical problems. A mechanism describes the particular change proposed by a paper. The discussion below explains the subject; the linked paper records state the available evidence.', '', '[Definitions used in the paper records](../reading-guide-v1.md)', '']
+    lines = [f'# {label}', '', f'This article explains the subject first. Then it links to the {len(items)} papers on it in the selected research sample.', '',
+             'A subtheme is a group of closely related technical problems. A mechanism is the specific change that a paper proposes. The explanation below describes the subject. The linked paper records say what evidence each paper has.', '', '[Definitions used in the paper records](../reading-guide-v1.md)', '']
     lines += explanation_sections(theme)
     if root is not None:
         editorial = Path(root) / 'reports/theme-editorial' / f'{theme}.md'
         if editorial.exists():
             lines += [editorial.read_text().strip(), '']
     lines += ['## Subthemes and how to study them', '',
-              'Each link opens the subtheme discussion and its captured paper records. Explanatory depth varies: some papers have expanded individual explanations; others still have only brief discussion or evidence cards. Source locations and unresolved conditions remain visible.', '']
+              'Each link opens a subtheme page with its paper records. Explanatory depth varies from paper to paper. Some papers have a long explanation of their own. Others have only a short note or an evidence card. Every page still shows where in the source each fact came from, and which test conditions are still unknown.', '']
     groups = defaultdict(list)
     for row in items:
         groups[row['subtheme_id']].append(row)
@@ -124,15 +124,15 @@ def theme_article(theme, label, items, selected, root=None):
         lines += [f'### [{name(sub)}](../observed-subthemes/{sub}.md)', '',
                   f'{len(subset)} selected records in this theme. Start with [{subset[0]["title"]}](../observed-subthemes/{sub}.md).', '']
     lines += ['## Representative source-backed records', '',
-              'The following reading set spans the available conferences and uses dated corrections where registered. These corrections improve the current reading view but do not change historical adjudication or establish independent acceptance. Each paper link opens its exact evidence card.', '',
+              'The papers below come from each conference in the sample. Where a dated correction is on record, this list uses it. A correction makes the current reading more accurate. It does not change the earlier recorded decision about the paper. It also does not mean that an outside reviewer has accepted the paper. Each paper link opens that paper\'s evidence card.', '',
               '## Paper cards: what changes and where it stops', '']
     for row in selected:
         lines += [f'- [{row["title"]}](../observed-subthemes/{row["subtheme_id"]}.md#paper-{row["paper_id"]}) — {row["conference_id"].upper()} {row["analysis_edition"]}.']
     lines += ['', '## What the evidence supports', '',
-              'These records identify proposed methods and the conditions recorded for them. A reported improvement should be interpreted with its comparison method, input size, hardware, and result-quality requirement. Missing fields are evidence gaps; a populated field can also state that a detail is unspecified.', '',
+              'These records name each proposed method and the test conditions recorded for it. Read a reported improvement together with four things: what it was compared against, the input size, the hardware, and the result quality it had to reach. An empty field is a gap in the evidence. A filled field can also say that the source did not state a detail.', '',
               '## Limits and next evidence', '',
-              'The selected sample is uneven across conferences and source types. It cannot establish how fast a subject is growing. Repeated observations across comparable years, with the same inclusion rules and source depth, are needed for a time trend.', '',
-              'Every linked evidence article preserves the Problem: and Mechanism / artifact: fields, baseline, unshortened limitations, source URL, and recorded location. Primary text and independent review remain necessary where the record says those checks are open.', '',
+              'The selected sample does not hold equal numbers of papers from each conference or from each kind of source. So it cannot show how fast a subject is growing. A trend over time needs the same count repeated across comparable years. Each of those years must use the same rules for which papers are included and how deeply they are read.', '',
+              'Every linked evidence article keeps these parts in full: the Problem: and Mechanism / artifact: fields, the baseline the method was compared against, the limitations, the source URL and the place in the source. Where a record says a check is still open, the full paper text and an independent review are still needed.', '',
               '[Research directions](../directions/README.md) · [All observed subthemes](../expanded-taxonomy-v1.md)', '']
     return lines
 
@@ -172,12 +172,12 @@ def build_observed(root, rows):
         themes = sorted({r['theme_id'] for r in items})
         record_label = 'record' if len(items) == 1 else 'records'
         coverage_limit = (
-            'This subject is represented by one paper and supports a case study, not evidence of recurrence or a long-term trend.'
+            'This subject has one paper. One paper supports a case study. It does not show that the idea recurs, and it does not show a long-term trend.'
             if len(items) == 1 else
-            'Multiple papers in this selected sample permit comparison of mechanisms, but do not by themselves establish recurrence across years or a long-term trend.'
+            'Several papers in this selected sample let their mechanisms be compared. On their own, they do not show that the idea recurs across years. They also do not show a long-term trend.'
         )
         lines = [f'# {name(sub)}', '',
-                 f'This subject has {len(items)} {record_label} in the selected sample. This page explains where it fits, then presents all captured paper evidence without shortening the measurements or limitations.', '',
+                 f'This subject has {len(items)} {record_label} in the selected sample. This page first explains where the subject fits. Then it shows every paper record in full, with no measurement or limitation shortened.', '',
                  '[Definitions used in the paper records](../reading-guide-v1.md)', '', '## Understand the parent subject first', '']
         for theme in themes:
             lines += [f'- [{name(theme)}](../themes/{theme}.md)']
@@ -185,10 +185,10 @@ def build_observed(root, rows):
         editorial_text = editorial.read_text() if editorial.exists() else ''
         lines += [''] + (editorial_text.splitlines() + [''] if editorial_text else explain(sub))
         lines += ['## Compare the results carefully', '',
-                  'First identify the inputs and required output quality. Then identify the limited resource: time, memory, communication, energy, circuit area, or correctness coverage. Ask which part of the method reduces that cost and which new cost it adds. Compare numbers only when the experiments hold these conditions sufficiently similar.', '',
-                  'A conference description may explain the proposal while omitting the full experiment. An author preprint link may have been coded from its abstract. The source classification does not by itself establish that every table was read. Missing locations remain visible below.', '',
+                  'First find the inputs and the output quality that is required. Then find the resource that runs short: time, memory, communication, energy, circuit area, or correctness coverage (how much of the correct behaviour is checked). Ask which part of the method lowers that cost, and which new cost it adds. Compare two numbers only when the two experiments keep these conditions close enough to match.', '',
+                  'A conference description can explain the proposal and leave out the full experiment. A link to an author\'s preprint may have been coded from its abstract alone. The label for the kind of source does not show that every table was read. Where a location in the source is missing, the records below say so.', '',
                   '## Complete captured evidence', '',
-                  'These are evidence records, not substitutes for the explanations above. Each record preserves its problem, proposed method, measurements, comparison conditions, and source limits. A populated record does not establish that its mechanism has been fully explained or independently verified.', '']
+                  'These are evidence records. They do not replace the explanations above. Each record keeps its problem, proposed method, measurements, comparison conditions and source limits. A filled-in record does not show that its mechanism has been fully explained. It also does not show that anyone outside the project has checked it.', '']
         for row in items:
             card_row = dict(row)
             anchor = f'explanation-{row["paper_id"]}'
@@ -196,7 +196,7 @@ def build_observed(root, rows):
                 card_row['_explanation_anchor'] = anchor
             lines += evidence_card(card_row, assessments=assessments[row['paper_id']])
         lines += ['## What remains to establish', '',
-                  'Resolve unspecified workloads, comparison methods, resource budgets, and source locations before generalizing a reported gain. ' + coverage_limit, '',
+                  'Before a reported gain is applied more widely, four things must be known: the workload, what it was compared against, the resource budget, and where in the source each fact is. ' + coverage_limit, '',
                   '[All subthemes](../expanded-taxonomy-v1.md) · [Research directions](../directions/README.md)', '']
         (out / f'{sub}.md').write_text('\n'.join(lines))
     return len(groups)
