@@ -139,3 +139,5 @@
 .ck-footlinks a{justify-content:center}
 .rs-sel a{display:inline-flex;align-items:center;min-height:44px}
 .ck-doc h3>a:only-child,.ck-doc h2>a:only-child{display:inline-block;padding:8px 0;min-height:44px}
+/* Phone fit (390 px): a code block from a Markdown note scrolls inside its own box instead of widening the page. */
+pre{max-width:100%;overflow-x:auto;box-sizing:border-box}

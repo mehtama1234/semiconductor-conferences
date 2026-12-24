@@ -95,8 +95,8 @@ def gallery(kit=".", home="demo/index.html", phone_src=None):
         '<div class="g3">' + R.panel_html({"panel": "A drawing from the boards", "chip": "from the lecture", "glyph": "filled/network", "caption": "A filled glyph in a sand tile."})
         + R.panel_html({"panel": "A line drawing", "chip": "illustration", "glyph": "line/dna", "caption": "One of the 41 problem drawings."})
         + R.panel_html({"panel": "A drawing made for the course", "chip": "our check", "glyph": "course/bowl", "caption": "Drawn for Lecture 2, in the boards' hand."}) + "</div>")
-    chips = "".join(f'<span class="t {c}">{t}</span>' for t, c in [("from the lecture", "t-le"), ("worked out", "t-wo"), ("our check", "t-oc"), ("assumed", "t-as"), ("illustration", "t-il"), ("missing", "t-mi"), ("verified", "t-ve"), ("measured", "t-me"), ("simulated", "t-si")])
-    add("Evidence chips", "<code>&lt;span class=\"t t-le\"&gt;</code>. The boards' set (assumed, worked out, missing, verified, measured, simulated) plus three a lesson needs: from the lecture, our check, illustration. Each differs by border style as well as colour.",
+    chips = "".join(R.chip(t) for t in ("Measured", "Simulated", "Planning estimate", "Assumed", "Not known", "Illustrative"))
+    add("Evidence labels", "<code>R.chip(\"Measured\")</code>. The six house labels; each differs by border style as well as colour. Earlier chip words render as one of them: counted, from the data, from the run and our check as Measured; worked out as Planning estimate; from the lecture as Assumed; illustration as Illustrative; missing as Not known.",
         f'<div class="tags">{chips}</div>')
     add("Equation, reasoning steps and the Be careful line", "<code>.ck-eq</code>, <code>ol.ck-steps</code>, <code>p.ck-careful</code>. The boards show an equation as a dark block with its words beside it.",
         '<div class="ck-wide">' + R.block_html({"type": "eq", "text": "∇f(x*) + λ₁ ∇h₁(x*) + … + λₘ ∇hₘ(x*) = 0"})
