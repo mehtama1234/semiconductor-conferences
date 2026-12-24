@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3a2e26">
+<title>MTIA 300 source review packet — 2026-09-06 · Semiconductor conference atlas</title>
+<meta name="description" content="This page shows the file reports/mtia300-source-review-packet.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Semiconductor conference atlas">
+<meta property="og:title" content="MTIA 300 source review packet — 2026-09-06 · Semiconductor conference atlas">
+<meta property="og:description" content="This page shows the file reports/mtia300-source-review-packet.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:url" content="https://mehtama1234.github.io/semiconductor-conferences/notes/reports-mtia300-source-review-packet.html">
+<meta property="og:image" content="https://mehtama1234.github.io/semiconductor-conferences/presentation/slides/01-cover.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Semiconductor conference atlas: 582 papers from ISCA, DAC and ICCAD, sorted into 10 themes and six directions to watch.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mehtama1234.github.io/semiconductor-conferences/notes/reports-mtia300-source-review-packet.html">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/boards.css">
+<link rel="stylesheet" href="../kit/course.css">
+<link rel="stylesheet" href="../kit/slides.css">
+<link rel="stylesheet" href="../kit/math/katex.min.css">
+<link rel="stylesheet" href="../kit/site.css">
+<script>try{var t=localStorage.getItem('course-kit-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-kit="boards">
+<a class="ck-skip" href="#main">Skip to the content</a>
+<div class="root">
+<header class="rs-hero"><div class="rs-top"><a class="rs-brand" href="../earlier-index.html"><i>Si</i>Semiconductor conference atlas</a><span class="rs-r"><nav class="ck-nav" aria-label="Main sections of the site"><a href="../earlier-index.html">The big picture</a><a href="../themes.html">Themes</a><a href="../subthemes.html">Subthemes</a><a href="../deep-reads.html">Deep reads</a><a href="../directions.html">What to watch</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></nav><button type="button" class="ck-theme" aria-label="Change colour theme">Theme: auto</button></span></div><div class="rs-hg"><div><p class="eb">Research note</p><h1 class="rs-h1 long" id="page-title">MTIA 300 source review packet — 2026-09-06. <i>This page shows the file reports/mtia300-source-review-packet.md from the repository, laid out for reading.</i></h1><p class="rs-lede">The words, numbers and sources are as the file has them.</p></div><ol class="ck-cards" aria-label="The numbers this page turns on"><svg viewBox="0 0 520 380" aria-hidden="true" preserveAspectRatio="none"><path d="M236 78 C 260 84, 260 128, 284 134"/></svg><li class="ck-card"><p class="k">1 · On this page</p><b>4 cards</b><span>each one stands alone</span></li><li class="ck-card"><p class="k">2 · Reading time</p><b>2 min</b><span>308 words at 200 a minute</span></li></ol></div></header>
+<main id="main" class="ck-main" tabindex="-1">
+<nav class="rs-selbar" aria-label="About this page"><span class="rs-sel"><b>You are here</b><a href="../course-map.html">Every page</a> › <a href="../notes.html">Every research note</a></span><span class="rs-crumb">Research note</span></nav><div class="ck-doc"> 
+
+
+<p>Paper ID: <code>isca-2026-program-069</code>.
+DOI: <code>10.1109/ISCA66397.2026.00085</code>.
+Status: selected full-text fields revised; independent review pending.</p>
+<p>The <a href="https://aisystemcodesign.github.io/papers/MTIA300_ISCA2026.pdf">author-hosted paper</a>
+is linked directly from the
+<a href="https://engineering.fb.com/2026/08/24/networking-traffic/mtia-300-meta-training-chip-built-in-nics/">official company article</a>. The adjudicated row now cites the author paper and records section/table
+locators.</p><p>The company article remains supplemental. Its exact 940 GB/s and
+less-than-0.5% figures were removed from the paper-derived metric list because
+they were not established as exact values in the sections inspected.</p>
+<div class="rs-sh"><h2 class="rs-h2">Extracted conditions and counterexamples</h2></div>
+<div class="ck-grid g2"><article class="card"><p class="rs-k">Section V.D.1, PDF pages 10–11</p><p>the reported 3.9× communication advantage uses
+  a roughly 150B-parameter recommendation model, H100 baseline<span class="ck-gloss"> (the existing method a new result is compared against)</span>, 40 accelerators,
+  and local batch 6,144. Both implementations use TorchRec and TorchInductor;
+  the optimizer is distributed Shampoo. This is a communication result.</p></article><article class="card"><p class="rs-k">Section V.C, PDF page 10</p><p>overlap evaluation executes 1,000 TF32 GEMMs of
+  shape 4K×4K×4K with collectives on 16 accelerators. Do not generalize this
+  microbenchmark to arbitrary concurrent workloads.</p></article><article class="card"><p class="rs-k">Section V.B, PDF page 10</p><p>small messages favor H100/NCCL over MTIA/HCCL in
+  the reported comparison. The authors identify unfinished software optimization.</p></article><article class="card"><p class="rs-k">Section VI, PDF pages 12–13</p><p>limitations include compute-heavy workloads,
+  emerging low-precision formats, numerical parity, eager-mode overhead, and
+  batch-size/convergence tradeoffs.</p></article></div>
+<div class="rs-sh"><h2 class="rs-h2">Outstanding review work</h2></div>
+<p>Tables I and IV were visually inspected from rendered PDF pages 4 and 11. Hardware dimensions, memory, clock, and TDP are recorded in the technical row;
+TDP is not a workload energy measurement.</p><p>Table IV's ratios are cost-normalized
+performance, with differing trainer counts/local batches and a constant global
+batch. Cost inputs and amortization assumptions remain unresolved; no independent
+cost advantage is inferred.</p>
+<ol>
+<li>Recover cost-accounting inputs if available; otherwise retain the limitation.</li>
+<li>Verify original source passages against each revised field.</li>
+<li>Provide the revised record, source passages, taxonomy branch, and neighboring
+   category to independent reviewers under the existing protocol. No independent
+   verdict has been obtained in this packet.</li>
+</ol><p class="mut">Written as <a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/reports/mtia300-source-review-packet.md">reports/mtia300-source-review-packet.md</a> in the course repository.</p>
+
+
+</div>
+</main>
+<footer class="rs-close"><p class="eb">This page, in one line</p><p class="rs-h2" style="max-width:26em">This page shows the file reports/mtia300-source-review-packet.md from the repository, laid out for reading.</p><div class="ck-next"><a href="reports-learning-index-v0.html"><span class="rs-k" style="color:var(--peach)">Previous</span><b>Semiconductor conference learning index — v0</b></a><a class="r" href="reports-p2-recovery-batch-1-2026-09-07.html"><span class="rs-k" style="color:var(--peach)">Next</span><b>P2 recovery routing batch 1 — 2026-09-07</b></a></div><div class="rs-btns"><a class="ck-btn pri" href="../notes.html">Back to Every research note</a></div><p class="rs-src">Built from 582 paper records coded from ISCA 2026, DAC 2026 and ICCAD 2025 (ICCAD 2026 papers were not yet public). Most records come from official program descriptions; see “How deep the reading went”. The papers belong to their authors.</p><p class="ck-footlinks"><a href="https://github.com/mehtama1234/semiconductor-conferences">Source on GitHub</a><a href="../earlier-index.html">The big picture</a><a href="../course-map.html">Every page</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></p></footer>
+</div>
+<script src="../kit/charts.js"></script>
+<script src="../kit/course.js"></script>
+<script src="../kit/site.js"></script>
+</body>
+</html>

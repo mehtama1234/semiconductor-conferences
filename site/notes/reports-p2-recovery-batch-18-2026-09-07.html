@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3a2e26">
+<title>P2 recovery routing batch 18 — 2026-09-07 · Semiconductor conference atlas</title>
+<meta name="description" content="This page shows the file reports/p2-recovery-batch-18-2026-09-07.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Semiconductor conference atlas">
+<meta property="og:title" content="P2 recovery routing batch 18 — 2026-09-07 · Semiconductor conference atlas">
+<meta property="og:description" content="This page shows the file reports/p2-recovery-batch-18-2026-09-07.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:url" content="https://mehtama1234.github.io/semiconductor-conferences/notes/reports-p2-recovery-batch-18-2026-09-07.html">
+<meta property="og:image" content="https://mehtama1234.github.io/semiconductor-conferences/presentation/slides/01-cover.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Semiconductor conference atlas: 582 papers from ISCA, DAC and ICCAD, sorted into 10 themes and six directions to watch.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mehtama1234.github.io/semiconductor-conferences/notes/reports-p2-recovery-batch-18-2026-09-07.html">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/boards.css">
+<link rel="stylesheet" href="../kit/course.css">
+<link rel="stylesheet" href="../kit/slides.css">
+<link rel="stylesheet" href="../kit/math/katex.min.css">
+<link rel="stylesheet" href="../kit/site.css">
+<script>try{var t=localStorage.getItem('course-kit-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-kit="boards">
+<a class="ck-skip" href="#main">Skip to the content</a>
+<div class="root">
+<header class="rs-hero"><div class="rs-top"><a class="rs-brand" href="../earlier-index.html"><i>Si</i>Semiconductor conference atlas</a><span class="rs-r"><nav class="ck-nav" aria-label="Main sections of the site"><a href="../earlier-index.html">The big picture</a><a href="../themes.html">Themes</a><a href="../subthemes.html">Subthemes</a><a href="../deep-reads.html">Deep reads</a><a href="../directions.html">What to watch</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></nav><button type="button" class="ck-theme" aria-label="Change colour theme">Theme: auto</button></span></div><div class="rs-hg"><div><p class="eb">Research note</p><h1 class="rs-h1" id="page-title">P2 recovery routing batch 18 — 2026-09-07</h1><p class="rs-lede">This page shows the file reports/p2-recovery-batch-18-2026-09-07.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.</p></div><ol class="ck-cards" aria-label="The numbers this page turns on"><svg viewBox="0 0 520 380" aria-hidden="true" preserveAspectRatio="none"><path d="M236 78 C 260 84, 260 128, 284 134"/></svg><li class="ck-card"><p class="k">1 · Table</p><b>10 rows</b><span>one per case</span></li><li class="ck-card"><p class="k">2 · Reading time</p><b>2 min</b><span>389 words at 200 a minute</span></li></ol></div></header>
+<main id="main" class="ck-main" tabindex="-1">
+<nav class="rs-selbar" aria-label="About this page"><span class="rs-sel"><b>You are here</b><a href="../course-map.html">Every page</a> › <a href="../notes.html">Every research note</a></span><span class="rs-crumb">Research note</span></nav><div class="ck-doc"> 
+
+
+<p>This tranche routes ten ISCA records across sparse embeddings, spatial audio,
+event-driven sensing, video super-resolution, programmable IPUs, private
+inference<span class="ck-gloss"> (running a trained AI model to get answers)</span>, and fully homomorphic-encryption accelerators.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Priority</th>
+<th>Paper ID</th>
+<th>Title</th>
+<th>Evidence needed before quantitative use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td><code>isca-2026-program-115</code></td>
+<td>ParetoES: Hardware-Accelerated Sparse Embedding Similarity via Pareto-Optimal Pruning</td>
+<td>Embedding models/datasets, pruning objective, recall/quality, hardware target, latency<span class="ck-gloss"> (the wait for one result)</span>/energy, and dense/sparse baselines</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td><code>isca-2026-program-116</code></td>
+<td>ECHO: Efficient Head-Orientation-Guided Real-Time Sound Spatialization for Virtual Reality</td>
+<td>Audio/VR traces, head-motion latency, spatialization quality, DSP/accelerator<span class="ck-gloss"> (a chip or block built to do one kind of work fast)</span> target, power, and software baseline<span class="ck-gloss"> (the existing method a new result is compared against)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td><code>isca-2026-program-117</code></td>
+<td>DESSCam: An Event-Driven Architecture with In-Sensor Epitopological Sparse Sampling to Break the Latency-Power Tradeoff in Eye Tracking</td>
+<td>Sensor/process, eye-tracking dataset, event/sampling policy, accuracy/latency/power, and frame-based baseline</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td><code>isca-2026-program-118</code></td>
+<td>SLICE: A Selective Local Inference Framework with Codec Exploitation for Accelerating Video Super-Resolution</td>
+<td>Video dataset/quality metric, selection policy, codec reuse, hardware/runtime, latency/energy, and full-inference baseline</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td><code>isca-2026-program-119</code></td>
+<td>Enabling Continuous, In-Field Introspection: The Programmable IPU Architecture</td>
+<td>IPU architecture, observability probes, production workload, overhead/coverage, programmability, and static-monitor baseline</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td><code>isca-2026-program-120</code></td>
+<td>FEnc2: Unifying Data Packing for Efficient Private Inference via Convolution and Architecture-Aware Fragment Encoding</td>
+<td>Cryptosystem/threat model, model/task suite, packing/encoding, accelerator, accuracy/security, latency/communication, and prior private-inference baseline</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td><code>isca-2026-program-121</code></td>
+<td>FlashTFHE: A Scalable Architecture for Efficient Multi-bit Fully Homomorphic Encryption</td>
+<td>TFHE parameters, multi-bit scheme, workload circuits, flash/memory target, bootstrapping latency/energy, and CPU<span class="ck-gloss"> (the general-purpose processor that runs ordinary programs)</span>/GPU<span class="ck-gloss"> (a chip with thousands of small arithmetic units, first built for graphics)</span>/ASIC<span class="ck-gloss"> (a chip made for one job)</span> baselines</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td><code>isca-2026-program-122</code></td>
+<td>Unlocking Pipeline Parallelism for Bootstrapping: A Pipelined Multi-Chiplet TFHE Accelerator</td>
+<td>Chiplet topology, TFHE parameters, pipeline schedule, interconnect, throughput<span class="ck-gloss"> (how much work is finished per second)</span>/latency/area, and monolithic baseline</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td><code>isca-2026-program-123</code></td>
+<td>HE²: A Communication-Light Heterogeneous Architecture for Efficient Fully Homomorphic Encryption</td>
+<td>FHE<span class="ck-gloss"> (fully homomorphic encryption: computing on data while it stays encrypted)</span> scheme/parameters, CPU/accelerator split, communication model, circuit suite, security/correctness, and homogeneous baseline</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td><code>isca-2026-program-124</code></td>
+<td>HyperDrive: Hierarchical Exploitation of Memory Efficiency for GPU-Based FHE Acceleration</td>
+<td>GPU/memory hierarchy, FHE workload, tiling/compression, capacity and bandwidth<span class="ck-gloss"> (how many bytes a link can move per second)</span>, latency/energy, and unoptimized GPU baseline</td>
+</tr>
+</tbody>
+</table>
+<p>These are source-recovery priorities and condition checklists, not technical
+rankings or temporal trend evidence.</p><p class="mut">Written as <a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/reports/p2-recovery-batch-18-2026-09-07.md">reports/p2-recovery-batch-18-2026-09-07.md</a> in the course repository.</p>
+
+
+</div>
+</main>
+<footer class="rs-close"><p class="eb">This page, in one line</p><p class="rs-h2" style="max-width:26em">This page shows the file reports/p2-recovery-batch-18-2026-09-07.md from the repository, laid out for reading.</p><div class="ck-next"><a href="reports-p2-recovery-batch-17-2026-09-07.html"><span class="rs-k" style="color:var(--peach)">Previous</span><b>P2 recovery routing batch 17 — 2026-09-07</b></a><a class="r" href="reports-p2-recovery-batch-19-2026-09-07.html"><span class="rs-k" style="color:var(--peach)">Next</span><b>P2 recovery routing batch 19 — 2026-09-07</b></a></div><div class="rs-btns"><a class="ck-btn pri" href="../notes.html">Back to Every research note</a></div><p class="rs-src">Built from 582 paper records coded from ISCA 2026, DAC 2026 and ICCAD 2025 (ICCAD 2026 papers were not yet public). Most records come from official program descriptions; see “How deep the reading went”. The papers belong to their authors.</p><p class="ck-footlinks"><a href="https://github.com/mehtama1234/semiconductor-conferences">Source on GitHub</a><a href="../earlier-index.html">The big picture</a><a href="../course-map.html">Every page</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></p></footer>
+</div>
+<script src="../kit/charts.js"></script>
+<script src="../kit/course.js"></script>
+<script src="../kit/site.js"></script>
+</body>
+</html>

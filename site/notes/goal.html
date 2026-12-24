@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3a2e26">
+<title>End-to-end goal: semiconductor conference intelligence · Semiconductor conference atlas</title>
+<meta name="description" content="This page shows the file GOAL.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Semiconductor conference atlas">
+<meta property="og:title" content="End-to-end goal: semiconductor conference intelligence · Semiconductor conference atlas">
+<meta property="og:description" content="This page shows the file GOAL.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:url" content="https://mehtama1234.github.io/semiconductor-conferences/notes/goal.html">
+<meta property="og:image" content="https://mehtama1234.github.io/semiconductor-conferences/presentation/slides/01-cover.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Semiconductor conference atlas: 582 papers from ISCA, DAC and ICCAD, sorted into 10 themes and six directions to watch.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mehtama1234.github.io/semiconductor-conferences/notes/goal.html">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/boards.css">
+<link rel="stylesheet" href="../kit/course.css">
+<link rel="stylesheet" href="../kit/slides.css">
+<link rel="stylesheet" href="../kit/math/katex.min.css">
+<link rel="stylesheet" href="../kit/site.css">
+<script>try{var t=localStorage.getItem('course-kit-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-kit="boards">
+<a class="ck-skip" href="#main">Skip to the content</a>
+<div class="root">
+<header class="rs-hero"><div class="rs-top"><a class="rs-brand" href="../earlier-index.html"><i>Si</i>Semiconductor conference atlas</a><span class="rs-r"><nav class="ck-nav" aria-label="Main sections of the site"><a href="../earlier-index.html">The big picture</a><a href="../themes.html">Themes</a><a href="../subthemes.html">Subthemes</a><a href="../deep-reads.html">Deep reads</a><a href="../directions.html">What to watch</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></nav><button type="button" class="ck-theme" aria-label="Change colour theme">Theme: auto</button></span></div><div class="rs-hg"><div><p class="eb">Research note</p><h1 class="rs-h1 long" id="page-title">End-to-end goal: semiconductor conference intelligence. <i>This page shows the file GOAL.md from the repository, laid out for reading.</i></h1><p class="rs-lede">The words, numbers and sources are as the file has them.</p></div><ol class="ck-cards" aria-label="The numbers this page turns on"><svg viewBox="0 0 520 380" aria-hidden="true" preserveAspectRatio="none"><path d="M236 78 C 260 84, 260 128, 284 134"/></svg><li class="ck-card"><p class="k">1 · Sections</p><b>12 parts</b><span>each heading states its point</span></li><li class="ck-card"><p class="k">2 · Reading time</p><b>8 min</b><span>1,689 words at 200 a minute</span></li></ol></div></header>
+<main id="main" class="ck-main" tabindex="-1">
+<nav class="rs-selbar" aria-label="About this page"><span class="rs-sel"><b>You are here</b><a href="../course-map.html">Every page</a> › <a href="../notes.html">Every research note</a></span><span class="rs-crumb">Research note</span></nav><div class="ck-doc"> 
+
+
+<div class="rs-sh"><h2 class="rs-h2">North-star goal</h2></div>
+<p>Current editorial priority after user reading feedback: the existing authored
+coverage does not meet the requested explanatory depth. Reopen subtheme and
+paper writing for a comprehension-focused pass.</p><p>Explain the computation and
+mechanism step by step before presenting measurements and caveats; preserve
+source boundaries and clearly label illustrative reasoning. Do not report
+the presence of 113 authored subjects as completion of this writing requirement.</p>
+<p>Build a first-principles, page-backed research intelligence system that explains
+how ISCA, DAC, and ICCAD papers collectively change the design of computing and
+semiconductor systems over time. The system must connect workload and objective
+to representation, mechanism, data movement, physical realization, and observed
+tradeoffs; organize those mechanisms into themes, subthemes, and finer
+capabilities; and turn the evidence into durable long-term insights that can be
+strengthened, split, falsified, or abandoned as new editions arrive.</p>
+<p>The finished product is a connected research atlas. A reader moves from a
+conceptual first principle to a theme page, from that page to a mechanism and
+paper, from the paper to source-backed conditions and limitations, and from
+there to a cross-conference interpretation and a clearly bounded long-term
+hypothesis. The governing research program is documented in
+<a href="reports-end-to-end-research-program-v1.html"><code>reports/end-to-end-research-program-v1.md</code></a>.</p>
+<p>This goal is complete only when the repository can answer what the field is
+learning to make executable, where those loops fail, and which apparent changes
+survive comparable evidence over time. A reproducible package, paper count,
+taxonomy, or deterministic validation pass is necessary infrastructure but is
+not the goal itself.</p>
+<p>The reader-facing entrypoint is <a href="../guide/research-atlas-index-v1.html"><code>reports/research-atlas-index-v1.md</code></a>.</p>
+<p>Build a dated, reproducible research intelligence system that explains what ISCA,
+DAC, and ICCAD papers contribute, how their technical mechanisms relate, and what
+the evidence supports about the direction of semiconductor and computer-system
+research. A reader should be able to move from a high-level conclusion to a
+technical explanation, then to the exact paper, source passage, experimental
+conditions, and review decision supporting it.</p>
+<p>The final deliverable combines a paper inventory, a shared technical taxonomy,
+deep conference and topic pages, comparisons across editions, and a traceable
+synthesis. Coverage gaps and unresolved claims are part of the deliverable.</p>
+<div class="rs-sh"><h2 class="rs-h2">Questions to answer</h2></div>
+<ol>
+<li>What problems are researchers solving, and what concrete methods, artifacts,
+   architectures, and design flows do they propose?</li>
+<li>What themes, subthemes, and finer technical capabilities connect the papers?
+   Where do superficially similar papers solve different problems?</li>
+<li>How do architecture, EDA<span class="ck-gloss"> (electronic design automation: the software that designs and checks chips)</span>, compiler/runtime, memory/interconnect, packaging,
+   physical design, reliability, security, and AI-assisted design interact?</li>
+<li>What workloads, hardware assumptions, baselines, evaluation budgets, and
+   accuracy or correctness conditions constrain each reported result?</li>
+<li>Where do conferences provide complementary evidence, contradictory findings,
+   or unresolved tradeoffs?</li>
+<li>Which changes across editions survive equivalent collection and coding, and
+   which apparent changes could reflect missing evidence or program composition?</li>
+<li>What should a technically engaged reader learn, investigate, or reproduce next?</li>
+</ol>
+<div class="rs-sh"><h2 class="rs-h2">Scope and evidence contract</h2></div>
+<ul>
+<li>Use 2026 corpora when publicly available. Keep ICCAD 2025 as an explicit
+  fallback until a dated official check supports adding 2026. Preserve editions
+  separately and retain historical evidence.</li>
+<li>Inventory every in-scope paper and track collection, coding, and review states.
+  Pursue technical coding across accessible records; record inaccessible and
+  insufficient sources individually. Selected samples remain labeled as samples.</li>
+<li>Preserve paper ID, title, authors, conference, edition, DOI/publisher identity,
+  source URL, capture date, access status, and evidence tier.</li>
+<li>Distinguish metadata, descriptions, abstracts, full papers, artifacts,
+  institutional sources, company claims, and secondary discovery.</li>
+<li>Code problem, method/artifact, workload, hardware/process assumptions,
+  baselines, metrics, limitations, and theme → subtheme → sub-subtheme. Leave
+  unsupported fields explicitly unknown rather than supplying assumptions.</li>
+<li>Separate direct evidence, interpretation, and hypothesis. Trace substantive
+  conclusions to records and preserve contradictions and negative results.</li>
+<li>Paper counts are not market share, adoption, importance, or success. Title
+  shifts route investigation; temporal claims require comparable evidence.</li>
+<li>Preserve permitted evidence without bypassing access restrictions. Software
+  consistency checks do not establish technical truth or independent acceptance.</li>
+</ul>
+<div class="rs-sh"><h2 class="rs-h2">Recovered checkpoint — 2026-09-07 (supersedes the initial recovery snapshot)</h2></div>
+<table>
+<thead>
+<tr>
+<th>Corpus</th>
+<th style="text-align: right;">Inventory</th>
+<th style="text-align: right;">Technically coded sample</th>
+<th>Main limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ISCA 2026</td>
+<td style="text-align: right;">173</td>
+<td style="text-align: right;">17</td>
+<td>Mixed primary, institutional, company, and artifact sources; three secondary-only papers remain outside this sample; full-paper conditions remain open</td>
+</tr>
+<tr>
+<td>DAC 2026</td>
+<td style="text-align: right;">543</td>
+<td style="text-align: right;">544</td>
+<td>Official descriptions captured across the inventory; current DAC descriptions are now technically coded, with full-paper conditions still pending</td>
+</tr>
+<tr>
+<td>ICCAD 2025 fallback</td>
+<td style="text-align: right;">319</td>
+<td style="text-align: right;">21</td>
+<td>Most fallback records remain metadata-only; ICCAD 2026 paper corpus is not publicly available</td>
+</tr>
+</tbody>
+</table>
+<p>The current 582-record selected sample spans ten taxonomy themes: DAC 544, ISCA 17,
+and ICCAD 21. ISCA has 171 DOI matches.</p><p>Historical inventories contain 135 ISCA
+2025 and 419 DAC 2025 records; only 24 DAC 2025 records have substantive
+descriptions. All coded records await independent review; deterministic preflight
+is 582 pass / 0 review and is not an acceptance judgment.</p><p>The paper-level queue
+covers all 1,589 inventory records, with 31 supplementary assessments and 25
+dated recovery attempts. Validation and 169 tests passed at that recovered
+checkpoint; these established consistency, not correctness of the scientific
+interpretations.</p><p>Later verification results are recorded in the editorial audit. The initial 72-record/276-ICCAD snapshot is retained in git history, not treated as
+the current state.</p>
+<p>The subsequent 2026-09-07 editorial passes supply authored text
+for all 113 observed subjects and dated reading-card corrections for 173 papers.
+Authored text is not uniformly deep explanation: collection-wide rewriting
+remains open. All ten parent themes now have connected editorial
+cost, quality, capacity, correctness and evidence discussions with bounded hypotheses,
+not accepted cross-conference time trends.
+This does not complete the goal: those corrections remain separate from original
+coding, independent acceptance is still pending, and cross-theme synthesis and
+historical comparison require further reconciliation. See
+<a href="reports-editorial-audit-v1.html"><code>reports/editorial-audit-v1.md</code></a> for source-specific
+changes and verified checks. Page coverage must not replace the evidence contract
+or any completion requirement below.</p>
+<div class="rs-sh"><h2 class="rs-h2">Subgoal 1 — Establish a trustworthy recovered checkpoint</h2></div>
+<p>Reconcile report counts, evidence labels, and progress descriptions with the
+ledgers. Verify MTIA 300 identity and source references, regenerate derived
+reports, and preserve a coherent checkpoint.</p>
+<p>Done when reports agree with the current ledger, known stale instructions are
+corrected, validation and tests pass, and a dated execution record names remaining
+work. Review the diff before committing each scoped increment; exclude unrelated
+work.</p>
+<div class="rs-sh"><h2 class="rs-h2">Subgoal 2 — Make coverage and priorities explicit</h2></div>
+<p>Build a paper-level queue from inventories and synthesis references. Track
+collection, identity resolution, coding, evidence depth, and independent review
+separately.</p><p>Prioritize central synthesis claims, the five unresolved ISCA secondary papers,
+missing DOI matches, underrepresented categories, and potential counterexamples. Use a documented stable order within priority groups instead of discoverability.</p>
+<p>Done when every inventory record has a disposition and every queued task names
+its paper, evidence gap, priority reason, and next action. Distinguish accessible
+but uncoded records from inaccessible records. Report coverage and selection bias
+by conference, edition, and evidence tier.</p>
+<div class="rs-sh"><h2 class="rs-h2">Subgoal 3 — Establish paper-level technical evidence</h2></div>
+<p>Recover primary sources and extract passage, section, figure, or table references.
+For numerical claims capture baseline<span class="ck-gloss"> (the existing method a new result is compared against)</span>, workload/model, platform/process, scale,
+precision/accuracy, units, evaluation budget, and tradeoffs. Distinguish
+communication speedup from end-to-end speedup, simulation from silicon, and
+company reporting from independent reproduction.</p>
+<p>Done when accessible records are coded or explicitly insufficient, and every
+retained headline metric has its conditions or is narrowed/removed. Unavailable
+sources need dated attempt records and revisit conditions. The first milestone
+is evidence-depth resolution for the papers anchoring the six synthesis directions.</p>
+<div class="rs-sh"><h2 class="rs-h2">Subgoal 4 — Refine the taxonomy and deep explanations</h2></div>
+<p>Apply consistent mechanism-based classification. Preserve secondary relationships
+without silently double-counting papers; document neighboring-category decisions,
+disagreements, and taxonomy revisions. Organize deep pages around the problem,
+mechanism, representative papers, evaluation, tradeoffs, failure modes, and open
+questions. Explain conference complementarity with edition and evidence labels.</p>
+<p>Done when coded records resolve to documented taxonomy branches, each major
+direction has a deep page and claim-to-paper map, and every conference has a
+coherent reading path. Thinly evidenced branches remain visibly provisional.</p>
+<div class="rs-sh"><h2 class="rs-h2">Subgoal 5 — Independently challenge and resolve the evidence</h2></div>
+<p>Prepare source-grounded packets under the existing judge protocol. Review paper
+identity, fields, numbers, taxonomy, and inference<span class="ck-gloss"> (running a trained AI model to get answers)</span> limits.</p><p>Record reviewer
+identity/method and independence. Preserve objections, record revisions, and
+resolution decisions.</p><p>Use independent judges and human checks as specified by
+the protocol when available; otherwise finish packets and keep acceptance pending.</p>
+<p>Done when each record used for an accepted synthesis claim meets the protocol,
+and disagreements are resolved or explicitly excluded. Deterministic preflight
+and same-model criticism never count as independent acceptance.</p>
+<div class="rs-sh"><h2 class="rs-h2">Subgoal 6 — Establish defensible temporal comparisons</h2></div>
+<p>Define populations, paper types, taxonomy, and collection/sampling rules before
+assessing direction. Collect equivalent ISCA and DAC 2025/2026 evidence, starting
+with central technical directions.</p><p>Track missingness and exclusions, match
+evidence tiers, report denominators, and assess sensitivity to scope and missing
+data. Add ICCAD comparisons only when comparable corpora exist.</p>
+<p>Done when each temporal conclusion has comparable coding, review, denominators,
+and sensitivity limits. Where these cannot be obtained, publish an explicit
+insufficient-evidence result. Title frequency alone cannot satisfy this subgoal.</p>
+<div class="rs-sh"><h2 class="rs-h2">Subgoal 7 — Publish the dated intelligence package</h2></div>
+<p>Rewrite the synthesis around conclusions surviving extraction and review. For
+each direction explain mechanisms, supporting and conflicting cases, conference
+contributions, confidence, temporal status, limitations, and next research
+questions.</p><p>Deliver inventories, source ledgers, taxonomy/coding guide, deep pages,
+evidence/review maps, temporal comparisons, and a central reading index. Include
+reproducible build/validation commands and a dated coverage report.</p>
+<p>Done when substantive conclusions are traceable, acceptance gates are reported,
+links/identities resolve, derived artifacts reproduce, and gaps remain visible.
+A bounded evidence assessment may be complete while specific trend questions
+remain unanswered; it must not claim full-corpus technical analysis while records
+remain inaccessible or uncoded.</p>
+<div class="rs-sh"><h2 class="rs-h2">Execution and progress</h2></div>
+<p>Work in bounded batches naming the records or claims being improved. Update
+evidence, dependent reports, coverage, and the execution log after each batch;
+run proportionate checks and preserve a reviewable checkpoint. Pages written and
+tests passed do not measure scientific confidence.</p>
+<p>Immediate sequence: checkpoint reconciliation → coverage/claim queue → primary
+evidence for synthesis anchors → review packets. Historical collection and
+additional coding follow the same evidence contract. Track review availability
+separately so collection and packet preparation can continue.</p>
+<p>Current progress and concrete tasks live in
+<a href="reports-execution-plan.html"><code>reports/execution-plan.md</code></a>.
+The current requirement matrix and release boundary are in
+<a href="reports-release-readiness-v1.html"><code>reports/release-readiness-v1.md</code></a> and
+<a href="reports-evidence-gap-register-v1.html"><code>reports/evidence-gap-register-v1.md</code></a>.</p><p class="mut">Written as <a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/GOAL.md">GOAL.md</a> in the course repository.</p>
+
+
+</div>
+</main>
+<footer class="rs-close"><p class="eb">This page, in one line</p><p class="rs-h2" style="max-width:26em">This page shows the file GOAL.md from the repository, laid out for reading.</p><div class="ck-next"><a class="r" href="readme.html"><span class="rs-k" style="color:var(--peach)">Next</span><b>Semiconductor Conference Intelligence</b></a></div><div class="rs-btns"><a class="ck-btn pri" href="../notes.html">Back to Every research note</a></div><p class="rs-src">Built from 582 paper records coded from ISCA 2026, DAC 2026 and ICCAD 2025 (ICCAD 2026 papers were not yet public). Most records come from official program descriptions; see “How deep the reading went”. The papers belong to their authors.</p><p class="ck-footlinks"><a href="https://github.com/mehtama1234/semiconductor-conferences">Source on GitHub</a><a href="../earlier-index.html">The big picture</a><a href="../course-map.html">Every page</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></p></footer>
+</div>
+<script src="../kit/charts.js"></script>
+<script src="../kit/course.js"></script>
+<script src="../kit/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3a2e26">
+<title>Semiconductor Conference Intelligence · Semiconductor conference atlas</title>
+<meta name="description" content="This page shows the file README.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Semiconductor conference atlas">
+<meta property="og:title" content="Semiconductor Conference Intelligence · Semiconductor conference atlas">
+<meta property="og:description" content="This page shows the file README.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:url" content="https://mehtama1234.github.io/semiconductor-conferences/notes/readme.html">
+<meta property="og:image" content="https://mehtama1234.github.io/semiconductor-conferences/presentation/slides/01-cover.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Semiconductor conference atlas: 582 papers from ISCA, DAC and ICCAD, sorted into 10 themes and six directions to watch.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mehtama1234.github.io/semiconductor-conferences/notes/readme.html">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/boards.css">
+<link rel="stylesheet" href="../kit/course.css">
+<link rel="stylesheet" href="../kit/slides.css">
+<link rel="stylesheet" href="../kit/math/katex.min.css">
+<link rel="stylesheet" href="../kit/site.css">
+<script>try{var t=localStorage.getItem('course-kit-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-kit="boards">
+<a class="ck-skip" href="#main">Skip to the content</a>
+<div class="root">
+<header class="rs-hero"><div class="rs-top"><a class="rs-brand" href="../earlier-index.html"><i>Si</i>Semiconductor conference atlas</a><span class="rs-r"><nav class="ck-nav" aria-label="Main sections of the site"><a href="../earlier-index.html">The big picture</a><a href="../themes.html">Themes</a><a href="../subthemes.html">Subthemes</a><a href="../deep-reads.html">Deep reads</a><a href="../directions.html">What to watch</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></nav><button type="button" class="ck-theme" aria-label="Change colour theme">Theme: auto</button></span></div><div class="rs-hg"><div><p class="eb">Research note</p><h1 class="rs-h1" id="page-title">Semiconductor Conference Intelligence. <i>This page shows the file README.md from the repository, laid out for reading.</i></h1><p class="rs-lede">The words, numbers and sources are as the file has them.</p></div><ol class="ck-cards" aria-label="The numbers this page turns on"><svg viewBox="0 0 520 380" aria-hidden="true" preserveAspectRatio="none"><path d="M236 78 C 260 84, 260 128, 284 134"/></svg><li class="ck-card"><p class="k">1 · Sections</p><b>3 parts</b><span>each heading states its point</span></li><li class="ck-card"><p class="k">2 · Reading time</p><b>2 min</b><span>402 words at 200 a minute</span></li></ol></div></header>
+<main id="main" class="ck-main" tabindex="-1">
+<nav class="rs-selbar" aria-label="About this page"><span class="rs-sel"><b>You are here</b><a href="../course-map.html">Every page</a> › <a href="../notes.html">Every research note</a></span><span class="rs-crumb">Research note</span></nav><div class="ck-doc"> 
+
+
+<p>Research project for ISCA, DAC, and ICCAD. Each conference has its own subfolder for source capture, normalized paper records, theme analysis, and deep explanatory pages. Shared taxonomy, provenance rules, and cross-conference synthesis live at the repository root.</p>
+<p>The operating center is the <a href="reports-end-to-end-research-program-v1.html">end-to-end research program</a>: a first-principles, page-backed atlas of mechanisms, constraints, feedback loops, cross-conference relationships, and long-term research insights.</p>
+<p>Start with the <a href="../guide/research-atlas-index-v1.html">research atlas index</a> for the complete reading and operating path.</p>
+<p>The project studies themes, subthemes, and sub-subthemes in semiconductor and computer-system research, then asks what those patterns imply about the direction of the field. The collection policy is 2026-first: use 2026 paper data when publicly available, and use the latest complete accessible edition as a clearly labeled fallback when it is not.</p><p>Initial labels are hypotheses until paper-level evidence is collected and adjudicated.</p>
+<div class="rs-sh"><h2 class="rs-h2">Structure</h2></div>
+<ul>
+<li><code>isca/</code> — International Symposium on Computer Architecture</li>
+<li><code>dac/</code> — Design Automation Conference</li>
+<li><code>iccad/</code> — International Conference on Computer-Aided Design</li>
+<li><code>data/</code> — shared taxonomy and cross-conference normalized data</li>
+<li><code>reports/</code> — cross-conference reports and synthesis</li>
+<li><code>scripts/</code> — collection, normalization, classification, and audit tools</li>
+</ul>
+<p>Do not treat conference-paper counts as market share, industrial adoption, or commercial success. Preserve source URLs, edition, identifiers, abstracts/metadata, dates, access status, evidence spans, confidence, and limits.</p>
+<div class="rs-sh"><h2 class="rs-h2">Reader website (site/)</h2></div>
+<p><code>python3 scripts/course_story/build.py all &lt;kokoro-model-folder&gt;</code> rebuilds the reader site in <code>site/</code>: a landing page that answers "what do these conferences say about where the field is going?", every theme, subtheme, deep read, direction and comparison article rendered from <code>reports/</code> in one house style, slides (present view, presenter view with notes, PDF, PowerPoint), a narrated video with captions, a share page, the <code>publish/</code> folder of web-served files, and an end-to-end browser test. Run <code>build.py pages</code> alone after regenerating any report.</p>
+<div class="rs-sh"><h2 class="rs-h2">Website</h2></div>
+<p><code>site/index.html</code> is the conference's start page, built from the signal-desk-ui kit: one page for each theme, a sources page
+with every number, its source and where in it, and the kit's own CSS, one script and fonts in <code>site/sd-kit/</code>. It makes
+no network request. The older pages stay in <code>site/</code>; the start page lists <code>earlier-index.html</code> and the pages its menu links to under "Earlier notes".</p>
+<p>To rebuild it, with a signal-desk-ui checkout beside this one (run <code>npm ci</code> there once):</p>
+<pre><code class="language-bash">scripts/build_site_from_kit.sh ../signal-desk-ui
+</code></pre>
+<p>Open <code>site/index.html</code> in a browser; the folder also works from any static host. <code>site/site.json</code> records the kit
+commit and the export date.</p><p class="mut">Written as <a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/README.md">README.md</a> in the course repository.</p>
+
+
+</div>
+</main>
+<footer class="rs-close"><p class="eb">This page, in one line</p><p class="rs-h2" style="max-width:26em">This page shows the file README.md from the repository, laid out for reading.</p><div class="ck-next"><a href="goal.html"><span class="rs-k" style="color:var(--peach)">Previous</span><b>End-to-end goal: semiconductor conference intelligence</b></a><a class="r" href="dac-readme.html"><span class="rs-k" style="color:var(--peach)">Next</span><b>DAC — Design Automation Conference</b></a></div><div class="rs-btns"><a class="ck-btn pri" href="../notes.html">Back to Every research note</a></div><p class="rs-src">Built from 582 paper records coded from ISCA 2026, DAC 2026 and ICCAD 2025 (ICCAD 2026 papers were not yet public). Most records come from official program descriptions; see “How deep the reading went”. The papers belong to their authors.</p><p class="ck-footlinks"><a href="https://github.com/mehtama1234/semiconductor-conferences">Source on GitHub</a><a href="../earlier-index.html">The big picture</a><a href="../course-map.html">Every page</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></p></footer>
+</div>
+<script src="../kit/charts.js"></script>
+<script src="../kit/course.js"></script>
+<script src="../kit/site.js"></script>
+</body>
+</html>

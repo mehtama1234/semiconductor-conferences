@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3a2e26">
+<title>Condition extraction batch 6 — 2026-09-07 · Semiconductor conference atlas</title>
+<meta name="description" content="This page shows the file reports/condition-extraction-batch-6-2026-09-07.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Semiconductor conference atlas">
+<meta property="og:title" content="Condition extraction batch 6 — 2026-09-07 · Semiconductor conference atlas">
+<meta property="og:description" content="This page shows the file reports/condition-extraction-batch-6-2026-09-07.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:url" content="https://mehtama1234.github.io/semiconductor-conferences/notes/reports-condition-extraction-batch-6-2026-09-07.html">
+<meta property="og:image" content="https://mehtama1234.github.io/semiconductor-conferences/presentation/slides/01-cover.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Semiconductor conference atlas: 582 papers from ISCA, DAC and ICCAD, sorted into 10 themes and six directions to watch.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mehtama1234.github.io/semiconductor-conferences/notes/reports-condition-extraction-batch-6-2026-09-07.html">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/boards.css">
+<link rel="stylesheet" href="../kit/course.css">
+<link rel="stylesheet" href="../kit/slides.css">
+<link rel="stylesheet" href="../kit/math/katex.min.css">
+<link rel="stylesheet" href="../kit/site.css">
+<script>try{var t=localStorage.getItem('course-kit-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-kit="boards">
+<a class="ck-skip" href="#main">Skip to the content</a>
+<div class="root">
+<header class="rs-hero"><div class="rs-top"><a class="rs-brand" href="../earlier-index.html"><i>Si</i>Semiconductor conference atlas</a><span class="rs-r"><nav class="ck-nav" aria-label="Main sections of the site"><a href="../earlier-index.html">The big picture</a><a href="../themes.html">Themes</a><a href="../subthemes.html">Subthemes</a><a href="../deep-reads.html">Deep reads</a><a href="../directions.html">What to watch</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></nav><button type="button" class="ck-theme" aria-label="Change colour theme">Theme: auto</button></span></div><div class="rs-hg"><div><p class="eb">Research note</p><h1 class="rs-h1" id="page-title">Condition extraction batch 6 — 2026-09-07</h1><p class="rs-lede">This page shows the file reports/condition-extraction-batch-6-2026-09-07.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.</p></div><ol class="ck-cards" aria-label="The numbers this page turns on"><svg viewBox="0 0 520 380" aria-hidden="true" preserveAspectRatio="none"><path d="M236 78 C 260 84, 260 128, 284 134"/></svg><li class="ck-card"><p class="k">1 · Table</p><b>6 rows</b><span>one per case</span></li><li class="ck-card"><p class="k">2 · Reading time</p><b>1 min</b><span>288 words at 200 a minute</span></li></ol></div></header>
+<main id="main" class="ck-main" tabindex="-1">
+<nav class="rs-selbar" aria-label="About this page"><span class="rs-sel"><b>You are here</b><a href="../course-map.html">Every page</a> › <a href="../notes.html">Every research note</a></span><span class="rs-crumb">Research note</span></nav><div class="ck-doc"> 
+
+
+<p>This sixth P1 batch records six repository/abstract-backed records where the
+source is useful for mechanism routing but does not expose enough paper-level
+conditions for quantitative comparison.</p>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Accessible evidence</th>
+<th>Conditions still required before quantitative use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DAC-1110 HLSArchOpt</td>
+<td>Pinned GitHub tree, README, HLS<span class="ck-gloss"> (high-level synthesis: turning ordinary program code into hardware)</span> script, top-level kernel, and stored synthesis reports</td>
+<td>Exact paper benchmark mapping, FPGA<span class="ck-gloss"> (a chip whose circuits can be rewired after it is made)</span>/device and tool versions, prompt/search budget, correctness checks, baseline<span class="ck-gloss"> (the existing method a new result is compared against)</span>, and whether stored reports are representative</td>
+</tr>
+<tr>
+<td>DAC-865 ParetoPilot</td>
+<td>Pinned GitHub README, entry point, HLS utility, sampling code, configuration, and AES Tcl</td>
+<td>Proceedings identity/author reconciliation, benchmark suite, search budget, model/version, PPA<span class="ck-gloss"> (power, performance and area: the three main costs of a chip design)</span> objective, synthesis settings, and result provenance</td>
+</tr>
+<tr>
+<td>DAC-1054 Icarus’s Wings</td>
+<td>Pinned repository README and complete tree for a hidden-prefix attack against MoE offloading</td>
+<td>Paper manuscript, attack/evaluation protocol, model and prefix construction, defenses, success metric, workload, and reproducible execution</td>
+</tr>
+<tr>
+<td>ICCAD-1094 Qudit framework</td>
+<td>Author publication abstract, CV identity, and HKUST citation metadata</td>
+<td>Full simulation equations, device parameters, gate-fidelity metric, baselines, optimization budget, and any fabricated-device evidence</td>
+</tr>
+<tr>
+<td>ICCAD-1111 NIMCH remapping</td>
+<td>NTU institutional abstract with title, authors, DOI, and mechanism</td>
+<td>Named baseline, circuit suite, thread/machine configuration, placement-quality tolerance, and full-flow runtime boundary</td>
+</tr>
+<tr>
+<td>ICCAD-1155 COPA</td>
+<td>NYCU institutional abstract and author-lab identity listing</td>
+<td>Testcases, pin/capacity model, congestion baseline, timing-closure criteria, routing success, and wirelength measurement conditions</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Recovery decision</h2></div>
+<p>These records remain in the P1 queue because each has a useful source route, but
+none supports a matched quantitative comparison yet. Repository inspection and
+abstract capture are preserved as provenance; no paper-level result is promoted.</p><p class="mut">Written as <a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/reports/condition-extraction-batch-6-2026-09-07.md">reports/condition-extraction-batch-6-2026-09-07.md</a> in the course repository.</p>
+
+
+</div>
+</main>
+<footer class="rs-close"><p class="eb">This page, in one line</p><p class="rs-h2" style="max-width:26em">This page shows the file reports/condition-extraction-batch-6-2026-09-07.md from the repository, laid out for reading.</p><div class="ck-next"><a href="reports-condition-extraction-batch-5-2026-09-07.html"><span class="rs-k" style="color:var(--peach)">Previous</span><b>Condition extraction batch 5 — 2026-09-07</b></a><a class="r" href="reports-condition-extraction-batch-7-2026-09-07.html"><span class="rs-k" style="color:var(--peach)">Next</span><b>Condition extraction batch 7 — 2026-09-07</b></a></div><div class="rs-btns"><a class="ck-btn pri" href="../notes.html">Back to Every research note</a></div><p class="rs-src">Built from 582 paper records coded from ISCA 2026, DAC 2026 and ICCAD 2025 (ICCAD 2026 papers were not yet public). Most records come from official program descriptions; see “How deep the reading went”. The papers belong to their authors.</p><p class="ck-footlinks"><a href="https://github.com/mehtama1234/semiconductor-conferences">Source on GitHub</a><a href="../earlier-index.html">The big picture</a><a href="../course-map.html">Every page</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></p></footer>
+</div>
+<script src="../kit/charts.js"></script>
+<script src="../kit/course.js"></script>
+<script src="../kit/site.js"></script>
+</body>
+</html>

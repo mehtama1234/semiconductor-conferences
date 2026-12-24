@@ -1,8 +1,8 @@
 # AI-assisted EDA
 
-This article explains the subject and then connects it to 59 papers in the selected research sample.
+This article explains the subject first. Then it links to the 59 papers on it in the selected research sample.
 
-A subtheme groups related technical problems. A mechanism describes the particular change proposed by a paper. The discussion below explains the subject; the linked paper records state the available evidence.
+A subtheme is a group of closely related technical problems. A mechanism is the specific change that a paper proposes. The explanation below describes the subject. The linked paper records say what evidence each paper has.
 
 [Definitions used in the paper records](../reading-guide-v1.md)
 
@@ -219,7 +219,7 @@ These are bounded interpretations, not measured ISCA–DAC–ICCAD growth trends
 
 ## Subthemes and how to study them
 
-Each link opens the subtheme discussion and its captured paper records. Explanatory depth varies: some papers have expanded individual explanations; others still have only brief discussion or evidence cards. Source locations and unresolved conditions remain visible.
+Each link opens a subtheme page with its paper records. Explanatory depth varies from paper to paper. Some papers have a long explanation of their own. Others have only a short note or an evidence card. Every page still shows where in the source each fact came from, and which test conditions are still unknown.
 
 ### [Learned design space exploration](../observed-subthemes/learned-design-space-exploration.md)
 
@@ -255,7 +255,7 @@ Each link opens the subtheme discussion and its captured paper records. Explanat
 
 ## Representative source-backed records
 
-The following reading set spans the available conferences and uses dated corrections where registered. These corrections improve the current reading view but do not change historical adjudication or establish independent acceptance. Each paper link opens its exact evidence card.
+The papers below come from each conference in the sample. Where a dated correction is on record, this list uses it. A correction makes the current reading more accurate. It does not change the earlier recorded decision about the paper. It also does not mean that an outside reviewer has accepted the paper. Each paper link opens that paper's evidence card.
 
 ## Paper cards: what changes and where it stops
 
@@ -274,12 +274,12 @@ The following reading set spans the available conferences and uses dated correct
 
 ## What the evidence supports
 
-These records identify proposed methods and the conditions recorded for them. A reported improvement should be interpreted with its comparison method, input size, hardware, and result-quality requirement. Missing fields are evidence gaps; a populated field can also state that a detail is unspecified.
+These records name each proposed method and the test conditions recorded for it. Read a reported improvement together with four things: what it was compared against, the input size, the hardware, and the result quality it had to reach. An empty field is a gap in the evidence. A filled field can also say that the source did not state a detail.
 
 ## Limits and next evidence
 
-The selected sample is uneven across conferences and source types. It cannot establish how fast a subject is growing. Repeated observations across comparable years, with the same inclusion rules and source depth, are needed for a time trend.
+The selected sample does not hold equal numbers of papers from each conference or from each kind of source. So it cannot show how fast a subject is growing. A trend over time needs the same count repeated across comparable years. Each of those years must use the same rules for which papers are included and how deeply they are read.
 
-Every linked evidence article preserves the Problem: and Mechanism / artifact: fields, baseline, unshortened limitations, source URL, and recorded location. Primary text and independent review remain necessary where the record says those checks are open.
+Every linked evidence article keeps these parts in full: the Problem: and Mechanism / artifact: fields, the baseline the method was compared against, the limitations, the source URL and the place in the source. Where a record says a check is still open, the full paper text and an independent review are still needed.
 
 [Research directions](../directions/README.md) · [All observed subthemes](../expanded-taxonomy-v1.md)

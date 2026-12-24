@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3a2e26">
+<title>ISCA 2026 primary evidence batch 6 · Semiconductor conference atlas</title>
+<meta name="description" content="This page shows the file isca/pages/primary-evidence-batch-2026-6.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Semiconductor conference atlas">
+<meta property="og:title" content="ISCA 2026 primary evidence batch 6 · Semiconductor conference atlas">
+<meta property="og:description" content="This page shows the file isca/pages/primary-evidence-batch-2026-6.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:url" content="https://mehtama1234.github.io/semiconductor-conferences/notes/isca-pages-primary-evidence-batch-2026-6.html">
+<meta property="og:image" content="https://mehtama1234.github.io/semiconductor-conferences/presentation/slides/01-cover.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Semiconductor conference atlas: 582 papers from ISCA, DAC and ICCAD, sorted into 10 themes and six directions to watch.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mehtama1234.github.io/semiconductor-conferences/notes/isca-pages-primary-evidence-batch-2026-6.html">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/boards.css">
+<link rel="stylesheet" href="../kit/course.css">
+<link rel="stylesheet" href="../kit/slides.css">
+<link rel="stylesheet" href="../kit/math/katex.min.css">
+<link rel="stylesheet" href="../kit/site.css">
+<script>try{var t=localStorage.getItem('course-kit-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-kit="boards">
+<a class="ck-skip" href="#main">Skip to the content</a>
+<div class="root">
+<header class="rs-hero"><div class="rs-top"><a class="rs-brand" href="../earlier-index.html"><i>Si</i>Semiconductor conference atlas</a><span class="rs-r"><nav class="ck-nav" aria-label="Main sections of the site"><a href="../earlier-index.html">The big picture</a><a href="../themes.html">Themes</a><a href="../subthemes.html">Subthemes</a><a href="../deep-reads.html">Deep reads</a><a href="../directions.html">What to watch</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></nav><button type="button" class="ck-theme" aria-label="Change colour theme">Theme: auto</button></span></div><div class="rs-hg"><div><p class="eb">Research note</p><h1 class="rs-h1 long" id="page-title">ISCA 2026 primary evidence batch 6. <i>This page shows the file isca/pages/primary-evidence-batch-2026-6.md from the repository, laid out for reading.</i></h1><p class="rs-lede">The words, numbers and sources are as the file has them.</p></div><ol class="ck-cards" aria-label="The numbers this page turns on"><svg viewBox="0 0 520 380" aria-hidden="true" preserveAspectRatio="none"><path d="M236 78 C 260 84, 260 128, 284 134"/></svg><li class="ck-card"><p class="k">1 · Sections</p><b>3 parts</b><span>each heading states its point</span></li><li class="ck-card"><p class="k">2 · Reading time</p><b>2 min</b><span>459 words at 200 a minute</span></li></ol></div></header>
+<main id="main" class="ck-main" tabindex="-1">
+<nav class="rs-selbar" aria-label="About this page"><span class="rs-sel"><b>You are here</b><a href="../course-map.html">Every page</a> › <a href="../notes.html">Every research note</a></span><span class="rs-crumb">Research note</span></nav><div class="ck-doc"> 
+
+
+<div class="rs-sh"><h2 class="rs-h2">PLENA: <i>long-context agentic inference as a two-wall memory problem</i></h2></div>
+<p>PLENA distinguishes agentic inference<span class="ck-gloss"> (running a trained AI model to get answers)</span> from short-context chatbot serving. Web or
+computer-use agents accumulate large DOMs, tool-call trajectories, and prolonged
+interaction histories. The resulting workload is constrained by both memory
+bandwidth<span class="ck-gloss"> (how many bytes a link can move per second)</span> and memory capacity, leaving on-chip compute underutilized.</p>
+<p>The proposed response is a full hardware/software stack rather than one kernel:
+asymmetric-quantization compute and memory units, a flattened systolic array with
+native FlashAttention support, a custom ISA<span class="ck-gloss"> (instruction set: the list of commands a processor understands)</span>, compiler, cycle-emulated simulator,
+and automated design-space exploration. The preprint reports up to 8.5x higher
+utilization than existing accelerators, 2.24x throughput<span class="ck-gloss"> (how much work is finished per second)</span> over an A100, and 3.85x
+over a TPU v6e under matched multiplier and memory settings. <a href="https://arxiv.org/abs/2509.09505">Primary preprint</a></p>
+<p>The detailed subskill is recognizing agentic context as a hardware workload
+constraint and carrying that constraint through the ISA, compiler, array, memory
+units, and search flow. The reported evaluation is simulated; area, energy,
+context-length distributions, simulator validation, and open-source artifact
+status still require full-paper verification.</p>
+<div class="rs-sh"><h2 class="rs-h2">Near-Shannon lossless LLM weight compression</h2></div>
+<p>The weight-compression paper studies entropy across models from 1.5B to 405B
+parameters and numeric formats from bf16 to int4, AWQ, and SQ8. It reports that
+effective entropy is 2–10x lower than stored bitwidth, suggesting large lossless
+footprint reductions without changing weight values.</p>
+<p>Its mechanism is tile-level on-the-fly Asymmetric Numeral Systems decompression
+aligned with GPU<span class="ck-gloss"> (a chip with thousands of small arithmetic units, first built for graphics)</span> GEMM<span class="ck-gloss"> (general matrix multiplication: multiplying two grids of numbers)</span> tiling. Integrated with SGLang and multi-GPU serving, the
+system reaches within 0.01–0.1 bits of the Shannon limit, raises Qwen-14B maximum
+batch size from 47 to 75, raises Mixtral-176B batch size from 20 to 95, and reports
+up to 1.2x and 1.6x throughput gains respectively.</p><p>The abstract also reports up
+to 11x over NeuZip and DFloat11. <a href="https://arxiv.org/abs/2606.15789">Primary preprint</a></p>
+<p>The detailed subskill is not just compression. It is compression whose decode
+granularity, entropy code, GEMM tile schedule, serving runtime, and GPU memory
+capacity are co-designed.</p><p>The current evidence does not establish decompression
+latency<span class="ck-gloss"> (the wait for one result)</span>, bandwidth overhead, energy, quality invariance across all workloads, or
+whether the mechanism requires dedicated hardware.</p>
+<div class="rs-sh"><h2 class="rs-h2">Combined interpretation</h2></div>
+<p>PLENA attacks the memory wall by changing the accelerator<span class="ck-gloss"> (a chip or block built to do one kind of work fast)</span> stack for long-context
+agentic execution. The compression work attacks it by reducing the representation
+footprint while aligning decode with existing GPU computation.</p><p>They are related
+through memory capacity and movement, but they are not interchangeable solutions
+and should not be collapsed into a single “memory optimization” score.</p><p class="mut">Written as <a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/isca/pages/primary-evidence-batch-2026-6.md">isca/pages/primary-evidence-batch-2026-6.md</a> in the course repository.</p>
+
+
+</div>
+</main>
+<footer class="rs-close"><p class="eb">This page, in one line</p><p class="rs-h2" style="max-width:26em">This page shows the file isca/pages/primary-evidence-batch-2026-6.md from the repository, laid out for reading.</p><div class="ck-next"><a href="isca-pages-primary-evidence-batch-2026-5.html"><span class="rs-k" style="color:var(--peach)">Previous</span><b>ISCA 2026 primary evidence batch 5</b></a><a class="r" href="isca-pages-primary-evidence-batch-2026-7.html"><span class="rs-k" style="color:var(--peach)">Next</span><b>ISCA 2026 company-source evidence batch 7</b></a></div><div class="rs-btns"><a class="ck-btn pri" href="../notes.html">Back to Every research note</a></div><p class="rs-src">Built from 582 paper records coded from ISCA 2026, DAC 2026 and ICCAD 2025 (ICCAD 2026 papers were not yet public). Most records come from official program descriptions; see “How deep the reading went”. The papers belong to their authors.</p><p class="ck-footlinks"><a href="https://github.com/mehtama1234/semiconductor-conferences">Source on GitHub</a><a href="../earlier-index.html">The big picture</a><a href="../course-map.html">Every page</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></p></footer>
+</div>
+<script src="../kit/charts.js"></script>
+<script src="../kit/course.js"></script>
+<script src="../kit/site.js"></script>
+</body>
+</html>

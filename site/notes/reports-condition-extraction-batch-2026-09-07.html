@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3a2e26">
+<title>Condition extraction batch — 2026-09-07 · Semiconductor conference atlas</title>
+<meta name="description" content="This page shows the file reports/condition-extraction-batch-2026-09-07.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Semiconductor conference atlas">
+<meta property="og:title" content="Condition extraction batch — 2026-09-07 · Semiconductor conference atlas">
+<meta property="og:description" content="This page shows the file reports/condition-extraction-batch-2026-09-07.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:url" content="https://mehtama1234.github.io/semiconductor-conferences/notes/reports-condition-extraction-batch-2026-09-07.html">
+<meta property="og:image" content="https://mehtama1234.github.io/semiconductor-conferences/presentation/slides/01-cover.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Semiconductor conference atlas: 582 papers from ISCA, DAC and ICCAD, sorted into 10 themes and six directions to watch.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mehtama1234.github.io/semiconductor-conferences/notes/reports-condition-extraction-batch-2026-09-07.html">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/boards.css">
+<link rel="stylesheet" href="../kit/course.css">
+<link rel="stylesheet" href="../kit/slides.css">
+<link rel="stylesheet" href="../kit/math/katex.min.css">
+<link rel="stylesheet" href="../kit/site.css">
+<script>try{var t=localStorage.getItem('course-kit-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-kit="boards">
+<a class="ck-skip" href="#main">Skip to the content</a>
+<div class="root">
+<header class="rs-hero"><div class="rs-top"><a class="rs-brand" href="../earlier-index.html"><i>Si</i>Semiconductor conference atlas</a><span class="rs-r"><nav class="ck-nav" aria-label="Main sections of the site"><a href="../earlier-index.html">The big picture</a><a href="../themes.html">Themes</a><a href="../subthemes.html">Subthemes</a><a href="../deep-reads.html">Deep reads</a><a href="../directions.html">What to watch</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></nav><button type="button" class="ck-theme" aria-label="Change colour theme">Theme: auto</button></span></div><div class="rs-hg"><div><p class="eb">Research note</p><h1 class="rs-h1" id="page-title">Condition extraction batch — 2026-09-07</h1><p class="rs-lede">This page shows the file reports/condition-extraction-batch-2026-09-07.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.</p></div><ol class="ck-cards" aria-label="The numbers this page turns on"><svg viewBox="0 0 520 380" aria-hidden="true" preserveAspectRatio="none"><path d="M236 78 C 260 84, 260 128, 284 134"/></svg><li class="ck-card"><p class="k">1 · Table</p><b>5 rows</b><span>one per case</span></li><li class="ck-card"><p class="k">2 · Reading time</p><b>2 min</b><span>439 words at 200 a minute</span></li></ol></div></header>
+<main id="main" class="ck-main" tabindex="-1">
+<nav class="rs-selbar" aria-label="About this page"><span class="rs-sel"><b>You are here</b><a href="../course-map.html">Every page</a> › <a href="../notes.html">Every research note</a></span><span class="rs-crumb">Research note</span></nav><div class="ck-doc"> 
+
+
+<p>This is the first bounded P1 condition-extraction batch after deterministic
+source recovery. It consolidates source-grounded conditions already captured in
+the linked assessment records. It is not an independent review and does not
+turn author-reported numbers into accepted comparisons.</p>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Source and locator</th>
+<th>Conditions extracted</th>
+<th>Boundary retained</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DAC-043 Strix</td>
+<td><a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/dac/data/strix-primary-assessment-v1.json">assessment</a>; Sections 5.1–5.2, PDF Table 1</td>
+<td>Gemmini on AMD VU19P; 20-node cluster; first 1,000 dataset samples and 10 runs; transient bit-flip and permanent stuck-at faults at 1e-7 per original-input bit; area-matched partial TMR, triple-instruction redundancy, and ReaLM baselines; 500 MHz and 28 nm synthesis assumptions</td>
+<td>Synthesis is not silicon; BF16-I is absent from the latency<span class="ck-gloss"> (the wait for one result)</span> table; fault injection is not safety certification</td>
+</tr>
+<tr>
+<td>DAC-535 MappingEvolve</td>
+<td><a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/dac/data/mappingevolve-primary-assessment-v1.json">assessment</a>; Sections 3.1, 3.2.3, 4.1, Table 2</td>
+<td>11 ISCAS85 evolution circuits; EPFL/ASAP7 evaluation after <code>ABC compress2</code>; 30 outer × 3 inner iterations (90 direct iterations); ABC <code>&amp;nf</code> and mockturtle baselines; Ubuntu 22.04, Xeon Gold 6226R, 256 GB; objective is equal-weight normalized area/delay</td>
+<td>Table averages were visually cross-checked, not reproduced; model-version, seed, timeout, and held-out protocol remain unresolved</td>
+</tr>
+<tr>
+<td>ICCAD-1109 SERA-Float</td>
+<td><a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/iccad/data/sera-float-primary-recovery-v1.json">assessment</a>; Sections III.B, IV.A–C, Tables VIII–IX</td>
+<td>32-bit representation with 14 exponent, 8 mantissa, and split Hamming protection; ResNet-50/CIFAR-100 fault injections; 1.0 ns, 1.10 V, 25 °C, Synopsys Design Compiler, NanGate 45 nm; conventional FP32 multiplier baseline<span class="ck-gloss"> (the existing method a new result is compared against)</span></td>
+<td>Injected faults are not measured device faults; accuracy and energy claims are author-reported; displayed energy arithmetic and timing constraint require reconciliation</td>
+</tr>
+<tr>
+<td>ICCAD-114 RIROS</td>
+<td><a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/iccad/data/riros-primary-recovery-v1.json">assessment</a>; Sections IV–V, Table II</td>
+<td>C++/Taskflow with gcc-11 <code>-O2</code>; reported i7, 16 cores at 3.80 GHz; seven designs; stuck-at wire/register faults with no fault dropping; ERASER one core, VCS and RIROS 16 cores</td>
+<td>JPEG Table II runtimes and reported ratios disagree beyond displayed rounding; cross-tool speedup is not equal-core scaling or safety certification</td>
+</tr>
+<tr>
+<td>ICCAD-1142 Capacitance ML</td>
+<td><a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/iccad/data/capacitance-ml-primary-recovery-v1.json">assessment</a>; Sections V–VI, Table IV, Figures 14–16</td>
+<td>94 imec N2 predictive-PDK cells; M0 thickness training 22–58 nm in 6 nm steps and testing 18–62 nm in 2 nm steps; dual Intel 6454S with 89 training threads; 0.082 s pattern and 0.803 s inference<span class="ck-gloss"> (running a trained AI model to get answers)</span> per cell; database/training setup recorded separately</td>
+<td>38 nm is used for hyperparameter-selection loss and is not demonstrated as an untouched test; predictive-PDK results are not silicon or cross-library validation; amortization remains open</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Next extraction action</h2></div>
+<p>Audit the remaining P1 assessments in descending claim-risk order, starting with
+records whose metrics are withheld pending table, baseline, or split
+reconciliation. Preserve source locators and do not merge unlike units such as
+kernel, communication, synthesis, and end-to-end speedups.</p><p class="mut">Written as <a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/reports/condition-extraction-batch-2026-09-07.md">reports/condition-extraction-batch-2026-09-07.md</a> in the course repository.</p>
+
+
+</div>
+</main>
+<footer class="rs-close"><p class="eb">This page, in one line</p><p class="rs-h2" style="max-width:26em">This page shows the file reports/condition-extraction-batch-2026-09-07.md from the repository, laid out for reading.</p><div class="ck-next"><a href="reports-condition-extraction-batch-2-2026-09-07.html"><span class="rs-k" style="color:var(--peach)">Previous</span><b>Condition extraction batch 2 — 2026-09-07</b></a><a class="r" href="reports-condition-extraction-batch-3-2026-09-07.html"><span class="rs-k" style="color:var(--peach)">Next</span><b>Condition extraction batch 3 — 2026-09-07</b></a></div><div class="rs-btns"><a class="ck-btn pri" href="../notes.html">Back to Every research note</a></div><p class="rs-src">Built from 582 paper records coded from ISCA 2026, DAC 2026 and ICCAD 2025 (ICCAD 2026 papers were not yet public). Most records come from official program descriptions; see “How deep the reading went”. The papers belong to their authors.</p><p class="ck-footlinks"><a href="https://github.com/mehtama1234/semiconductor-conferences">Source on GitHub</a><a href="../earlier-index.html">The big picture</a><a href="../course-map.html">Every page</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></p></footer>
+</div>
+<script src="../kit/charts.js"></script>
+<script src="../kit/course.js"></script>
+<script src="../kit/site.js"></script>
+</body>
+</html>

@@ -1076,13 +1076,28 @@ def page_visuals(rel):
         return {"cards": cards, "panels": [{"panel": f"Papers in each of the {TAX['theme_count']} themes", "chip": "Measured",
                 "chart": bars("Papers per theme", f"{th[0]['label']} leads with {th[0]['record_count']}.", items, em=items[0][0]),
                 "caption": f"Counted from data/taxonomy-expanded-v1.json. Each of the {TAX['record_count']} records sits in one theme."}]}
+    if rel == "notes.html":
+        from course_story import content as C
+        mds = C._all_markdown()
+        made = len(C.note_files())
+        folded = sum(1 for m in mds if any(m.startswith(d + "/") for d in C.FOLDED))
+        per = Counter(m.split("/")[0] if "/" in m else "top folder" for m in mds)
+        per = Counter({("reports" if k == "reports" else k): v for k, v in per.items()})
+        items = sorted(per.items(), key=lambda kv: -kv[1])
+        cards = [{"label": "Markdown files", "value": str(len(mds)), "note": "in the repository"},
+                 {"label": "Shown on this site", "value": str(len(mds) - folded), "note": "one page each"},
+                 {"label": "Added as notes", "value": str(made), "note": "had no page before"},
+                 {"label": "Folded in", "value": str(folded), "note": "editorial text inside theme and subtheme pages"}]
+        return {"cards": cards, "panels": [{"panel": "Markdown files in each top folder", "chip": "Measured",
+                "chart": bars("Markdown files per folder", f"{items[0][0]} holds {items[0][1]} of {len(mds)}.", items, em=items[0][0]),
+                "caption": f"Counted from the repository when the site is built: {len(mds)} Markdown files outside kit/ and site/."}]}
     if rel in ("directions.html", "comparisons.html", "guide/field-directions-and-hypotheses-v1.html", "guide/direction-review-gate-v1.html"):
         items = [(DIRS[d]["label"], len(DIRS[d]["evidence"])) for d in DIR_ORDER]
         cards = [{"label": "Directions", "value": "6", "note": "each a hypothesis"},
                  {"label": "Most evidence", "value": f"{max(v for _, v in items)} papers", "note": max(items, key=lambda kv: kv[1])[0]},
                  {"label": "Least evidence", "value": f"{min(v for _, v in items)} papers", "note": min(items, key=lambda kv: kv[1])[0]},
                  {"label": "Independent reviews", "value": "0", "note": "for every direction"}]
-        return {"cards": cards, "panels": [scene_panel(d_wheel("w" + uid), "The common thread: design as a loop", "Illustrative",
+        return {"cards": cards, "panels": [scene_panel(d_wheel("w" + uid), "What recurs: design as a loop", "Illustrative",
                 "Most directions feed a check, a measurement or a physical limit back into the next design choice."),
                 {"panel": "Evidence papers behind each direction", "chip": "Measured",
                  "chart": bars("Evidence papers per direction", "A paper can back more than one direction.", items),

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3a2e26">
+<title>P2 recovery routing batch 45 — 2026-09-07 · Semiconductor conference atlas</title>
+<meta name="description" content="This page shows the file reports/p2-recovery-batch-45-2026-09-07.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Semiconductor conference atlas">
+<meta property="og:title" content="P2 recovery routing batch 45 — 2026-09-07 · Semiconductor conference atlas">
+<meta property="og:description" content="This page shows the file reports/p2-recovery-batch-45-2026-09-07.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:url" content="https://mehtama1234.github.io/semiconductor-conferences/notes/reports-p2-recovery-batch-45-2026-09-07.html">
+<meta property="og:image" content="https://mehtama1234.github.io/semiconductor-conferences/presentation/slides/01-cover.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Semiconductor conference atlas: 582 papers from ISCA, DAC and ICCAD, sorted into 10 themes and six directions to watch.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mehtama1234.github.io/semiconductor-conferences/notes/reports-p2-recovery-batch-45-2026-09-07.html">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/boards.css">
+<link rel="stylesheet" href="../kit/course.css">
+<link rel="stylesheet" href="../kit/slides.css">
+<link rel="stylesheet" href="../kit/math/katex.min.css">
+<link rel="stylesheet" href="../kit/site.css">
+<script>try{var t=localStorage.getItem('course-kit-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-kit="boards">
+<a class="ck-skip" href="#main">Skip to the content</a>
+<div class="root">
+<header class="rs-hero"><div class="rs-top"><a class="rs-brand" href="../earlier-index.html"><i>Si</i>Semiconductor conference atlas</a><span class="rs-r"><nav class="ck-nav" aria-label="Main sections of the site"><a href="../earlier-index.html">The big picture</a><a href="../themes.html">Themes</a><a href="../subthemes.html">Subthemes</a><a href="../deep-reads.html">Deep reads</a><a href="../directions.html">What to watch</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></nav><button type="button" class="ck-theme" aria-label="Change colour theme">Theme: auto</button></span></div><div class="rs-hg"><div><p class="eb">Research note</p><h1 class="rs-h1" id="page-title">P2 recovery routing batch 45 — 2026-09-07</h1><p class="rs-lede">This page shows the file reports/p2-recovery-batch-45-2026-09-07.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.</p></div><ol class="ck-cards" aria-label="The numbers this page turns on"><svg viewBox="0 0 520 380" aria-hidden="true" preserveAspectRatio="none"><path d="M236 78 C 260 84, 260 128, 284 134"/></svg><li class="ck-card"><p class="k">1 · Table</p><b>10 rows</b><span>one per case</span></li><li class="ck-card"><p class="k">2 · Reading time</p><b>2 min</b><span>438 words at 200 a minute</span></li></ol></div></header>
+<main id="main" class="ck-main" tabindex="-1">
+<nav class="rs-selbar" aria-label="About this page"><span class="rs-sel"><b>You are here</b><a href="../course-map.html">Every page</a> › <a href="../notes.html">Every research note</a></span><span class="rs-crumb">Research note</span></nav><div class="ck-doc"> 
+
+
+<p>This tranche continues the DAC frontier across advanced routing, equivalence
+checking, LLM-assisted DRC<span class="ck-gloss"> (design-rule check: does the layout obey the factory's spacing rules?)</span> repair, reconfigurable systolic arrays, Ising
+optimization, diffusion-language-model serving, parasitic extraction, hardware
+Trojan detection, asymmetric LLM<span class="ck-gloss"> (large language model: an AI model that reads and writes text)</span> quantization<span class="ck-gloss"> (storing numbers with fewer bits)</span>, and MoE scheduling.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Priority</th>
+<th>Paper ID</th>
+<th>Title</th>
+<th>Evidence needed before quantitative use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td><code>dac-2026-research2139</code></td>
+<td>Flip-FET-Based VLSI Design Framework with Congestion-Aware Dual-Side Routing</td>
+<td>Flip-FET technology/PDK<span class="ck-gloss"> (process design kit: the factory's rules and models for its process)</span>, benchmark designs, dual-side routing constraints, congestion/timing/DRC, runtime, and conventional-router baseline<span class="ck-gloss"> (the existing method a new result is compared against)</span></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td><code>dac-2026-research214</code></td>
+<td>Miter-Aware LUT<span class="ck-gloss"> (look-up table: a small memory that stores a function's answers)</span> Mapping: Aligning Structure and Solvability for Efficient Logic Equivalence Checking</td>
+<td>FPGA<span class="ck-gloss"> (a chip whose circuits can be rewired after it is made)</span> LUT architecture, circuit suite, miter construction, equivalence solver, proof rate/time/memory, and mapper baseline</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td><code>dac-2026-research2145</code></td>
+<td>Drcagent: A Design Rule Aware LLM Agent for DRC Auto-Fix with Adversarial Reinforcement Learning</td>
+<td>PDK/rule deck, violation corpus, LLM/version, adversarial RL<span class="ck-gloss"> (reinforcement learning: learning by trial, from rewards)</span> budget, fix correctness/coverage/PPA<span class="ck-gloss"> (power, performance and area: the three main costs of a chip design)</span>, and manual/EDA<span class="ck-gloss"> (electronic design automation: the software that designs and checks chips)</span> baseline</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td><code>dac-2026-research2157</code></td>
+<td>RFIPSA: A Reconfigurable FIP-Based Systolic Array for Various Matrix-Intensive Workloads</td>
+<td>FIP definition, matrix workload suite, target FPGA/ASIC<span class="ck-gloss"> (a chip made for one job)</span>, reconfiguration cost, throughput<span class="ck-gloss"> (how much work is finished per second)</span>/energy/area, and fixed-array baseline</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td><code>dac-2026-research2159</code></td>
+<td>PMTPA: An Ising Model-Based Parallel-Momentum Tempering Processing Architecture for Combinatorial Optimization</td>
+<td>Problem instances, Ising encoding, tempering/momentum policy, solution quality, convergence/runtime/energy, and classical/annealing baseline</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td><code>dac-2026-research2169</code></td>
+<td>Orchestrating Dual-Boundaries: An Arithmetic Intensity Inspired Acceleration Framework for Diffusion Language Models</td>
+<td>Diffusion-LM models/tasks, arithmetic-intensity classifier, execution stages, quality, latency<span class="ck-gloss"> (the wait for one result)</span>/energy, and standard serving baseline</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td><code>dac-2026-research2177</code></td>
+<td>GTX: Graph Transformer for Parasitic Extraction on Analog Circuits</td>
+<td>Circuit/layout corpus, parasitic labels, graph-transformer architecture, extraction error, runtime/memory, and conventional extractor baseline</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td><code>dac-2026-research2179</code></td>
+<td>Detrojan: Detecting Trojan Circuits Using a Purpose-Built Graph Neural Network with Community-Enhanced Classification</td>
+<td>Trojan taxonomy/corpus, graph construction, train/test split, detection/false-positive metrics, robustness, and detector baseline</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td><code>dac-2026-research2184</code></td>
+<td>Adana: Accelerating Large Language Models via Adaptive Nonuniform Asymmetric Quantization</td>
+<td>LLM/model suite, quantizer calibration, bit-width/asymmetry policy, accuracy, hardware/runtime/energy, and uniform-quantization baseline</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td><code>dac-2026-research2199</code></td>
+<td>Expertflow: Efficient Mixture-of-Experts Inference via Predictive Expert Caching and Token Scheduling</td>
+<td>MoE models/workloads, cache predictor, token scheduler, hit/miss and quality effects, latency/energy/memory, and uncached baseline</td>
+</tr>
+</tbody>
+</table>
+<p>These are source-recovery priorities and condition checklists, not technical
+rankings or temporal trend evidence.</p><p class="mut">Written as <a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/reports/p2-recovery-batch-45-2026-09-07.md">reports/p2-recovery-batch-45-2026-09-07.md</a> in the course repository.</p>
+
+
+</div>
+</main>
+<footer class="rs-close"><p class="eb">This page, in one line</p><p class="rs-h2" style="max-width:26em">This page shows the file reports/p2-recovery-batch-45-2026-09-07.md from the repository, laid out for reading.</p><div class="ck-next"><a href="reports-p2-recovery-batch-44-2026-09-07.html"><span class="rs-k" style="color:var(--peach)">Previous</span><b>P2 recovery routing batch 44 — 2026-09-07</b></a><a class="r" href="reports-p2-recovery-batch-46-2026-09-07.html"><span class="rs-k" style="color:var(--peach)">Next</span><b>P2 recovery routing batch 46 — 2026-09-07</b></a></div><div class="rs-btns"><a class="ck-btn pri" href="../notes.html">Back to Every research note</a></div><p class="rs-src">Built from 582 paper records coded from ISCA 2026, DAC 2026 and ICCAD 2025 (ICCAD 2026 papers were not yet public). Most records come from official program descriptions; see “How deep the reading went”. The papers belong to their authors.</p><p class="ck-footlinks"><a href="https://github.com/mehtama1234/semiconductor-conferences">Source on GitHub</a><a href="../earlier-index.html">The big picture</a><a href="../course-map.html">Every page</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></p></footer>
+</div>
+<script src="../kit/charts.js"></script>
+<script src="../kit/course.js"></script>
+<script src="../kit/site.js"></script>
+</body>
+</html>

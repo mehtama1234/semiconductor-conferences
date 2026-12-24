@@ -1709,7 +1709,7 @@ def test_paper_evidence_links_to_authored_explanation_without_duplicate_summary(
     build(ROOT)
     page = (ROOT / 'reports/observed-subthemes/neuromorphic-quantum-and-non-von-neumann.md').read_text()
     assert '## What the papers are trying to change' not in page
-    assert 'These are evidence records, not substitutes for the explanations above.' in page
+    assert 'These are evidence records. They do not replace the explanations above.' in page
     for paper_id in ('iccad-2025-130', 'dac-2026-research1718', 'dac-2026-research1036', 'dac-2026-research2805', 'dac-2026-research2293', 'dac-2026-research1268', 'dac-2026-research1016', 'iccad-2025-1094'):
         assert page.count(f'<span id="explanation-{paper_id}"></span>') == 1
         assert page.count(f'<span id="paper-{paper_id}"></span>') == 1

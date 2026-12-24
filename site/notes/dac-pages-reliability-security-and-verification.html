@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3a2e26">
+<title>DAC 2026: reliability, security, and verification as first-class constraints · Semiconductor conference atlas</title>
+<meta name="description" content="This page shows the file dac/pages/reliability-security-and-verification.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Semiconductor conference atlas">
+<meta property="og:title" content="DAC 2026: reliability, security, and verification as first-class constraints · Semiconductor conference atlas">
+<meta property="og:description" content="This page shows the file dac/pages/reliability-security-and-verification.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:url" content="https://mehtama1234.github.io/semiconductor-conferences/notes/dac-pages-reliability-security-and-verification.html">
+<meta property="og:image" content="https://mehtama1234.github.io/semiconductor-conferences/presentation/slides/01-cover.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Semiconductor conference atlas: 582 papers from ISCA, DAC and ICCAD, sorted into 10 themes and six directions to watch.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mehtama1234.github.io/semiconductor-conferences/notes/dac-pages-reliability-security-and-verification.html">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/boards.css">
+<link rel="stylesheet" href="../kit/course.css">
+<link rel="stylesheet" href="../kit/slides.css">
+<link rel="stylesheet" href="../kit/math/katex.min.css">
+<link rel="stylesheet" href="../kit/site.css">
+<script>try{var t=localStorage.getItem('course-kit-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-kit="boards">
+<a class="ck-skip" href="#main">Skip to the content</a>
+<div class="root">
+<header class="rs-hero"><div class="rs-top"><a class="rs-brand" href="../earlier-index.html"><i>Si</i>Semiconductor conference atlas</a><span class="rs-r"><nav class="ck-nav" aria-label="Main sections of the site"><a href="../earlier-index.html">The big picture</a><a href="../themes.html">Themes</a><a href="../subthemes.html">Subthemes</a><a href="../deep-reads.html">Deep reads</a><a href="../directions.html">What to watch</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></nav><button type="button" class="ck-theme" aria-label="Change colour theme">Theme: auto</button></span></div><div class="rs-hg"><div><p class="eb">Research note</p><h1 class="rs-h1" id="page-title">DAC 2026: <i>reliability, security, and verification as first-class constraints</i></h1><p class="rs-lede">This page shows the file dac/pages/reliability-security-and-verification.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.</p></div><ol class="ck-cards" aria-label="The numbers this page turns on"><svg viewBox="0 0 520 380" aria-hidden="true" preserveAspectRatio="none"><path d="M236 78 C 260 84, 260 128, 284 134"/><path d="M398 198 C 378 238, 196 152, 166 182"/></svg><li class="ck-card"><p class="k">1 · Sections</p><b>5 parts</b><span>each heading states its point</span></li><li class="ck-card"><p class="k">2 · Table</p><b>5 rows</b><span>one per case</span></li><li class="ck-card"><p class="k">3 · Reading time</p><b>2 min</b><span>447 words at 200 a minute</span></li></ol></div></header>
+<main id="main" class="ck-main" tabindex="-1">
+<nav class="rs-selbar" aria-label="About this page"><span class="rs-sel"><b>You are here</b><a href="../course-map.html">Every page</a> › <a href="../notes.html">Every research note</a></span><span class="rs-crumb">Research note</span></nav><div class="ck-doc"> 
+
+
+<p>The adjudicated DAC batch includes papers where correctness, attack resistance, or
+fault handling is part of the design objective. These are not one unified theme;
+the useful analysis keeps threat models, fault models, and verification goals
+distinct.</p>
+<div class="rs-sh"><h2 class="rs-h2">Reliability and physical integrity</h2></div>
+<p><strong>Strix</strong> treats NPU<span class="ck-gloss"> (neural processing unit: a chip built to run AI models)</span> reliability across microarchitecture, ISA<span class="ck-gloss"> (instruction set: the list of commands a processor understands)</span>, and programming
+instead of relying only on monolithic replication. It partitions safeguards along
+the inference<span class="ck-gloss"> (running a trained AI model to get answers)</span> pipeline and reports sub-microsecond fault handling with a 1.04X
+slowdown in the public description.</p><p>The subskills are failure-mode isolation,
+cross-layer protection, fault localization, and overhead accounting.</p>
+<p><strong>GEMIR</strong> jointly models IR drop<span class="ck-gloss"> (the fall in supply voltage along the chip's power wires)</span> and electromigration stress with graph attention,
+physics-informed constraints, and conflict-gated multitask optimization. Its
+contribution is the coupling of two physical fields that are often modeled
+separately.</p><p>This is a different reliability problem from Strix: prediction and
+physical consistency rather than runtime fault correction.</p>
+<div class="rs-sh"><h2 class="rs-h2">Security of optimized systems</h2></div>
+<p><strong>Icarus's Wings</strong> attacks GPU-centric MoE offloading. The attack exploits the
+assumptions behind expert caching and prefetching, using a universal hidden prefix
+to increase cache replacement and degrade prefetch accuracy.</p><p>The correct security
+reading requires the threat model, attacker cost, affected models/devices, and
+defenses—not only the reported slowdown.</p>
+<div class="rs-sh"><h2 class="rs-h2">Verification and correctness</h2></div>
+<p><strong>DeepSeq3</strong> uses hierarchical graph representations and state-centric pretraining
+for sequential-circuit analysis, reporting an 18% reduction in bounded-model-
+checking time while preserving a correctness guarantee in the description.</p>
+<p><strong>AccDRC</strong> is also a correctness-sensitive accelerator: speedup is only useful if
+the FPGA<span class="ck-gloss"> (a chip whose circuits can be rewired after it is made)</span> checker preserves the semantics of the CPU<span class="ck-gloss"> (the general-purpose processor that runs ordinary programs)</span>/GPU<span class="ck-gloss"> (a chip with thousands of small arithmetic units, first built for graphics)</span> rule checks. Its public
+description reports very large speedups, but the equivalence conditions and rule
+coverage remain fields for primary-paper verification.</p>
+<div class="rs-sh"><h2 class="rs-h2">Detailed skill map</h2></div>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Subskills that must be analyzed separately</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NPU reliability</td>
+<td>failure models, localization, correction, ISA/program support, slowdown</td>
+</tr>
+<tr>
+<td>Power integrity</td>
+<td>EM/IR coupling, physics constraints, prediction error, technology assumptions</td>
+</tr>
+<tr>
+<td>MoE security</td>
+<td>attacker capability, cache/prefetch assumptions, attack transfer, defenses</td>
+</tr>
+<tr>
+<td>Formal analysis</td>
+<td>representation, state abstraction, proof/correctness guarantee, solver cost</td>
+</tr>
+<tr>
+<td>DRC<span class="ck-gloss"> (design-rule check: does the layout obey the factory's spacing rules?)</span> acceleration</td>
+<td>layout partitioning, rule coverage, result equivalence, FPGA resources</td>
+</tr>
+</tbody>
+</table>
+<p class="rs-k">Limits</p><div class="rs-sh"><h2 class="rs-h2">What this evidence summary cannot show</h2></div>
+<p>The current batch has official-description evidence, not complete paper tables. It
+supports detailed technical questions and defensible provisional classification;
+it does not justify claims about the frequency or maturity of security and
+reliability research across the entire conference.</p><p class="mut">Written as <a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/dac/pages/reliability-security-and-verification.md">dac/pages/reliability-security-and-verification.md</a> in the course repository.</p>
+
+
+</div>
+</main>
+<footer class="rs-close"><p class="eb">This page, in one line</p><p class="rs-h2" style="max-width:26em">This page shows the file dac/pages/reliability-security-and-verification.md from the repository, laid out for reading.</p><div class="ck-next"><a href="dac-pages-evidence-batch-4.html"><span class="rs-k" style="color:var(--peach)">Previous</span><b>DAC 2026 evidence batch 4: models, artifacts, and design-space search</b></a><a class="r" href="dac-pages-topical-capability-map-2026.html"><span class="rs-k" style="color:var(--peach)">Next</span><b>DAC 2026 topical capability map</b></a></div><div class="rs-btns"><a class="ck-btn pri" href="../notes.html">Back to Every research note</a></div><p class="rs-src">Built from 582 paper records coded from ISCA 2026, DAC 2026 and ICCAD 2025 (ICCAD 2026 papers were not yet public). Most records come from official program descriptions; see “How deep the reading went”. The papers belong to their authors.</p><p class="ck-footlinks"><a href="https://github.com/mehtama1234/semiconductor-conferences">Source on GitHub</a><a href="../earlier-index.html">The big picture</a><a href="../course-map.html">Every page</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></p></footer>
+</div>
+<script src="../kit/charts.js"></script>
+<script src="../kit/course.js"></script>
+<script src="../kit/site.js"></script>
+</body>
+</html>

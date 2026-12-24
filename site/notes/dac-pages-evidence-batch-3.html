@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3a2e26">
+<title>DAC 2026 evidence batch 3: deeper mechanisms · Semiconductor conference atlas</title>
+<meta name="description" content="This page shows the file dac/pages/evidence-batch-3.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Semiconductor conference atlas">
+<meta property="og:title" content="DAC 2026 evidence batch 3: deeper mechanisms · Semiconductor conference atlas">
+<meta property="og:description" content="This page shows the file dac/pages/evidence-batch-3.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:url" content="https://mehtama1234.github.io/semiconductor-conferences/notes/dac-pages-evidence-batch-3.html">
+<meta property="og:image" content="https://mehtama1234.github.io/semiconductor-conferences/presentation/slides/01-cover.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Semiconductor conference atlas: 582 papers from ISCA, DAC and ICCAD, sorted into 10 themes and six directions to watch.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mehtama1234.github.io/semiconductor-conferences/notes/dac-pages-evidence-batch-3.html">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/boards.css">
+<link rel="stylesheet" href="../kit/course.css">
+<link rel="stylesheet" href="../kit/slides.css">
+<link rel="stylesheet" href="../kit/math/katex.min.css">
+<link rel="stylesheet" href="../kit/site.css">
+<script>try{var t=localStorage.getItem('course-kit-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-kit="boards">
+<a class="ck-skip" href="#main">Skip to the content</a>
+<div class="root">
+<header class="rs-hero"><div class="rs-top"><a class="rs-brand" href="../earlier-index.html"><i>Si</i>Semiconductor conference atlas</a><span class="rs-r"><nav class="ck-nav" aria-label="Main sections of the site"><a href="../earlier-index.html">The big picture</a><a href="../themes.html">Themes</a><a href="../subthemes.html">Subthemes</a><a href="../deep-reads.html">Deep reads</a><a href="../directions.html">What to watch</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></nav><button type="button" class="ck-theme" aria-label="Change colour theme">Theme: auto</button></span></div><div class="rs-hg"><div><p class="eb">Research note</p><h1 class="rs-h1 long" id="page-title">DAC 2026 evidence batch 3: deeper mechanisms. <i>This page shows the file dac/pages/evidence-batch-3.md from the repository, laid out for reading.</i></h1><p class="rs-lede">The words, numbers and sources are as the file has them.</p></div><ol class="ck-cards" aria-label="The numbers this page turns on"><svg viewBox="0 0 520 380" aria-hidden="true" preserveAspectRatio="none"><path d="M236 78 C 260 84, 260 128, 284 134"/></svg><li class="ck-card"><p class="k">1 · Sections</p><b>6 parts</b><span>each heading states its point</span></li><li class="ck-card"><p class="k">2 · Reading time</p><b>3 min</b><span>656 words at 200 a minute</span></li></ol></div></header>
+<main id="main" class="ck-main" tabindex="-1">
+<nav class="rs-selbar" aria-label="About this page"><span class="rs-sel"><b>You are here</b><a href="../course-map.html">Every page</a> › <a href="../notes.html">Every research note</a></span><span class="rs-crumb">Research note</span></nav><div class="ck-doc"> 
+
+
+<p>This page explains five additional DAC 2026 records whose official presentation
+descriptions contain enough mechanism-level detail for provisional adjudication.
+They are medium-confidence description-level records, not full-paper reviews.</p>
+<div class="rs-sh"><h2 class="rs-h2">Analog continuous-time scientific AI</h2></div>
+<p><strong>A Fully Analog Continuous-Time CIM<span class="ck-gloss"> (compute in memory: arithmetic done inside the memory array)</span> Neural ODE Solver for Flow-Matching-Based
+Fluid Dynamics Generation</strong> treats the numerical evolution of turbulent-flow
+fields as a hardware/software co-design problem. The description combines an
+MLP-Mixer flow-matching model with a continuous-time neural ODE solver mapped to
+RRAM compute-in-memory.</p><p>Noise-aware training and decoder retraining are part of
+the design, rather than a post-hoc robustness check.</p>
+<p>The reported comparison is unusually concrete for a program description: three
+turbulent-flow datasets, comparable velocity-field accuracy to convolutional and
+attention-based models, and claimed reductions of 98.24% in energy and 99.99%
+in latency<span class="ck-gloss"> (the wait for one result)</span> against an NVIDIA A100. The evidence does not expose array size,
+conversion overhead, precision, device variability, or dataset-level errors, so
+the result supports a mechanism hypothesis—not a general claim that analog CIM
+dominates GPUs<span class="ck-gloss"> (a chip with thousands of small arithmetic units, first built for graphics)</span>.</p>
+<div class="rs-sh"><h2 class="rs-h2">Microarchitectural observability as a security surface</h2></div>
+<p><strong>Seeing the Unseen</strong> reverse-engineers hidden performance-monitoring-unit event
+semantics through differential analysis and simulation validation. It then uses
+the discovered branch-related behavior and UMask combination to demonstrate a
+PMU covert channel for Spectre-v1 in SGX and website fingerprinting.</p>
+<p>The important technical connection is between verification and security: a
+microarchitectural event that is undocumented is treated as an object to infer,
+validate, and then exploit. The public description does not provide processor
+generations, trace budgets, attack time, numerical fingerprinting precision, or
+mitigation evaluation.</p><p>Those omissions prevent generalizing the demonstration
+to all Intel processors or to practical remote attacks.</p>
+<div class="rs-sh"><h2 class="rs-h2">Locality-preserving quantum compilation</h2></div>
+<p><strong>Fast Template Matching for Quantum Circuits Using Hypergraph</strong> replaces a DAG
+representation with a commutativity-aware hypergraph. Commuting gates can be
+collapsed into a super-node while local connectivity is retained, allowing
+incremental matching to revisit only a neighborhood.</p>
+<p>On random and arithmetic benchmarks, the description reports 11–606x speedup
+over the Qiskit DAG implementation with the same optimization quality. The
+sub-subtheme is therefore not simply “quantum optimization”: it is locality-
+preserving representation design for scalable template matching.</p><p>Circuit-size
+distributions, gate sets, memory use, and hardware-coupling constraints remain
+unreported.</p>
+<div class="rs-sh"><h2 class="rs-h2">Open infrastructure for scale-up systems</h2></div>
+<p><strong>OpenSUN</strong> addresses a research-infrastructure bottleneck. Its FPGA-based
+multi-node platform exposes I/O controllers, switches, protocol stacks, and
+software layers for experimentation with scale-up interconnects such as CXL<span class="ck-gloss"> (Compute Express Link: a standard link that lets chips share memory)</span>,
+UALink, and NVLink-like systems.</p>
+<p>This is an artifact contribution rather than a reported optimization result. Its significance is that it makes cross-layer experimentation possible: a
+researcher can change topology, controller logic, protocol behavior, or system
+software without treating a commercial scale-up machine as a black box.</p><p>The
+description does not establish throughput<span class="ck-gloss"> (how much work is finished per second)</span>, latency, node scale, protocol
+compliance, or resource cost.</p>
+<div class="rs-sh"><h2 class="rs-h2">KV-cache management for embodied planning</h2></div>
+<p><strong>KEEP</strong> treats embodied-planning memory as a dynamic KV-cache problem. Static-
+Dynamic Memory Construction groups memory by update frequency; Multi-hop Memory
+Re-computation restores important cross-group interactions; Layer-balanced
+Memory Loading addresses imbalance between KV<span class="ck-gloss"> (key-value: the stored notes a language model keeps about earlier words)</span> loading and recomputation across
+layers.</p>
+<p>The contribution is more specific than generic cache compression: it coordinates
+granularity, importance propagation, and layer scheduling in the presence of
+dynamic memory updates. The public description supplies no task suite, model,
+latency, memory-footprint, planning-quality, or hardware results, so this record
+is classified by mechanism and retained as pending deeper quantitative review.</p>
+<div class="rs-sh"><h2 class="rs-h2">Cross-record interpretation</h2></div>
+<p>These five records reinforce three evidence-backed mechanisms in the current
+DAC sample: data movement is being redesigned around workload structure; a
+representation or intermediate abstraction can be the main optimization lever;
+and infrastructure/verification constraints are becoming part of the research
+artifact itself. They do not establish prevalence or a temporal trend. The
+machine-readable records are in <code>dac/data/adjudicated-2026-batch-3.jsonl</code>.</p><p class="mut">Written as <a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/dac/pages/evidence-batch-3.md">dac/pages/evidence-batch-3.md</a> in the course repository.</p>
+
+
+</div>
+</main>
+<footer class="rs-close"><p class="eb">This page, in one line</p><p class="rs-h2" style="max-width:26em">This page shows the file dac/pages/evidence-batch-3.md from the repository, laid out for reading.</p><div class="ck-next"><a href="dac-pages-evidence-batch-2.html"><span class="rs-k" style="color:var(--peach)">Previous</span><b>DAC 2026 evidence batch 2: deeper technical directions</b></a><a class="r" href="dac-pages-evidence-batch-4.html"><span class="rs-k" style="color:var(--peach)">Next</span><b>DAC 2026 evidence batch 4: models, artifacts, and design-space search</b></a></div><div class="rs-btns"><a class="ck-btn pri" href="../notes.html">Back to Every research note</a></div><p class="rs-src">Built from 582 paper records coded from ISCA 2026, DAC 2026 and ICCAD 2025 (ICCAD 2026 papers were not yet public). Most records come from official program descriptions; see “How deep the reading went”. The papers belong to their authors.</p><p class="ck-footlinks"><a href="https://github.com/mehtama1234/semiconductor-conferences">Source on GitHub</a><a href="../earlier-index.html">The big picture</a><a href="../course-map.html">Every page</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></p></footer>
+</div>
+<script src="../kit/charts.js"></script>
+<script src="../kit/course.js"></script>
+<script src="../kit/site.js"></script>
+</body>
+</html>

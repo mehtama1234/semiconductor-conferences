@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3a2e26">
+<title>Directional challenge batch — 2026-09-06 · Semiconductor conference atlas</title>
+<meta name="description" content="This page shows the file reports/direction-challenges-v1.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Semiconductor conference atlas">
+<meta property="og:title" content="Directional challenge batch — 2026-09-06 · Semiconductor conference atlas">
+<meta property="og:description" content="This page shows the file reports/direction-challenges-v1.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:url" content="https://mehtama1234.github.io/semiconductor-conferences/notes/reports-direction-challenges-v1.html">
+<meta property="og:image" content="https://mehtama1234.github.io/semiconductor-conferences/presentation/slides/01-cover.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Semiconductor conference atlas: 582 papers from ISCA, DAC and ICCAD, sorted into 10 themes and six directions to watch.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mehtama1234.github.io/semiconductor-conferences/notes/reports-direction-challenges-v1.html">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/boards.css">
+<link rel="stylesheet" href="../kit/course.css">
+<link rel="stylesheet" href="../kit/slides.css">
+<link rel="stylesheet" href="../kit/math/katex.min.css">
+<link rel="stylesheet" href="../kit/site.css">
+<script>try{var t=localStorage.getItem('course-kit-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-kit="boards">
+<a class="ck-skip" href="#main">Skip to the content</a>
+<div class="root">
+<header class="rs-hero"><div class="rs-top"><a class="rs-brand" href="../earlier-index.html"><i>Si</i>Semiconductor conference atlas</a><span class="rs-r"><nav class="ck-nav" aria-label="Main sections of the site"><a href="../earlier-index.html">The big picture</a><a href="../themes.html">Themes</a><a href="../subthemes.html">Subthemes</a><a href="../deep-reads.html">Deep reads</a><a href="../directions.html">What to watch</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></nav><button type="button" class="ck-theme" aria-label="Change colour theme">Theme: auto</button></span></div><div class="rs-hg"><div><p class="eb">Research note</p><h1 class="rs-h1 long" id="page-title">Directional challenge batch — 2026-09-06. <i>This page shows the file reports/direction-challenges-v1.md from the repository, laid out for reading.</i></h1><p class="rs-lede">The words, numbers and sources are as the file has them.</p></div><ol class="ck-cards" aria-label="The numbers this page turns on"><svg viewBox="0 0 520 380" aria-hidden="true" preserveAspectRatio="none"><path d="M236 78 C 260 84, 260 128, 284 134"/></svg><li class="ck-card"><p class="k">1 · Table</p><b>6 rows</b><span>one per case</span></li><li class="ck-card"><p class="k">2 · Reading time</p><b>2 min</b><span>440 words at 200 a minute</span></li></ol></div></header>
+<main id="main" class="ck-main" tabindex="-1">
+<nav class="rs-selbar" aria-label="About this page"><span class="rs-sel"><b>You are here</b><a href="../course-map.html">Every page</a> › <a href="../notes.html">Every research note</a></span><span class="rs-crumb">Research note</span></nav><div class="ck-doc"> 
+
+
+<p>Six additional DAC 2026 cases qualify the <a href="../guide/field-directions-and-hypotheses-v1.html">six hypotheses</a>. These are purposively selected official descriptions, not full-paper adjudication,
+independent review, or a representative sample.</p><p>The <a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/data/direction-challenges-v1.json">ledger</a>
+records paper IDs, source-text hashes, interpretations and next evidence checks. Original URLs and text remain in the referenced draft review packets.</p>
+<table>
+<thead>
+<tr>
+<th>Direction</th>
+<th>Additional case</th>
+<th>What changes in the interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Verified AI design</td>
+<td>NotSoTiny (2760)</td>
+<td>Verification tools alone do not establish capability on difficult, uncontaminated tasks. Benchmark construction is part of the evidence.</td>
+</tr>
+<tr>
+<td>Memory-centric execution</td>
+<td>TierANNS / COGA (2268)</td>
+<td>Layout, queues and speculation offer a route distinct from compute offload. Resolve the title/body naming mismatch before deeper attribution.</td>
+</tr>
+<tr>
+<td>Reliability and security</td>
+<td>AvaTEE (1494)</td>
+<td>Confidentiality and integrity leave availability open; scheduling and resource commitments enlarge the relevant security contract.</td>
+</tr>
+<tr>
+<td>Physical integration</td>
+<td>Thermal stability strategy (1862)</td>
+<td>Thermal effects couple to stored weights and output accuracy, not merely cooling and throughput<span class="ck-gloss"> (how much work is finished per second)</span>. Calibration has costs and residual error.</td>
+</tr>
+<tr>
+<td>Fidelity-aware exploration</td>
+<td>ChiSER (399)</td>
+<td>Rechecking selected winners can still miss good candidates filtered out by an inaccurate surrogate<span class="ck-gloss"> (a fast model that stands in for a slow simulation)</span>; a reference model is not silicon.</td>
+</tr>
+<tr>
+<td>Specialized acceleration</td>
+<td>OpenACMv2 (2014)</td>
+<td>Approximation must respect task accuracy and process variation, not just nominal arithmetic or PPA<span class="ck-gloss"> (power, performance and area: the three main costs of a chip design)</span> gains.</td>
+</tr>
+</tbody>
+</table>
+<p>The common refinement is that constraints need to govern <strong>selection and evaluation</strong>,
+not merely appear in an optimization objective. However, this is our interpretation
+of selected mechanisms.</p><p>None of these descriptions establishes that the field as
+a whole is moving faster in that direction, nor that the proposed systems succeed
+outside their evaluated conditions.</p>
+<p>Next: recover primary depth for these six cases, prioritizing NotSoTiny's evaluation
+challenge and TierANNS/COGA's identity discrepancy. Broaden conference coverage;
+do not treat another DAC sample as a substitute for ISCA and ICCAD evidence.</p>
+<div class="rs-sh"><h2 class="rs-h2">TierANNS identity follow-up</h2></div>
+<p>On 2026-09-06, the <a href="https://63dac.conference-program.com/presentation/?id=RESEARCH2268&amp;sess=sess169">official presentation</a>
+still pairs the TierANNS title with COGA in its description.
+<a href="https://ai.bitzh.edu.cn/cs/info/1211/1681.htm">Jiaxian Chen's institutional publication list, entry 10</a>
+matches the title, edition and all eight inventory authors but does not explain
+the alias. Paper identity is therefore corroborated; the system-name relationship
+remains unresolved.</p><p>Keep one record and both source spellings, without treating
+COGA as a separately identified paper or assuming a rename history.</p>
+<p>No exact manuscript was recovered in the recorded searches. The description
+contains no numerical result; recall, capacity and speculation costs remain
+conditions to recover, not grounds for a comparison with CANNON.</p><p>Revisit on a
+matching manuscript or explicit author linkage. NotSoTiny's separate
+<a href="../deep-reads/notsotiny-primary-assessment-v1.html">preprint follow-up</a> is available;
+neither follow-up constitutes independent review.</p><p class="mut">Written as <a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/reports/direction-challenges-v1.md">reports/direction-challenges-v1.md</a> in the course repository.</p>
+
+
+</div>
+</main>
+<footer class="rs-close"><p class="eb">This page, in one line</p><p class="rs-h2" style="max-width:26em">This page shows the file reports/direction-challenges-v1.md from the repository, laid out for reading.</p><div class="ck-next"><a href="reports-deep-theme-profile-v1.html"><span class="rs-k" style="color:var(--peach)">Previous</span><b>Deep theme profile v1</b></a><a class="r" href="reports-direction-condition-register-v1.html"><span class="rs-k" style="color:var(--peach)">Next</span><b>Direction condition register v1</b></a></div><div class="rs-btns"><a class="ck-btn pri" href="../notes.html">Back to Every research note</a></div><p class="rs-src">Built from 582 paper records coded from ISCA 2026, DAC 2026 and ICCAD 2025 (ICCAD 2026 papers were not yet public). Most records come from official program descriptions; see “How deep the reading went”. The papers belong to their authors.</p><p class="ck-footlinks"><a href="https://github.com/mehtama1234/semiconductor-conferences">Source on GitHub</a><a href="../earlier-index.html">The big picture</a><a href="../course-map.html">Every page</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></p></footer>
+</div>
+<script src="../kit/charts.js"></script>
+<script src="../kit/course.js"></script>
+<script src="../kit/site.js"></script>
+</body>
+</html>

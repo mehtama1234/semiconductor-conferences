@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3a2e26">
+<title>ISCA 2026 primary evidence batch 2 · Semiconductor conference atlas</title>
+<meta name="description" content="This page shows the file isca/pages/primary-evidence-batch-2026-2.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Semiconductor conference atlas">
+<meta property="og:title" content="ISCA 2026 primary evidence batch 2 · Semiconductor conference atlas">
+<meta property="og:description" content="This page shows the file isca/pages/primary-evidence-batch-2026-2.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:url" content="https://mehtama1234.github.io/semiconductor-conferences/notes/isca-pages-primary-evidence-batch-2026-2.html">
+<meta property="og:image" content="https://mehtama1234.github.io/semiconductor-conferences/presentation/slides/01-cover.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Semiconductor conference atlas: 582 papers from ISCA, DAC and ICCAD, sorted into 10 themes and six directions to watch.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mehtama1234.github.io/semiconductor-conferences/notes/isca-pages-primary-evidence-batch-2026-2.html">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/boards.css">
+<link rel="stylesheet" href="../kit/course.css">
+<link rel="stylesheet" href="../kit/slides.css">
+<link rel="stylesheet" href="../kit/math/katex.min.css">
+<link rel="stylesheet" href="../kit/site.css">
+<script>try{var t=localStorage.getItem('course-kit-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-kit="boards">
+<a class="ck-skip" href="#main">Skip to the content</a>
+<div class="root">
+<header class="rs-hero"><div class="rs-top"><a class="rs-brand" href="../earlier-index.html"><i>Si</i>Semiconductor conference atlas</a><span class="rs-r"><nav class="ck-nav" aria-label="Main sections of the site"><a href="../earlier-index.html">The big picture</a><a href="../themes.html">Themes</a><a href="../subthemes.html">Subthemes</a><a href="../deep-reads.html">Deep reads</a><a href="../directions.html">What to watch</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></nav><button type="button" class="ck-theme" aria-label="Change colour theme">Theme: auto</button></span></div><div class="rs-hg"><div><p class="eb">Research note</p><h1 class="rs-h1 long" id="page-title">ISCA 2026 primary evidence batch 2. <i>This page shows the file isca/pages/primary-evidence-batch-2026-2.md from the repository, laid out for reading.</i></h1><p class="rs-lede">The words, numbers and sources are as the file has them.</p></div><ol class="ck-cards" aria-label="The numbers this page turns on"><svg viewBox="0 0 520 380" aria-hidden="true" preserveAspectRatio="none"><path d="M236 78 C 260 84, 260 128, 284 134"/></svg><li class="ck-card"><p class="k">1 · Sections</p><b>3 parts</b><span>each heading states its point</span></li><li class="ck-card"><p class="k">2 · Reading time</p><b>3 min</b><span>540 words at 200 a minute</span></li></ol></div></header>
+<main id="main" class="ck-main" tabindex="-1">
+<nav class="rs-selbar" aria-label="About this page"><span class="rs-sel"><b>You are here</b><a href="../course-map.html">Every page</a> › <a href="../notes.html">Every research note</a></span><span class="rs-crumb">Research note</span></nav><div class="ck-doc"> 
+
+
+<p>This page adds two exact-title ISCA 2026 records supported by author preprints.
+The preprints provide substantive problem, mechanism, and headline-metric
+evidence, but the project has not independently reproduced the experiments or
+treated these two papers as a representative sample of the program.</p>
+<div class="rs-sh"><h2 class="rs-h2">COSM: <i>concurrent PIM and CPU scheduling</i></h2></div>
+<p>COSM treats processing-in-memory as a coordination problem rather than an
+isolated accelerator<span class="ck-gloss"> (a chip or block built to do one kind of work fast)</span>. Its target setting is a mobile device where CPU<span class="ck-gloss"> (the general-purpose processor that runs ordinary programs)</span> and PIM<span class="ck-gloss"> (processing in memory: logic placed inside the memory chip)</span>
+share memory banks and buses. Bank conflicts and bus congestion can otherwise
+erase the benefit of moving computation near data.</p>
+<p>The proposed control interface is designed to generate PIM commands with low
+interference. An idleness-aware scheduler inserts PIM commands into idle windows
+in the CPU access sequence, allowing PIM execution to overlap with data transfer.</p><p>The author preprint reports up to 2.8x PIM throughput<span class="ck-gloss"> (how much work is finished per second)</span> and less than 2.0% CPU
+performance loss across concurrent LLM<span class="ck-gloss"> (large language model: an AI model that reads and writes text)</span>, mobile-application, and compute-kernel
+workloads. <a href="https://arxiv.org/abs/2606.30553">Primary preprint</a></p>
+<p>The important subskill is cooperative scheduling under shared-memory contention:
+the scheduler must understand when memory is idle, which banks are exposed to
+conflict, and how much PIM work can be admitted without violating CPU service.
+This is more specific than “PIM acceleration.” The evidence does not yet support
+claims about energy, general mobile SoCs, or superiority over every PIM scheduler;
+those require full-paper tables and platform details.</p>
+<div class="rs-sh"><h2 class="rs-h2">Cerberus: <i>cross-layer memory protection</i></h2></div>
+<p>Cerberus addresses the interaction among on-die ECC<span class="ck-gloss"> (error-correcting code: extra bits that find and fix flipped bits)</span>, link ECC, and system ECC in
+dense, high-speed DRAM<span class="ck-gloss"> (the main memory chips, large but slower to reach)</span>. When each layer evolves independently, redundancy can be
+duplicated and recovery actions can interfere.</p><p>Cerberus uses an Encode-Once,
+Decode-Many organization so controller-generated protection can be reused for
+link-level write detection/retry, device repair on reads, and system-level
+end-to-end recovery.</p>
+<p>The preprint further describes complementary parity/syndrome structures, decoder
+ordering, and a correction budget intended to limit miscorrection amplification.
+Its evaluation emphasizes clustered and peripheral faults in an HBM-oriented
+setting and reports improved resilience with reduced redundant overhead. <a href="https://arxiv.org/abs/2605.02220">Primary
+preprint</a></p>
+<p>The specific subskill is cross-layer fault-recovery coordination: protection
+codes, decoder sequencing, and correction budgets are designed as one memory-stack
+mechanism rather than three independent safeguards. Quantitative overheads,
+fault probabilities, decoder latency<span class="ck-gloss"> (the wait for one result)</span>, and the exact HBM<span class="ck-gloss"> (high-bandwidth memory: memory dies stacked beside the processor)</span> assumptions remain
+unverified until the full paper is extracted.</p>
+<div class="rs-sh"><h2 class="rs-h2">What this batch changes in the direction map</h2></div>
+<p>Together these records sharpen the memory direction into two distinct mechanisms:</p>
+<ol>
+<li>Runtime scheduling coordinates CPU and PIM access to shared memory.</li>
+<li>Reliability coding coordinates ECC layers across the memory stack.</li>
+</ol>
+<p>Both are cross-layer designs, but they should not be collapsed into one trend:
+COSM optimizes interference and utilization during execution, while Cerberus
+optimizes recovery correctness and redundancy under faults. They are evidence for
+the kinds of detailed capabilities appearing in the selected ISCA sample, not a
+claim about ISCA-wide prevalence or product adoption.</p><p class="mut">Written as <a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/isca/pages/primary-evidence-batch-2026-2.md">isca/pages/primary-evidence-batch-2026-2.md</a> in the course repository.</p>
+
+
+</div>
+</main>
+<footer class="rs-close"><p class="eb">This page, in one line</p><p class="rs-h2" style="max-width:26em">This page shows the file isca/pages/primary-evidence-batch-2026-2.md from the repository, laid out for reading.</p><div class="ck-next"><a href="isca-pages-memory-ecc-pim-reliability.html"><span class="rs-k" style="color:var(--peach)">Previous</span><b>ISCA 2026 topical analysis: memory, ECC, and PIM reliability</b></a><a class="r" href="isca-pages-primary-evidence-batch-2026-3.html"><span class="rs-k" style="color:var(--peach)">Next</span><b>ISCA 2026 primary evidence batch 3</b></a></div><div class="rs-btns"><a class="ck-btn pri" href="../notes.html">Back to Every research note</a></div><p class="rs-src">Built from 582 paper records coded from ISCA 2026, DAC 2026 and ICCAD 2025 (ICCAD 2026 papers were not yet public). Most records come from official program descriptions; see “How deep the reading went”. The papers belong to their authors.</p><p class="ck-footlinks"><a href="https://github.com/mehtama1234/semiconductor-conferences">Source on GitHub</a><a href="../earlier-index.html">The big picture</a><a href="../course-map.html">Every page</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></p></footer>
+</div>
+<script src="../kit/charts.js"></script>
+<script src="../kit/course.js"></script>
+<script src="../kit/site.js"></script>
+</body>
+</html>

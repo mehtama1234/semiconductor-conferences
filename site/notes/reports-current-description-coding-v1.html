@@ -1,0 +1,3493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3a2e26">
+<title>DAC 2026 description coding expansion — 2026-09-06 · Semiconductor conference atlas</title>
+<meta name="description" content="This page shows the file reports/current-description-coding-v1.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Semiconductor conference atlas">
+<meta property="og:title" content="DAC 2026 description coding expansion — 2026-09-06 · Semiconductor conference atlas">
+<meta property="og:description" content="This page shows the file reports/current-description-coding-v1.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:url" content="https://mehtama1234.github.io/semiconductor-conferences/notes/reports-current-description-coding-v1.html">
+<meta property="og:image" content="https://mehtama1234.github.io/semiconductor-conferences/presentation/slides/01-cover.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Semiconductor conference atlas: 582 papers from ISCA, DAC and ICCAD, sorted into 10 themes and six directions to watch.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mehtama1234.github.io/semiconductor-conferences/notes/reports-current-description-coding-v1.html">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/boards.css">
+<link rel="stylesheet" href="../kit/course.css">
+<link rel="stylesheet" href="../kit/slides.css">
+<link rel="stylesheet" href="../kit/math/katex.min.css">
+<link rel="stylesheet" href="../kit/site.css">
+<script>try{var t=localStorage.getItem('course-kit-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-kit="boards">
+<a class="ck-skip" href="#main">Skip to the content</a>
+<div class="root">
+<header class="rs-hero"><div class="rs-top"><a class="rs-brand" href="../earlier-index.html"><i>Si</i>Semiconductor conference atlas</a><span class="rs-r"><nav class="ck-nav" aria-label="Main sections of the site"><a href="../earlier-index.html">The big picture</a><a href="../themes.html">Themes</a><a href="../subthemes.html">Subthemes</a><a href="../deep-reads.html">Deep reads</a><a href="../directions.html">What to watch</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></nav><button type="button" class="ck-theme" aria-label="Change colour theme">Theme: auto</button></span></div><div class="rs-hg"><div><p class="eb">Research note</p><h1 class="rs-h1" id="page-title">DAC 2026 description coding expansion — 2026-09-06</h1><p class="rs-lede">This page shows the file reports/current-description-coding-v1.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.</p></div><ol class="ck-cards" aria-label="The numbers this page turns on"><svg viewBox="0 0 520 380" aria-hidden="true" preserveAspectRatio="none"><path d="M236 78 C 260 84, 260 128, 284 134"/><path d="M398 198 C 378 238, 196 152, 166 182"/></svg><li class="ck-card"><p class="k">1 · Sections</p><b>83 parts</b><span>each heading states its point</span></li><li class="ck-card"><p class="k">2 · Table</p><b>487 rows</b><span>one per case</span></li><li class="ck-card"><p class="k">3 · Reading time</p><b>45 min</b><span>9,003 words at 200 a minute</span></li></ol></div></header>
+<main id="main" class="ck-main" tabindex="-1">
+<nav class="rs-selbar" aria-label="About this page"><span class="rs-sel"><b>You are here</b><a href="../course-map.html">Every page</a> › <a href="../notes.html">Every research note</a></span><span class="rs-crumb">Research note</span></nav><div class="ck-doc"> 
+
+
+<p>The first four previously uncoded records, selected by paper-ID order, have
+<a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/data/current-description-coding-v1.jsonl">technical drafts</a>: research1000
+(asymmetric tile buffering), research1011 (SatSFL), research1095 (STEM-CAM) and
+research1138 (ARTEMIS). Exact official source URLs and row locators accompany
+each record.</p><p>All are pending independent review and retain description-level
+evidence status. They are not added to the 49-record selected adjudication sample.</p><p>With eighty-three batches, 494 additional drafts are available. Together with the separate 49-record sample, all 543 DAC 2026 descriptions now
+have initial technical coding.</p><p>This is description coverage, not full-paper
+verification, independent acceptance, or proof of any conference-wide trend. Draft coverage does not mean complete technical evidence.</p><p>Research1691's extraction
+has been repaired, but its energy/power boundary remains unresolved.</p>
+<div class="rs-sh"><h2 class="rs-h2">Evidence requiring care</h2></div>
+<p>The asymmetric-buffering description gives both a 4.54× maximum speedup and
+4.8→24.6 TFLOPS endpoints. Their arithmetic ratio is 5.125×, so a common comparison
+configuration is not established.</p><p>Preserve both claims; obtain the source table
+before attributing the discrepancy to rounding, different workloads or a typo. No claimed performance record is accepted from this description.</p>
+<p>The <a href="../deep-reads/atb-primary-assessment-v1.html">primary-source assessment</a>
+found the mismatch also in arXiv v1, distinct matrix sizes in the compared rows,
+and two unresolved author-name differences. Headline metrics remain withheld;
+arithmetic checks are not substituted as corrected experimental results.</p>
+<p>SatSFL describes interpolation and compression for intermittent satellite links,
+but names no platform, dataset or numerical result. STEM-CAM supplies a FeFET CAM
+encoding mechanism without measured device, energy, throughput<span class="ck-gloss"> (how much work is finished per second)</span> or precision data.</p><p>ARTEMIS describes learned commercial-SSD stress tests, but no quantitative event
+rates or demonstrated correctness bugs. Do not convert qualitative benefits into
+invented numbers, deployment claims or validation results.</p>
+<p>ARTEMIS's learned-search taxonomy placement remains provisional: generating
+stress tests is distinct from optimizing a chip design. Verification/testing is
+a secondary relationship. The candidate mechanism labels do not create approved
+sub-subtheme IDs.</p>
+<div class="rs-sh"><h2 class="rs-h2">Second batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1152 NoiseXplore</td>
+<td>Physics-grounded noise co-simulation and Bayesian in-pixel DTCO</td>
+<td>86.8% accuracy is only the airplane/car/ship subset of CIFAR-10; 50 fps is not independently verified silicon performance</td>
+</tr>
+<tr>
+<td>1180 ESCAPE</td>
+<td>Programmable probability-driven per-chain LBIST controls</td>
+<td>Coverage, peak-power and overhead benefits are qualitative</td>
+</tr>
+<tr>
+<td>1183 FLUT area recovery</td>
+<td>Predict packing merges and use dynamic mapping costs</td>
+<td>At-most-10.3% FLUT count reduction is not silicon area; timing parity needs the full evaluation</td>
+</tr>
+<tr>
+<td>1185 CPA-BNN</td>
+<td>Encrypted RRAM BNN execution and intrinsic PUF keys</td>
+<td>Approximately 100% reliability is not perfect reliability or universal attack prevention</td>
+</tr>
+<tr>
+<td>1187 FBS</td>
+<td>Prune encrypted CNNs to reduce bootstrapping</td>
+<td>ImageNet is motivation, not a confirmed evaluated dataset; negligible accuracy loss is unquantified</td>
+</tr>
+<tr>
+<td>1194 DIA-CIM</td>
+<td>Co-design asynchronous graph aggregation and sparse BF16 CIM<span class="ck-gloss"> (compute in memory: arithmetic done inside the memory array)</span></td>
+<td>Description claims fabricated 28-nm CMOS<span class="ck-gloss"> (the standard transistor technology of today's chips)</span>; 60.01 TFLOPS/W lacks operation-counting and measurement boundaries</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Third batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1196 GPU<span class="ck-gloss"> (a chip with thousands of small arithmetic units, first built for graphics)</span> LU</td>
+<td>Balance dependency levels and adapt resource allocation/indexing</td>
+<td>2.1× versus GLU3.0 and 5.2× versus 16-thread PARDISO are factorization results, not quantified whole-SPICE gains</td>
+</tr>
+<tr>
+<td>1200 NIAQ</td>
+<td>Kalman drift tracking plus MLP qubit discrimination</td>
+<td>88% versus 61% readout accuracy uses day-equivalent data; 148 mW/5 ns are post-synthesis, not measured silicon</td>
+</tr>
+<tr>
+<td>1206 DSPE</td>
+<td>Pruning, approximate multiplication and adaptive posit execution</td>
+<td>91.7 TFLOPS/W lacks operation counting, accuracy and power boundaries</td>
+</tr>
+<tr>
+<td>121 ExQuant</td>
+<td>Globally rank experts and allocate/schedule mixed precision</td>
+<td>Reported 2.87–5.93% accuracy gain does not specify relative percent versus percentage points</td>
+</tr>
+<tr>
+<td>1222 AttentionCap</td>
+<td>Symmetric attention and process embeddings for capacitance learning</td>
+<td>Unseen-node transfer uses 5000 samples/4000 fine-tuning steps; 192× inference<span class="ck-gloss"> (running a trained AI model to get answers)</span> gain is not whole-chip extraction speed</td>
+</tr>
+<tr>
+<td>1233 RM-CIMA</td>
+<td>Co-design RL<span class="ck-gloss"> (reinforcement learning: learning by trial, from rewards)</span>/MPC control and analog CIM</td>
+<td>Recovery, latency<span class="ck-gloss"> (the wait for one result)</span> and energy comparisons have different baselines; hardware-only attribution and physical-flight validation remain unknown</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Fourth batch</h2></div>
+<p>FlashFPS (124) removes sampling redundancy through pruning and inter-layer reuse;
+its 5.16× GPU and 2.69× accelerator<span class="ck-gloss"> (a chip or block built to do one kind of work fast)</span> figures are not established whole-network
+speedups. BSGCN (1242) tailors graph bands, traversal and caching to degree/reuse
+patterns; its average 1.41× and maximum 4.80× gains remain distinct.</p><p>DAP (1256)
+co-designs distributed SpMM partitioning, CSC communication and dependency buffers;
+its 2.69× geometric-mean comparison against A100 is simulation-based at 500 MHz. The description's ambiguous 0.067× penalty notation is not converted into a
+percentage loss or remaining-throughput claim without a definition.</p>
+<div class="rs-sh"><h2 class="rs-h2">Fifth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1267 MATCHA</td>
+<td>Constraint-programmed memory allocation and heterogeneous schedules</td>
+<td>Up-to-35% latency reduction versus MATCH is scoped to MLPerf Tiny and a two-accelerator SoC</td>
+</tr>
+<tr>
+<td>1268 Bident</td>
+<td>Topology-aware optical loss modeling and combiner optimization</td>
+<td>Schematic simulation and model-bound optimality are not fabricated optical validation or universal optimality</td>
+</tr>
+<tr>
+<td>127 DyTuner</td>
+<td>Adaptive dynamic-shape operator tuning</td>
+<td>Up-to-1.41×/1.64× versus BladeDISC/TorchInductor lacks shape distribution and tuning-time boundaries</td>
+</tr>
+<tr>
+<td>1275 TRAC</td>
+<td>ACT-triggered in-subarray row counting</td>
+<td>Qualitative monitoring claims do not establish a complete RowHammer mitigation policy</td>
+</tr>
+<tr>
+<td>1282 CPW-SMO</td>
+<td>Set-attention common-source/mask generation</td>
+<td>Nearly-2× process window and approximately-200× runtime gains omit training/amortization and physical validation</td>
+</tr>
+<tr>
+<td>1284 WFH-BFs</td>
+<td>Functional weight tiers, core hardening and adaptive pruning</td>
+<td>Attack-cost and random-error results are separate; GFLOPs reductions are not measured energy savings</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Sixth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1286 SlideFormer</td>
+<td>Sliding GPU window with CPU<span class="ck-gloss"> (the general-purpose processor that runs ordinary programs)</span> updates and tiered I/O</td>
+<td>Single GPU does not mean GPU-only memory or compute; 1.40–6.27× throughput lacks named baseline<span class="ck-gloss"> (the existing method a new result is compared against)</span> conditions</td>
+</tr>
+<tr>
+<td>1287 MDP-ILT</td>
+<td>Differentiable shot-level EBL/optical co-optimization</td>
+<td>Exact model gradients are not physical accuracy or global optimality; results are qualitative</td>
+</tr>
+<tr>
+<td>1290 Hybrid net/pin weighting</td>
+<td>Analytical TNS<span class="ck-gloss"> (total negative slack: how late all the failing timing paths are, added up)</span>/WNS<span class="ck-gloss"> (worst negative slack: how late the single worst timing path is)</span> placement objectives</td>
+<td>Average 39%/6% gains omit signed-slack normalization and do not establish routed timing closure</td>
+</tr>
+<tr>
+<td>1291 NASiC</td>
+<td>CAM-selected 3D NAND multibit CIM</td>
+<td>Result sentence calls the architecture V-ASIC; naming conflict and all numerical conditions remain unresolved</td>
+</tr>
+<tr>
+<td>1292 IMPart</td>
+<td>Integrate memetic operations into uncoarsening</td>
+<td>Broad superiority is qualitative; seeds, balance constraints and budgets are missing</td>
+</tr>
+<tr>
+<td>1298 FreqSEM</td>
+<td>Frequency-guided SAM2 contour extraction</td>
+<td>0.334 nm mean/0.661 nm standard deviation are not maximum-error guarantees; 81 nm linewidth is not a process node</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Seventh batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>130 C2C-Explorer</td>
+<td>Prototype-calibrated interconnect simulation and Bayesian DSE<span class="ck-gloss"> (design-space exploration: searching many design options for good ones)</span></td>
+<td>Simulator capacity, FPGA<span class="ck-gloss"> (a chip whose circuits can be rewired after it is made)</span> validation and 32-XPU workload study differ; 98.4% memory reduction has an unspecified memory category</td>
+</tr>
+<tr>
+<td>1300 ComPart</td>
+<td>Community-guided post-coarsening partition search</td>
+<td>Solution quality claims omit objective, balance constraints and budgets</td>
+</tr>
+<tr>
+<td>1302 AILFM</td>
+<td>Oracle-imitation thermal/kernel-aware scheduling</td>
+<td>Near-optimality, thermal safety and generalization are qualitative</td>
+</tr>
+<tr>
+<td>1307 MASQ</td>
+<td>Mask/stage-aware precision and diffusion acceleration</td>
+<td>A100 and Orin NX gains retain separate baselines; quality and hardware-resource parity are unspecified</td>
+</tr>
+<tr>
+<td>1308 SDM</td>
+<td>FeFET sigmoid computation for soft decisions</td>
+<td>93.2% MNIST accuracy under 40 mV variation is not universal variation tolerance or demonstrated silicon robustness</td>
+</tr>
+<tr>
+<td>1312 QAgent</td>
+<td>Per-qubit multi-agent RL placement</td>
+<td>Up-to-53.9% cost reduction lacks cost definition and training budget; not demonstrated fault-tolerant hardware</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Eighth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1316 Zoned neutral-atom compiler</td>
+<td>Iterative Diving Search and relaxed routing</td>
+<td>Thousand-qubit compilation is not physical execution; 28.1% rearrangement gain is not total circuit-runtime gain</td>
+</tr>
+<tr>
+<td>1317 HyPAS</td>
+<td>Discrete repair and differentiable placement/sizing</td>
+<td>PPA<span class="ck-gloss"> (power, performance and area: the three main costs of a chip design)</span>, runtime and timing-closure claims lack numerical benchmark conditions</td>
+</tr>
+<tr>
+<td>1320 Falcon fault study</td>
+<td>Physical implementation-fault analysis</td>
+<td>One-bit fault and 250,000 faulty signatures are distinct requirements; 800× is signature-count reduction, not attack-time reduction</td>
+</tr>
+<tr>
+<td>1322 Keeping PIM<span class="ck-gloss"> (processing in memory: logic placed inside the memory chip)</span> Busy</td>
+<td>Channel-local generation, DMA<span class="ck-gloss"> (direct memory access: copying data without the processor's help)</span> and multi-batch co-design</td>
+<td>Emulation results and component factors have unclear denominators; do not compose them arithmetically</td>
+</tr>
+<tr>
+<td>1331 Marlin</td>
+<td>Head-sensitive prefix KV<span class="ck-gloss"> (key-value: the stored notes a language model keeps about earlier words)</span> retrieval and overlap</td>
+<td>TTFT<span class="ck-gloss"> (time to first token: how long until a language model starts answering)</span>/accuracy benefits are qualitative; this is not the similarly named quantization<span class="ck-gloss"> (storing numbers with fewer bits)</span> kernel</td>
+</tr>
+<tr>
+<td>1334 PEL</td>
+<td>Palette enhancement with tri-core FPGA processing</td>
+<td>18.13% BD-rate benefit is content/configuration-specific; eight-line latency is not complete codec latency</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Ninth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1338 ZK-Tracer</td>
+<td>Heterogeneous zkVM frontend tracing</td>
+<td>1829× frontend and 963× system gains have unnamed baselines and unresolved system boundaries</td>
+</tr>
+<tr>
+<td>1348 TOB-Sched</td>
+<td>Topological-order-balanced emulator scheduling</td>
+<td>Scheduling runtime, TOB score and emulated time steps are separate metrics</td>
+</tr>
+<tr>
+<td>1351 eLLM</td>
+<td>Elastic shared activation/KV memory</td>
+<td>Up-to-2.32× throughput lacks SLO<span class="ck-gloss"> (service-level objective: the response time a service promises)</span>/concurrency and host-memory conditions</td>
+</tr>
+<tr>
+<td>1355 BluesFL</td>
+<td>Instruction-oriented block slicing for LLM<span class="ck-gloss"> (large language model: an AI model that reads and writes text)</span> fault localization</td>
+<td>24 versus 7 localized bugs is not an accuracy percentage; historical per-bug cost is not current API pricing</td>
+</tr>
+<tr>
+<td>1357 3D-DuRA</td>
+<td>Dual-ring sparse attention on hybrid 3D memory compute</td>
+<td>Infinity2B/VAR-d36 gains are model-specific; quality, area and technology parity remain unknown</td>
+</tr>
+<tr>
+<td>1365 AiMX graph compiler</td>
+<td>DMA layout conversion and graph/operator fusion</td>
+<td>Reported 2.00–2.73× prefill and 18.50–38.29× decode gains require baseline/work-scope reconciliation; removing only profiled overhead cannot explain them</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Tenth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1373 SLCross</td>
+<td>Cross-component M2 shared-cache confidentiality analysis</td>
+<td>No leakage-rate/accuracy figures or access assumptions supplied; no attack executed here</td>
+</tr>
+<tr>
+<td>1374 SpArC</td>
+<td>Sparse-metaoperation FPGA compilation</td>
+<td>Numerical comparisons are SuiteSparse SpMSpV, not every supported sparse operation</td>
+</tr>
+<tr>
+<td>1378 RISC-V invariant verification</td>
+<td>Modular proofs with counter/handshake invariants</td>
+<td>Reported 174% speedup has ambiguous convention; proof scope and specification-update claim need source verification</td>
+</tr>
+<tr>
+<td>138 PFGEMM</td>
+<td>Prefix-index compression and out-of-order sparse execution</td>
+<td>Traffic and speed gains omit named baselines, precision and resources</td>
+</tr>
+<tr>
+<td>1382 AI+SAR</td>
+<td>Pseudo-transposition and FFT-aware graph splitting</td>
+<td>3.45× applies to SAR imaging, not the complete AI+SAR application</td>
+</tr>
+<tr>
+<td>1388 Parallel CEC</td>
+<td>Sharing-aware factored-form partitioning</td>
+<td>40-core versus single-thread gains are not resource-matched; geometric means and maxima remain separate</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Eleventh batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1390 ATLAS</td>
+<td>Decoupled GNN<span class="ck-gloss"> (graph neural network: an AI model that reads a graph of connected items)</span> FIT ranking and calibration</td>
+<td>Predicted reliability and selective-hardening results do not establish safety certification</td>
+</tr>
+<tr>
+<td>1400 ActionFlow</td>
+<td>Cross-request VLA prefill/decode pipeline</td>
+<td>OpenVLA-7B frame-rate gain does not establish closed-loop latency or stability</td>
+</tr>
+<tr>
+<td>1404 LS-Placer</td>
+<td>Learned net/logic delays and slack-adaptive FPGA placement</td>
+<td>Reported averages compare with Vivado 2021.2; benchmark identities are missing</td>
+</tr>
+<tr>
+<td>1407 COmPOSER</td>
+<td>Physics/learned-EM-assisted RF synthesis and layout</td>
+<td>Post-layout 65-nm results are not fabricated-chip measurements; productivity accounting is unspecified</td>
+</tr>
+<tr>
+<td>1409 CODA</td>
+<td>Tensor-independent NPU<span class="ck-gloss"> (neural processing unit: a chip built to run AI models)</span> dataflow search</td>
+<td>Single-operator and fused-operator gains remain separate; not the ISCA CODO paper</td>
+</tr>
+<tr>
+<td>1412 VRRAM</td>
+<td>Gshuffle low-bit ViT and reconfigurable 3D lookup compute</td>
+<td>Mixed weight precision is not uniform four-bit quantization; accuracy and efficiency baselines differ</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Twelfth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1414 EXPCheck</td>
+<td>Age-budgeted expert checkpoint selection</td>
+<td>Up-to-5× frequency is not training speedup; recovery consistency and failure model remain unknown</td>
+</tr>
+<tr>
+<td>1417 Simultaneous DNN<span class="ck-gloss"> (deep neural network: an AI model made of many layers)</span> fault injection</td>
+<td>Interaction mitigation and input pruning</td>
+<td>Best 0% versus mean 0.2% false negatives; software and RTL<span class="ck-gloss"> (register-transfer level: hardware written as code, before it becomes gates)</span> speedups are distinct</td>
+</tr>
+<tr>
+<td>1419 Duet</td>
+<td>Distribution-aware pruning and bit-serial execution</td>
+<td>Effective bits are not uniform precision; lossless high-order pruning does not imply globally lossless compression</td>
+</tr>
+<tr>
+<td>142 PRO-V-R1</td>
+<td>Tool-feedback-trained RTL verification agent</td>
+<td>Functional correctness and robust fault detection are separate empirical metrics, not formal guarantees</td>
+</tr>
+<tr>
+<td>1420 IGNITE</td>
+<td>Context-conditioned neural circuit simulation</td>
+<td>No online training does not mean no context-generation or pretraining cost; R2 is not worst-case error</td>
+</tr>
+<tr>
+<td>1430 Spike-PTSD</td>
+<td>SNN<span class="ck-gloss"> (spiking neural network: an AI model that sends brief pulses, like neurons)</span> adversarial robustness evaluation</td>
+<td>Success rate lacks perturbation/knowledge conditions; no attack executed or clinical claim accepted</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Thirteenth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1431 G-Power</td>
+<td>Cross-GPU transfer and aggregated power-model knowledge</td>
+<td>Prediction MAPE/correlation are not power savings; 22% improvement convention is unspecified</td>
+</tr>
+<tr>
+<td>1434 G-Matcher</td>
+<td>GPU multi-stage/multi-level layout pattern matching</td>
+<td>Industrial Calibre and public CPU comparisons differ; perfect matching is limited to evaluated data</td>
+</tr>
+<tr>
+<td>1438 PiHG</td>
+<td>Pivot-centric HGNN feature/computation reuse</td>
+<td>Software and hardware speed/energy ranges remain distinct; platform parity is unknown</td>
+</tr>
+<tr>
+<td>144 Syndrome extraction</td>
+<td>Quasi-abelian-code CNOT scheduling and pipelining</td>
+<td>Claimed depth bound is not wall-clock latency or a measured logical error rate</td>
+</tr>
+<tr>
+<td>1440 TACo</td>
+<td>Hypervolume-guided zero-cost ViT search</td>
+<td>GPU-days to GPU-hours lacks exact budgets; no numeric speedup inferred</td>
+</tr>
+<tr>
+<td>1441 Adaptive KV prefetch</td>
+<td>Token-fluctuation prediction and decoupled transfers</td>
+<td>256 tokens need not be all retained state; decoding speedup is not whole-request latency</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Fourteenth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1444 Janus</td>
+<td>PA/BTI compiler defense with modifier fusion</td>
+<td>Overhead figures do not verify threat coverage or strong security guarantees</td>
+</tr>
+<tr>
+<td>1447 STCG</td>
+<td>Adaptive WMMA/FMA sparse-tensor code generation</td>
+<td>SpMM geometric mean and SpTTM reported gain have distinct comparator/aggregation conditions</td>
+</tr>
+<tr>
+<td>1449 Maple</td>
+<td>Transfer-aware xPU/NDP<span class="ck-gloss"> (near-data processing: logic placed next to memory or storage)</span> mapping search</td>
+<td>Performance and energy maxima need not co-occur; measurement scope is unspecified</td>
+</tr>
+<tr>
+<td>146 FreeBit</td>
+<td>Low-bit LUT<span class="ck-gloss"> (look-up table: a small memory that stores a function's answers)</span>/PIM and decoupled scheduling</td>
+<td>Introductory 6.7× compute reduction is not FreeBit speedup; no numeric result inferred</td>
+</tr>
+<tr>
+<td>1464 Thrend</td>
+<td>Counter sampling and counting-thread co-scheduling</td>
+<td>Zero evaluated false negatives is not universal detection; sampling is 100 Hz</td>
+</tr>
+<tr>
+<td>1466 InferWeave</td>
+<td>Bandwidth-planned unified-memory inference</td>
+<td>Throughput is not request latency; MT-3000 must not be confused with MTIA 300</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Fifteenth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1468 AdaHuff-GNN</td>
+<td>Loss-triggered adaptive entropy coding</td>
+<td>Epoch time is not time-to-convergence; codec and codebook accounting is unspecified</td>
+</tr>
+<tr>
+<td>1473 GRACE</td>
+<td>Graph/ILP-guided PCB rerouting and copper unification</td>
+<td>Geometric continuity is not measured signal integrity; optimality is formulation-dependent</td>
+</tr>
+<tr>
+<td>1474 Compilation Tells Energy</td>
+<td>Compiler-IR multi-task power prediction</td>
+<td>No numeric prediction error or energy savings supplied</td>
+</tr>
+<tr>
+<td>1480 ADAPT</td>
+<td>Token pruning and hierarchical-sparse spiking execution</td>
+<td>Prosperity/GPU comparisons remain distinct; pruning does not remove model training</td>
+</tr>
+<tr>
+<td>149 TRIDENT</td>
+<td>Fused triple sparse multiplication</td>
+<td>Accelerator average and CPU/GPU maxima differ; kernel gains are not application gains</td>
+</tr>
+<tr>
+<td>1494 AvaTEE</td>
+<td>Attested commitments and trusted CPU arbitration</td>
+<td>19.7× slowdown describes the vulnerable baseline, not an AvaTEE gain; evaluation is FPGA-based</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Sixteenth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1495 PMU-Faker</td>
+<td>PMU event timing-risk characterization</td>
+<td>118 events and four demonstrations are not prevalence or success rates; no attack executed</td>
+</tr>
+<tr>
+<td>1497 Hardware interrupts</td>
+<td>Interrupt observability and security characterization</td>
+<td>Six vulnerable interrupts lack platform/permission coverage; demonstration count is not general exploitability</td>
+</tr>
+<tr>
+<td>1499 KCD-CAM</td>
+<td>Charge-domain CAM range search and voxel hashing</td>
+<td>KNN gains are not full perception gains; accuracy and peripheral accounting are unknown</td>
+</tr>
+<tr>
+<td>150 RISCSmith</td>
+<td>Typed instruction generation and online differential fuzzing</td>
+<td>Bug counts do not establish severity or correctness coverage; budgets and confirmations are missing</td>
+</tr>
+<tr>
+<td>1519 AgenticDSE</td>
+<td>Agent-guided multi-phase chiplet<span class="ck-gloss"> (a small die that is combined with others in one package)</span> BO</td>
+<td>Equal exploration counts do not ensure equal compute; token reductions are not financial savings</td>
+</tr>
+<tr>
+<td>1524 GPU DAG scheduling</td>
+<td>Kernel parallelism control and timing analysis</td>
+<td>Worst-case bound and measured-runtime reductions remain separate; safety assumptions need full text</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Seventeenth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1534 DRΛMA</td>
+<td>Hybrid-grid detailed routing and adaptive search</td>
+<td>Nine of ten designs are violation-free, not the entire benchmark</td>
+</tr>
+<tr>
+<td>155 AccelCIM</td>
+<td>SRAM<span class="ck-gloss"> (small, fast memory built on the chip itself)</span> CIM macro/array dataflow exploration</td>
+<td>Cycle-accurate and post-layout analysis are not fabricated-chip measurements; no numeric result supplied</td>
+</tr>
+<tr>
+<td>1552 Beyond Exact</td>
+<td>Divergence-aware GPU block WCET analysis</td>
+<td>Lower timing estimates are not faster execution; exactness depends on constraints</td>
+</tr>
+<tr>
+<td>1560 LOHA</td>
+<td>CPU traversal and speculative in-storage re-ranking</td>
+<td>Numeric results are throughput, not latency; recall and concurrency are unknown</td>
+</tr>
+<tr>
+<td>1562 PG-GNN</td>
+<td>Physics-guided residual/active timing characterization</td>
+<td>Mean errors do not bound worst corners or independently establish signoff readiness</td>
+</tr>
+<tr>
+<td>1569 FILCO</td>
+<td>Reconfigurable accelerator composition and DSE</td>
+<td>Joint throughput/efficiency range cannot be split into two established per-metric ranges</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Eighteenth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1570 NVLLM</td>
+<td>NAND-centric FFN execution and ECC-aware pipelines</td>
+<td>External DRAM<span class="ck-gloss"> (the main memory chips, large but slower to reach)</span> remains; CMOS overhead is not total-system area overhead</td>
+</tr>
+<tr>
+<td>158 FP-DDM</td>
+<td>Overlap-consistent neural domain decomposition</td>
+<td>Ten-billion-cell scale lacks runtime/resources; solver-level accuracy is unquantified</td>
+</tr>
+<tr>
+<td>1582 SliceMoE</td>
+<td>Bit-sliced expert caching and prefill warmup</td>
+<td>Model-specific decode gains omit warmup cost and exact high-bit accuracy differences</td>
+</tr>
+<tr>
+<td>1585 DFA-DRIVE</td>
+<td>Thermal-delay-fault analysis and systolic remapping</td>
+<td>Automotive temperature targets are not certification; cycle reduction is not vehicle safety proof</td>
+</tr>
+<tr>
+<td>1587 CelestialEye</td>
+<td>CPU decoding and FPGA stream-item processing</td>
+<td>Qualitative BitMatcher comparison; no numeric speed/accuracy result</td>
+</tr>
+<tr>
+<td>1596 PIMGRAG</td>
+<td>Near-memory retrieval and PIM/GPU scheduling</td>
+<td>Qualitative efficiency claims; no demonstrated factuality or whole-generation gain</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Nineteenth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>160 ROSA</td>
+<td>Optical shift-and-add and noise-aware hybrid mapping</td>
+<td>EDP reductions have different references and must not be compounded</td>
+</tr>
+<tr>
+<td>1605 MANTIS</td>
+<td>Microscaled SRAM-compatible charge-domain macro</td>
+<td>TOPS/W depends on precision; 0.15 percentage-point loss is versus a quantized baseline</td>
+</tr>
+<tr>
+<td>1608 Remote CZ compiler</td>
+<td>Directional excitation transport with AOD assistance</td>
+<td>Entangling-stage reduction is not total circuit speedup; fidelity and setup cost unknown</td>
+</tr>
+<tr>
+<td>1610 BayesCVNN</td>
+<td>Complex-valued uncertainty search and FPGA generation</td>
+<td>Less than 10% GPU power is not a 10% reduction; model-specific speedups remain separate</td>
+</tr>
+<tr>
+<td>1612 EARL</td>
+<td>Entropy-gated RTL policy updates</td>
+<td>Up-to-14.7% pass-rate gain has unspecified percentage convention and sampling budget</td>
+</tr>
+<tr>
+<td>1613 STRAP-ViT</td>
+<td>Anomalous-token detection and randomized transformations</td>
+<td>Patch coverage is a chosen target, not measured detection; adaptive attack conditions unknown</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Twentieth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1619 HDDB</td>
+<td>HDC-encoded FeNAND SQL operations</td>
+<td>Random TLC-cell corruption is not arbitrary fault tolerance; operation gains are not full-database gains</td>
+</tr>
+<tr>
+<td>1622 N3Litho</td>
+<td>GPU numerical/neural 3D field reconstruction</td>
+<td>Fidelity and speedup are qualitative; downstream full-flow validation not demonstrated</td>
+</tr>
+<tr>
+<td>1628 Attackonctf</td>
+<td>Semantics-preserving benchmark obfuscation</td>
+<td>Reduced detection does not alone prove benchmark validity; percentage conventions unspecified</td>
+</tr>
+<tr>
+<td>1629 AQR-HNSW</td>
+<td>Density-aware quantization and staged re-ranking</td>
+<td>SIMD rate, QPS and build time differ; storage reductions must not be compounded</td>
+</tr>
+<tr>
+<td>163 PFATS</td>
+<td>Per-flow asynchronous TSN queuing</td>
+<td>Jitter bound depends on traffic/system assumptions; interconnect subtheme fit remains provisional</td>
+</tr>
+<tr>
+<td>1632 ECPrefix</td>
+<td>Erasure-coded prefix-KV distribution</td>
+<td>TTFT is not decoding or total response time; reconstruction/network costs unknown</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Twenty-first batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1638 Boundary recovery</td>
+<td>SAT-sweeping hierarchical reconstruction</td>
+<td>Algorithm attribution is title-level; no quantitative recovery/runtime evidence</td>
+</tr>
+<tr>
+<td>1640 UniSpike</td>
+<td>Destination-aggregated spike packets</td>
+<td>Initial redundant traffic share differs from achieved gains; timing/accuracy costs unknown</td>
+</tr>
+<tr>
+<td>1646 Learned-prior yield analysis</td>
+<td>In-context cross-corner regression</td>
+<td>Best mean error is not rare-tail yield validation; zero tuning omits pretraining costs</td>
+</tr>
+<tr>
+<td>1664 p-MEM</td>
+<td>Distribution-parameter storage and sampling</td>
+<td>Layout-validated simulation, not silicon; CPU/GPU sampling figures remain distinct</td>
+</tr>
+<tr>
+<td>1665 CARAMEL</td>
+<td>Nonblocking protected audit-log transmission</td>
+<td>No numeric utilization/delivery bounds; buffering and threat assumptions unresolved</td>
+</tr>
+<tr>
+<td>1691 Visual wakeup</td>
+<td>Compact quantized CNN and accelerator</td>
+<td>Extraction repaired from saved HTML; 64 nJ/frame at 30 FPS gives 1.92 µW, whereas the source reports 11 µW; accounting boundary unresolved</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Twenty-second batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1692 CORE</td>
+<td>Power-of-two BCQ scales and FP-INT GEMM<span class="ck-gloss"> (general matrix multiplication: multiplying two grids of numbers)</span></td>
+<td>Perplexity decrease is not percent; area/energy gains are not end-to-end LLM gains</td>
+</tr>
+<tr>
+<td>1709 QAOA break-even compilation</td>
+<td>Surface-code lattice surgery and proxy simulation</td>
+<td>Two resource points have distinct error rates; algorithmic break-even is not classical quantum advantage</td>
+</tr>
+<tr>
+<td>1712 RAM-CGRA</td>
+<td>Reachability-table-guided mapping</td>
+<td>Qualitative success/runtime evidence; preprocessing costs unknown</td>
+</tr>
+<tr>
+<td>1715 Semi-virtual addressing</td>
+<td>Deterministic LATM translation</td>
+<td>Effective address space is not physical RAM; protection guarantees remain conditional</td>
+</tr>
+<tr>
+<td>1718 RISC-Q</td>
+<td>Parameterized quantum-controller generator</td>
+<td>Introductory timing requirements are not measured results; release availability unverified</td>
+</tr>
+<tr>
+<td>1732 Masked reduction</td>
+<td>First-order masked ML-DSA arithmetic</td>
+<td>12.1× reduction versus 1.32× signing gain; TVLA non-detection is not leakage-proof security</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Twenty-third batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1741 EPIC</td>
+<td>Edge latent encoding and physics-coupled decoding</td>
+<td>Fidelity improves on eight of ten datasets; energy claim is communication-only</td>
+</tr>
+<tr>
+<td>1742 StepPRM-RTL</td>
+<td>Stepwise reward and trajectory-guided fine-tuning</td>
+<td>Combined correctness/fidelity threshold lacks per-metric breakdown and budgets</td>
+</tr>
+<tr>
+<td>1764 CipherShield</td>
+<td>Ciphertext-pattern decorrelation</td>
+<td>Lower classification concerns leakage, not legitimate utility; encryption comparator scope unresolved</td>
+</tr>
+<tr>
+<td>1765 L2L</td>
+<td>Logic/transistor/layout library co-optimization</td>
+<td>Separate PPA maxima and averages; maxima need not co-occur</td>
+</tr>
+<tr>
+<td>177 ARES</td>
+<td>Specification-derived IoT behavior oracles</td>
+<td>Bug/CVE counts are author-reported; no independent disclosure verification</td>
+</tr>
+<tr>
+<td>1784 Self-evolved ABC</td>
+<td>Correctness/QoR-guided source evolution</td>
+<td>No quantitative gain or validation scope; repository-wide autonomy unverified</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Twenty-fourth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>179 LLMVA</td>
+<td>Iterative Verilog-A MTJ modeling and DTCO</td>
+<td>Tape-out is not measured macro performance; Front-test/Post-test denominator unspecified</td>
+</tr>
+<tr>
+<td>1793 Stone-Skimming</td>
+<td>Correlated PTW side-channel<span class="ck-gloss"> (a leak of secrets through power use, timing or other physical signs)</span> characterization</td>
+<td>No numeric leakage results or affected-platform scope; no attacks executed</td>
+</tr>
+<tr>
+<td>1804 PeRIFi</td>
+<td>Geometry-aware RF parameterization and search</td>
+<td>DC connectivity does not establish all physical feasibility; training budgets differ</td>
+</tr>
+<tr>
+<td>1813 RL4HDL</td>
+<td>Diversity-guided synthesis compiler testing</td>
+<td>Defect confirmations are author-reported; no comparable testing budget</td>
+</tr>
+<tr>
+<td>1822 LHPA</td>
+<td>Heterogeneous FPGA LPN pipeline</td>
+<td>52.80× lacks parameter/resource parity and protocol scope</td>
+</tr>
+<tr>
+<td>1837 F-FPMAC</td>
+<td>Carry-save accumulation and deferred normalization</td>
+<td>Fewer overflows is not zero overflow; lower numerical error is not IEEE equivalence</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Twenty-fifth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1839 Moderate-sparsity GPU inference</td>
+<td>Three-layer sparse storage and mixed GPU execution</td>
+<td>SpInfer kernel and FlashLLM end-to-end gains are not numeric dense-baseline gains</td>
+</tr>
+<tr>
+<td>1841 SchemaCoder</td>
+<td>Residual Q-Tree parser synthesis</td>
+<td>Nine of fourteen applications outperform; pass@1 and score conventions unspecified</td>
+</tr>
+<tr>
+<td>1846 COOL</td>
+<td>Cooling-aware 3D point thermal surrogate<span class="ck-gloss"> (a fast model that stands in for a slow simulation)</span></td>
+<td>NMAE is not hotspot-error bound; no measured package validation</td>
+</tr>
+<tr>
+<td>1853 SATM</td>
+<td>Common-sign column training/mapping</td>
+<td>Area/energy gains omit retraining, accuracy and peripheral scope</td>
+</tr>
+<tr>
+<td>1858 ReflectBench</td>
+<td>Consensus/reflection testbench generation</td>
+<td>Internal consensus is not independent validation; two benchmark comparisons remain separate</td>
+</tr>
+<tr>
+<td>1859 iPCL-M</td>
+<td>Generate/evaluate/optimize routing</td>
+<td>336× evaluator gain is not routing-flow speedup; zero test errors do not establish signoff</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Twenty-sixth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1862 3D eFlash TSS</td>
+<td>Thermal model, programming and calibration</td>
+<td>Programming/task temperature ranges differ; prototype is not independent qualification</td>
+</tr>
+<tr>
+<td>1872 SSD<span class="ck-gloss"> (solid-state drive: storage built from flash memory chips)</span> Reforge</td>
+<td>Aging-aware intra-device parity</td>
+<td>FEMU evidence; “up to 40% on average” aggregation unresolved</td>
+</tr>
+<tr>
+<td>1878 BEV hardware-aware NAS</td>
+<td>Model search and camera/LiDAR fusion</td>
+<td>2.3 percentage-point mAP gain; FPS does not establish vehicle safety</td>
+</tr>
+<tr>
+<td>1885 PEACE</td>
+<td>PE-granular compression and metadata execution</td>
+<td>88 GOPS/W denotes efficiency, not absolute throughput; baselines differ</td>
+</tr>
+<tr>
+<td>1899 ACE-NAS</td>
+<td>Joint topology/encoding proxy search</td>
+<td>Training-free proxy is not zero compute; final model training remains separate</td>
+</tr>
+<tr>
+<td>1900 KERV</td>
+<td>Kinematic Kalman correction of speculation</td>
+<td>Acceleration convention and success-rate tolerance unknown; no control-safety guarantee</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Twenty-seventh batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1907 Thermal diffusion</td>
+<td>Multimodal physics-constrained reconstruction</td>
+<td>Over-94% is consistent with endpoints; subsecond inference is not demonstrated control suitability</td>
+</tr>
+<tr>
+<td>1909 PIMony</td>
+<td>Preemptible PIM and dual-path subarray access</td>
+<td>Qualitative concurrency result; DRAM correctness/timing conditions absent</td>
+</tr>
+<tr>
+<td>1920 Vehicle traceback</td>
+<td>IDS-alert temporal graph with plausibility filters</td>
+<td>Edge F1 is not chain accuracy; certification statements are unverified source claims</td>
+</tr>
+<tr>
+<td>1922 Pegasus</td>
+<td>Personalized edge-MoE placement and gating</td>
+<td>Latency lacks quality parity and tuning costs; throughput gain unquantified</td>
+</tr>
+<tr>
+<td>1936 RTFL</td>
+<td>Battery-aware client/quantization scheduling</td>
+<td>No numeric convergence, energy or deadline result</td>
+</tr>
+<tr>
+<td>1938 Phantom Walk</td>
+<td>Proactive translation dissemination</td>
+<td>Overall performance metric unspecified; migration is not eliminated</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Twenty-eighth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>194 TRACE</td>
+<td>Hierarchical graph function-shift learning</td>
+<td>Learned circuit behavior is not proved logical equivalence; no numeric results supplied</td>
+</tr>
+<tr>
+<td>1942 PD-Swap</td>
+<td>Phase-swapped FPGA attention</td>
+<td>Decode throughput and relative speedup have missing model/context boundaries; overlap is not zero cost</td>
+</tr>
+<tr>
+<td>1945 SafeGen</td>
+<td>Knowledge-graph assertions and fault grading</td>
+<td>Formal checking depends on generated specifications; no complete safety guarantee</td>
+</tr>
+<tr>
+<td>1949 Athena</td>
+<td>Static timing/probability leakage analysis</td>
+<td>Analysis speedup does not reduce leakage; no numeric silicon accuracy supplied</td>
+</tr>
+<tr>
+<td>1960 HyperLiDAR</td>
+<td>Feature/HDC streaming adaptation</td>
+<td>Retraining gain is not inference speedup; quality/forgetting unknown</td>
+</tr>
+<tr>
+<td>1963 OHQS</td>
+<td>Time-dependent quantum EMT solver</td>
+<td>Error reduction is not quantum speedup; observed decay does not prove asymptotic complexity</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Twenty-ninth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1966 HGP</td>
+<td>Hamiltonian-block Fourier initialization</td>
+<td>Subspace global optimization is not global VQA optimality; initial error is not runtime</td>
+</tr>
+<tr>
+<td>1971 SSL test-point insertion</td>
+<td>Learned functional embeddings and saliency</td>
+<td>No pattern/coverage numbers; ATPG-free learning does not remove test validation</td>
+</tr>
+<tr>
+<td>1976 CacheParallel</td>
+<td>Fusion-stream caching and inter-step parallelism</td>
+<td>Unspecified peak performance percentage cannot yield a precise speedup</td>
+</tr>
+<tr>
+<td>1991 PCBgen3D</td>
+<td>Datasheet-driven task-graph modeling</td>
+<td>Component geometry is not electrical design; no numeric accuracy result</td>
+</tr>
+<tr>
+<td>1999 HAP</td>
+<td>Dynamic zero-point and reordered bit-serial execution</td>
+<td>Mixed/grouped precision is not uniform bit width; quality parity unknown</td>
+</tr>
+<tr>
+<td>200 TernaInfer</td>
+<td>Packed ternary GPU inference</td>
+<td>Lossless ternary encoding is not full-precision model equivalence; storage scope limited</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Thirtieth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2006 Cell-independent placement</td>
+<td>Transistor-level placement and MOL routing</td>
+<td>Qualitative area/wirelength gains; closure and scalability unknown</td>
+</tr>
+<tr>
+<td>2007 TransSyn</td>
+<td>Cut synthesis and SAT<span class="ck-gloss"> (satisfiability: the puzzle of finding true/false values that meet every rule)</span> refinement</td>
+<td>Local optimum is not global; area gain includes placement</td>
+</tr>
+<tr>
+<td>2011 Dart</td>
+<td>Cross-stimulus DAG sharing</td>
+<td>Separate Verilator/RTLflow maxima; correctness and preprocessing scope unresolved</td>
+</tr>
+<tr>
+<td>2014 OpenACMv2</td>
+<td>Accuracy-budgeted approximate DCiM search</td>
+<td>No numerical PPA/accuracy result; workflow compatibility is not reproduction</td>
+</tr>
+<tr>
+<td>2024 Rectilinear floorplanning</td>
+<td>Differentiable shaping and flow legalization</td>
+<td>Mean/max HPWL differ; proxy gain is not routed timing benefit</td>
+</tr>
+<tr>
+<td>2027 Relay-GS</td>
+<td>Temporal sorting reuse and rasterization</td>
+<td>Quality tolerance and correction cost unknown; scene-dependent gains</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Thirty-first batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2030 Multi-task sparsity</td>
+<td>Differential block loading across tasks</td>
+<td>Task-switch gain is not inference throughput; accuracy budgets missing</td>
+</tr>
+<tr>
+<td>2036 PipeGS</td>
+<td>Hierarchical reuse and partitioned rendering</td>
+<td>Hidden latency is not eliminated work; efficiency comparisons lack quality parity</td>
+</tr>
+<tr>
+<td>2037 LRTA</td>
+<td>GPU track assignment with layer reassignment</td>
+<td>Routability estimation is not detailed-routing closure; no numeric result</td>
+</tr>
+<tr>
+<td>2048 GNN FPGA floorplanning</td>
+<td>Slot-level quality prediction and HLS<span class="ck-gloss"> (high-level synthesis: turning ordinary program code into hardware)</span> DSE</td>
+<td>0.58 ms is prediction only; benchmark execution-time boundary unresolved</td>
+</tr>
+<tr>
+<td>2056 GPU-FUZZ</td>
+<td>Constraint-guided operator boundary testing</td>
+<td>Thirteen bugs are author-reported; no confirmed exploitability or equal-budget comparison</td>
+</tr>
+<tr>
+<td>2057 AccShield</td>
+<td>Operator-sensitive faulty-array scheduling</td>
+<td>Qualitative reliability/performance evidence; criticality and fault coverage unknown</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Thirty-second batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2058 SharedKD</td>
+<td>Shared-network teacher/student pruning</td>
+<td>NDS convention unknown; pruning fraction is not hardware speedup</td>
+</tr>
+<tr>
+<td>2071 SpRDA</td>
+<td>Difference-aware caching and sparse/NMO execution</td>
+<td>Sparsity definition and robot success tolerance missing</td>
+</tr>
+<tr>
+<td>2074 Z-ParaSwap</td>
+<td>Correlation-aware ZNS page striping</td>
+<td>Swap latency is not full GNN runtime; tail percentile unspecified</td>
+</tr>
+<tr>
+<td>2079 Heterogeneous CVM migration</td>
+<td>Trusted firmware-compatibility agent</td>
+<td>Qualitative security/overhead; trust boundary and versions unresolved</td>
+</tr>
+<tr>
+<td>208 S2CIM</td>
+<td>Affine-split FeFET storage/computation</td>
+<td>50% attack success does not prove chance or zero leakage; universal threat claim unsupported</td>
+</tr>
+<tr>
+<td>2083 CHiRM-DSE</td>
+<td>Rule-mined CodeLLM pragma exploration</td>
+<td>Same time budget but no numeric QoR or surrogate error supplied</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Thirty-third batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2085 Prelude</td>
+<td>Snapshot/priming state reconstruction</td>
+<td>Processor/baseline-specific debugging gains; replay correctness assumptions unresolved</td>
+</tr>
+<tr>
+<td>209 Generative ILT</td>
+<td>Policy/imitation GAN refinement</td>
+<td>No quantitative mask/runtime result or global optimum proved</td>
+</tr>
+<tr>
+<td>2094 DAPA</td>
+<td>Distribution-weighted piecewise activation</td>
+<td>16× GELU/DSP figures are components, not Transformer gains</td>
+</tr>
+<tr>
+<td>2098 PiMM-NoC</td>
+<td>Heterogeneous tiles and RL/MCTS mapping</td>
+<td>Simulated mapping/accelerator comparisons are separate</td>
+</tr>
+<tr>
+<td>210 CryoZip</td>
+<td>Windowed syndrome compression</td>
+<td>Predecoded bandwidth<span class="ck-gloss"> (how many bytes a link can move per second)</span> and standalone compression differ; energy boundaries distinct</td>
+</tr>
+<tr>
+<td>2105 Acc-SpMV / OmniSpMV</td>
+<td>Reordering, tiling and CUDA balancing</td>
+<td>Title/library discrepancy retained; twelve device/baseline/aggregation results kept separate</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Thirty-fourth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2107 ODBP</td>
+<td>Dependency-preserving biochip protocol obfuscation</td>
+<td>Qualitative cost/resistance; no physical assay or fabricated validation</td>
+</tr>
+<tr>
+<td>2123 DyPamear</td>
+<td>Load-aware UPMEM dynamic graph mining</td>
+<td>Real-hardware results reported; full scale-test modality and baseline resources unknown</td>
+</tr>
+<tr>
+<td>2125 Overmind</td>
+<td>Padé nonlinear functions and memory bypass</td>
+<td>Throughput/efficiency need common operating point before deriving power</td>
+</tr>
+<tr>
+<td>2128 CIM-MP</td>
+<td>Pulse mapping and feature/gradient noise suppression</td>
+<td>Accuracy convention and convergence assumptions unspecified</td>
+</tr>
+<tr>
+<td>213 Per-core EM</td>
+<td>Multicore physical leakage monitoring</td>
+<td>No numeric attribution/secret-extraction rate or remote-compromise claim</td>
+</tr>
+<tr>
+<td>2131 EastPCG</td>
+<td>Spectral sparsification and neural tuning</td>
+<td>Qualitative solver advantage; tolerances, setup cost and robustness unknown</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Thirty-fifth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2132 HyperWafer</td>
+<td>Hypergraph mapping and congestion-sensitive routing</td>
+<td>Four average ratios have different platform baselines; resource parity unknown</td>
+</tr>
+<tr>
+<td>2133 True-3D GP</td>
+<td>Joint mixed-size placement with cross-die STA</td>
+<td>At-least average slack<span class="ck-gloss"> (time to spare before a signal would arrive too late)</span> improvements are not signoff closure</td>
+</tr>
+<tr>
+<td>2139 Flip-FET</td>
+<td>ILP pin assignment and dual-side routing</td>
+<td>Congestion and DRV reductions are not DRC-clean signoff</td>
+</tr>
+<tr>
+<td>214 Miter-aware LUT</td>
+<td>Correspondence-preserving XOR/SAT modeling</td>
+<td>The quantity reduced by 92.1% is unnamed in the description</td>
+</tr>
+<tr>
+<td>2145 drcAgent</td>
+<td>Knowledge-graph RAG<span class="ck-gloss"> (retrieval-augmented generation: a language model that first looks up documents)</span> and adversarial correction learning</td>
+<td>Qualitative industrial examples; evaluated node and success rate unknown</td>
+</tr>
+<tr>
+<td>2157 RFIPSA</td>
+<td>Reconfigurable FIP and zero-skipping encoding</td>
+<td>Sparse-over-GEMM ratios; area baseline and silicon modality unspecified</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Thirty-sixth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2159 PMTPA</td>
+<td>Elastic replica Ising pipeline</td>
+<td>Undefined accuracy reference and unmatched CPU stopping/quality conditions</td>
+</tr>
+<tr>
+<td>2169 ODB-dLLM</td>
+<td>Adaptive length and jump-share decoding</td>
+<td>Two baseline-specific ranges; mitigating degradation is not quality parity</td>
+</tr>
+<tr>
+<td>2177 GTX</td>
+<td>Graph-transformer parasitic prediction</td>
+<td>Inference and simulation speedups are separate stages, not multiplicative</td>
+</tr>
+<tr>
+<td>2179 DeTrojan</td>
+<td>Functionality features and community refinement</td>
+<td>Relative F1 distinguished from ambiguous accuracy percentages and module transfers</td>
+</tr>
+<tr>
+<td>2184 Adana</td>
+<td>Adaptive asymmetric quantization co-design</td>
+<td>Power is not energy; numeric precision and accuracy conditions missing</td>
+</tr>
+<tr>
+<td>2199 ExpertFlow</td>
+<td>Predictive expert cache and token scheduling</td>
+<td>GPU memory is not total system memory; throughput is not latency</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Thirty-seventh batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2207 PRISM</td>
+<td>Priority-aware group-scale encoding</td>
+<td>Group scale is not per-value precision; accuracy scores unspecified</td>
+</tr>
+<tr>
+<td>2216 Safe-IoT</td>
+<td>Memory-efficient NTT and LUT multiplication</td>
+<td>ATP, throughput and on-chip RAM factors have separate meanings/baselines</td>
+</tr>
+<tr>
+<td>223 iHyperG</td>
+<td>Delta hypergraphs and selective refinement</td>
+<td>Update and partitioning stage gains cannot be multiplied</td>
+</tr>
+<tr>
+<td>2230 WSC-Cost</td>
+<td>Stitching/interposer<span class="ck-gloss"> (a thin wiring layer that joins dies side by side)</span> cost modeling</td>
+<td>No numeric validation error, costs or production assumptions</td>
+</tr>
+<tr>
+<td>2235 CoX-MoE</td>
+<td>Coalesced AMX CPU/GPU expert execution</td>
+<td>Separate throughput maxima; hardware and quality parity unknown</td>
+</tr>
+<tr>
+<td>2243 MIRAGE</td>
+<td>Hierarchical sparse multivector retrieval</td>
+<td>Computation reduction is not measured runtime speedup</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Thirty-eighth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2245 TRAM</td>
+<td>Joint approximate multiplier/model training</td>
+<td>Power boundaries and accuracy loss need full text</td>
+</tr>
+<tr>
+<td>2254 Voltage-waveform disassembly</td>
+<td>Sequence-to-sequence physical leakage analysis</td>
+<td>Sequence accuracy is not instruction accuracy or complete recovery</td>
+</tr>
+<tr>
+<td>2256 ALOHA</td>
+<td>Hammersley stochastic arithmetic</td>
+<td>Qualitative comparisons only; CBSC and FSM baselines kept distinct</td>
+</tr>
+<tr>
+<td>2265 SparseE</td>
+<td>Homomorphic permutation and ciphertext expansion</td>
+<td>Security/parameter parity and energy boundaries unknown</td>
+</tr>
+<tr>
+<td>2268 TierANNS / COGA</td>
+<td>Queue-hinted CXL<span class="ck-gloss"> (Compute Express Link: a standard link that lets chips share memory)</span> tiering</td>
+<td>Title/description naming discrepancy; no numerical evaluation</td>
+</tr>
+<tr>
+<td>2271 PeFoo-L</td>
+<td>Layer-local forward-only preconditioning</td>
+<td>No numeric convergence, quality or device-memory result</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Thirty-ninth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2282 BS-KMQ</td>
+<td>Boundary-suppressed nonlinear ADC<span class="ck-gloss"> (analog-to-digital converter: turns a voltage into a number)</span> quantization</td>
+<td>PTQ, fine-tuning and simulation results have different conditions</td>
+</tr>
+<tr>
+<td>2290 NoC<span class="ck-gloss"> (network on chip: the wires and switches that carry messages between blocks)</span> DTCO</td>
+<td>Monolithic/backside interconnect modeling</td>
+<td>Raw source ends mid-sentence; preceding circuit/NoC results kept distinct</td>
+</tr>
+<tr>
+<td>2293 PhotoMT</td>
+<td>Photonic/digital Merkle execution</td>
+<td>CPU and hardware baselines differ; exact arithmetic/energy boundaries unknown</td>
+</tr>
+<tr>
+<td>2294 PIMA-SecDB</td>
+<td>PIM FHE<span class="ck-gloss"> (fully homomorphic encryption: computing on data while it stays encrypted)</span> query/parameter co-design</td>
+<td>Bootstrapping removal needs noise/security and query-scope checks</td>
+</tr>
+<tr>
+<td>2297 IR-aware placement</td>
+<td>GPU MNA and PDN<span class="ck-gloss"> (power delivery network: the wires that bring supply voltage to every part)</span>/density optimization</td>
+<td>Qualitative overhead/violation claims, not signoff proof</td>
+</tr>
+<tr>
+<td>2298 VeRA+</td>
+<td>Scheduled vector drift compensation</td>
+<td>Ten-year simulation differs from one-week measured device statistics</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Fortieth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2300 HeRo</td>
+<td>Dependency/shape-aware mobile RAG scheduling</td>
+<td>Maximum speedup; hardware, quality and energy conditions missing</td>
+</tr>
+<tr>
+<td>2306 DefVul-Risk</td>
+<td>Synthesis-defect knowledge and LLM risk triage</td>
+<td>CVE report counts are author claims without identifiers</td>
+</tr>
+<tr>
+<td>2307 STAC</td>
+<td>Phase-aware activation protection</td>
+<td>Coverage and overhead remain qualitative</td>
+</tr>
+<tr>
+<td>2313 Weaver</td>
+<td>Score-stratified approximate expert scheduling</td>
+<td>Prior-layer input substitution needs paired quality/error checks</td>
+</tr>
+<tr>
+<td>2317 UltraSketchLLM</td>
+<td>Sub-bit sketches and hardware-friendly operators</td>
+<td>Speedup is versus naive sketch, not dense inference</td>
+</tr>
+<tr>
+<td>2319 ChipModeler</td>
+<td>Hierarchical reference-model generation</td>
+<td>Undefined performance, capacity and cycle-time claims kept distinct</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Forty-first batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2329 ShortCircuit</td>
+<td>AlphaZero-guided AIG generation</td>
+<td>Size baseline ABC differs from unnamed rollout-speed comparator</td>
+</tr>
+<tr>
+<td>2330 HP-CIM</td>
+<td>ReRAM hash/CAM sparse attention</td>
+<td>Baseline/quality/device conditions missing across reported ranges</td>
+</tr>
+<tr>
+<td>2333 PBA-rGAT-Edge</td>
+<td>Residual graph attention timing prediction</td>
+<td>R-squared is not percentage accuracy or signoff evidence</td>
+</tr>
+<tr>
+<td>2336 EKAN compact modeling</td>
+<td>Physics-prior neural-to-symbolic distillation</td>
+<td>Qualitative accuracy and SPICE<span class="ck-gloss"> (a circuit simulator that computes voltages and currents in detail)</span> readiness; solver tests absent</td>
+</tr>
+<tr>
+<td>2345 ScoutAttention</td>
+<td>Layer-ahead sparse CPU/GPU attention</td>
+<td>Within-2.4% convention ambiguous; offload and quality checks needed</td>
+</tr>
+<tr>
+<td>2346 WF-PINN</td>
+<td>Weak-form self-supervised device surrogate</td>
+<td>Unspecified error units; inference speed excludes training in its wording</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Forty-second batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2347 METRIC / MECA-CIM</td>
+<td>Layer-adaptive analog MDS correction</td>
+<td>Naming discrepancy and qualitative AEDP/correction claims</td>
+</tr>
+<tr>
+<td>2348 vTen</td>
+<td>Tensor DSL and kernel-batched verification</td>
+<td>Latency ratio wording and complexity definition need review</td>
+</tr>
+<tr>
+<td>235 Sandwich</td>
+<td>Phase hot-switching and sub-NUMA allocation</td>
+<td>Mean serving speed, maximum latency and tuning cost are separate</td>
+</tr>
+<tr>
+<td>2358 LightningFNO</td>
+<td>Dual-FNO photonic MVM design/modeling</td>
+<td>4x4 design speedup differs from fabricated 3x3 RMSE</td>
+</tr>
+<tr>
+<td>2360 Pareto<span class="ck-gloss"> (Pareto front: the designs that no other design beats on every cost at once)</span> DAG scheduling</td>
+<td>Mapping-then-offset search</td>
+<td>Evaluated constraints and tail latency do not prove universal safety</td>
+</tr>
+<tr>
+<td>2361 SVACoder</td>
+<td>RTL-grounded bidirectional assertion data</td>
+<td>Benchmark Func.@1 does not establish general model superiority</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Forty-third batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2364 ADA / ADA-Plus</td>
+<td>Adaptive MAC<span class="ck-gloss"> (multiply-accumulate: multiply two numbers and add the result to a sum)</span> critical path</td>
+<td>Array power and adjustment-circuit area use different denominators</td>
+</tr>
+<tr>
+<td>2369 ReConnaissance</td>
+<td>Multi-source reveal/conceal tracking</td>
+<td>Repair reduces overhead savings; percentages are not raw overhead</td>
+</tr>
+<tr>
+<td>2372 TsetlinWiSARD</td>
+<td>FPGA automata-based weightless learning</td>
+<td>Training/latency/resource baselines and convergence criteria absent</td>
+</tr>
+<tr>
+<td>2374 MXP</td>
+<td>Posit-inspired tapered microscaling</td>
+<td>Quality/area/power claims are qualitative</td>
+</tr>
+<tr>
+<td>2378 UBFP-IMC</td>
+<td>Wide bit-serial floating-point accumulation</td>
+<td>Undefined EEF and unmapped factors; accumulation is only one stage</td>
+</tr>
+<tr>
+<td>2385 UNCHARTED</td>
+<td>Component-level GNN inverse design</td>
+<td>Similarity threshold applies to a stated subset, not every circuit</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Forty-fourth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>239 EdgeSC</td>
+<td>Stochastic FSM edge operators</td>
+<td>Fabrication reported; each ratio's measurement conditions absent</td>
+</tr>
+<tr>
+<td>2394 B-Flex</td>
+<td>Equivalence-pruned FF search</td>
+<td>Millions of mechanisms differ from twenty sampled topology syntheses</td>
+</tr>
+<tr>
+<td>2395 Hestia</td>
+<td>Attention-based SMT interference scheduling</td>
+<td>Simulation/production result attribution and one metric undefined</td>
+</tr>
+<tr>
+<td>240 LTMiner</td>
+<td>Chunk-aligned temporal motif traversal</td>
+<td>Four ranges kept paired with software/hardware and speed/energy</td>
+</tr>
+<tr>
+<td>241 PCBgen</td>
+<td>Knowledge-filtered schematic search with SPICE</td>
+<td>LLM and human comparison budgets differ; ROI definition absent</td>
+</tr>
+<tr>
+<td>2410 CAPA</td>
+<td>Convertible mixed-precision GEMM</td>
+<td>Efficiency factors are not raw area/power reductions</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Forty-fifth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2416 Multi-row CFET</td>
+<td>MCF pin access and hierarchical routing</td>
+<td>Repeated/missing source enumeration; qualitative optimum/closure claims</td>
+</tr>
+<tr>
+<td>2417 HBSpec</td>
+<td>Bonded logic and tree-speculation scheduling</td>
+<td>Three baseline ratios with unnamed performance metric</td>
+</tr>
+<tr>
+<td>2424 XRel-Graph</td>
+<td>Cross-layer learned protection selection</td>
+<td>No quantitative reliability/deadline evaluation</td>
+</tr>
+<tr>
+<td>2425 COM-BNN / RES-BNN</td>
+<td>Reconfigurable serial MRAM<span class="ck-gloss"> (magnetic memory that keeps data without power)</span> computation</td>
+<td>Naming mismatch and undefined 0.03%-power reference</td>
+</tr>
+<tr>
+<td>2432 Hybrid PIM</td>
+<td>SOT-MRAM/DRAM resource-dataflow exploration</td>
+<td>Power consumption and efficiency comparisons differ</td>
+</tr>
+<tr>
+<td>2443 Stitch</td>
+<td>Assertion-guided LLM patching</td>
+<td>Initial/improved/model rates separate; validation coverage unknown</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Forty-sixth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2468 PillarSparse</td>
+<td>Coalesced pillar metadata and sparse kernels</td>
+<td>Qualitative performance; packing is not total metadata size</td>
+</tr>
+<tr>
+<td>2476 FlowPlace</td>
+<td>Hard-constraint flow sampling</td>
+<td>Sampling gain is not total flow speedup; no-overlap is not signoff</td>
+</tr>
+<tr>
+<td>2481 SCOUT</td>
+<td>Thermal-aware SRAM/frequency allocation</td>
+<td>Task-set schedulability is not latency or throughput gain</td>
+</tr>
+<tr>
+<td>2489 Nash</td>
+<td>Neighbor-SM provenance reuse</td>
+<td>Observed redundancy differs from simulated traffic savings</td>
+</tr>
+<tr>
+<td>2495 ORBIS</td>
+<td>Output-guided token matching hardware</td>
+<td>AsymRnR token ratio and A100 speed/energy have different baselines</td>
+</tr>
+<tr>
+<td>2504 EASY-ZKP</td>
+<td>Co-deployed FPGA MSM/NTT and resource search</td>
+<td>CPU speed and GPU efficiency maxima are separate comparisons</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Forty-seventh batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2512 Multi-literal IC3</td>
+<td>Counterexample-guided batched literal dropping</td>
+<td>Unique/additional solved cases are different; rIC3 speed convention absent</td>
+</tr>
+<tr>
+<td>2525 Clip-wise ILT</td>
+<td>Graph-conditioned policy gradient weighting</td>
+<td>Qualitative mask-optimization results only</td>
+</tr>
+<tr>
+<td>2531 PRISM forecasting</td>
+<td>Primitive/spectral workload prediction</td>
+<td>Distinct from quantization PRISM; no realized scheduling gains</td>
+</tr>
+<tr>
+<td>2533 LiFU</td>
+<td>Feedback-based heterogeneous fuzzer coordination</td>
+<td>Six coverage metrics are not bug-find rates</td>
+</tr>
+<tr>
+<td>2536 NetDeTox</td>
+<td>RL/LLM netlist<span class="ck-gloss"> (the list of a circuit's parts and the wires joining them)</span> robustness evaluation</td>
+<td>Area overhead reductions are not evasion success rates</td>
+</tr>
+<tr>
+<td>2537 Crosstalk prompts</td>
+<td>Node/subgraph timing adaptation</td>
+<td>Qualitative accuracy; signoff and transfer evidence absent</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Forty-eighth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2540 Atom detection</td>
+<td>Parallel FPGA fluorescence analysis</td>
+<td>Image-analysis time is not total quantum-control latency</td>
+</tr>
+<tr>
+<td>2545 Two-tier HDL</td>
+<td>Generation plus bottom-up evaluation</td>
+<td>Comparisons mentioned without results; no superiority inferred</td>
+</tr>
+<tr>
+<td>2550 MemFlow</td>
+<td>Full-path memory-contention simulation</td>
+<td>Model detail does not establish calibrated fidelity</td>
+</tr>
+<tr>
+<td>256 PREBA</td>
+<td>FPGA preprocessing and MIG batching</td>
+<td>Throughput, energy and cost ratios need matching budgets/boundaries</td>
+</tr>
+<tr>
+<td>2560 Expert placement</td>
+<td>Trajectory-derived reward learning</td>
+<td>Qualitative single-design learning/generalization only</td>
+</tr>
+<tr>
+<td>2566 PBA reuse</td>
+<td>Slew-sensitive segment caching</td>
+<td>CPU average and GPU range separate; safety proof domain absent</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Forty-ninth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>257 SpecMoE</td>
+<td>Self-assisted speculative inference</td>
+<td>Baseline absent; no-training does not prove exact decoding</td>
+</tr>
+<tr>
+<td>259 HierPAS</td>
+<td>Entropy-guided sparse mixed-precision attention</td>
+<td>Energy efficiency is not speed; quality/operating points unknown</td>
+</tr>
+<tr>
+<td>2596 Movable logical qubits</td>
+<td>Teleportation-aware lattice compilation</td>
+<td>Qualitative depth gain; promised artifact not verified</td>
+</tr>
+<tr>
+<td>2620 DeInfer</td>
+<td>Parallel decomposed-model system</td>
+<td>Individual optimizations unspecified; detailed mechanism insufficient</td>
+</tr>
+<tr>
+<td>2621 Code switching</td>
+<td>Min-cut compilation</td>
+<td>Minimality domain and weighted physical costs unknown</td>
+</tr>
+<tr>
+<td>2631 ARC-SRAM</td>
+<td>Local addressing and charge reuse</td>
+<td>Cell-array gains from research PDK<span class="ck-gloss"> (process design kit: the factory's rules and models for its process)</span>, not fabricated-node evidence</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Fiftieth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2637 RangeLFS</td>
+<td>Range tree and partial-page writeback</td>
+<td>Device/API alignment claim needs verification</td>
+</tr>
+<tr>
+<td>2642 LLM4SDC</td>
+<td>Specification/path/constraint agents</td>
+<td>One average quality figure, not three separately measured improvements</td>
+</tr>
+<tr>
+<td>2646 TOPCELL</td>
+<td>GRPO topology generation</td>
+<td>7 nm speedup differs from qualitative 2 nm evaluation</td>
+</tr>
+<tr>
+<td>2648 PD-Net</td>
+<td>Device-invariant leakage features</td>
+<td>Success/divergence counts do not exhaust 70 settings</td>
+</tr>
+<tr>
+<td>2650 RESP</td>
+<td>Self-calibrated structured pruning</td>
+<td>Scores at 40% sparsity; ambiguous baseline percentage convention</td>
+</tr>
+<tr>
+<td>2670 HIP-MaN</td>
+<td>Periodic phase navigation</td>
+<td>Longer-path tradeoff; speed does not establish collision safety</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Fifty-first batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2686 Adaptive RRT</td>
+<td>Wordline interpolation and guided retry</td>
+<td>Failed-page recovery differs from device reliability; retention modality unknown</td>
+</tr>
+<tr>
+<td>2694 HySpecPro</td>
+<td>Single-level spectral projection</td>
+<td>Qualitative cut quality/scaling; motivation is not evaluated size</td>
+</tr>
+<tr>
+<td>2698 BiBNN</td>
+<td>Latent variational training and binary inference</td>
+<td>11.4% retained compute is not runtime or energy</td>
+</tr>
+<tr>
+<td>270 3D-ReSAC</td>
+<td>Refresh skip and ArrowMesh</td>
+<td>Component-overhead extrema do not establish universal refresh elimination</td>
+</tr>
+<tr>
+<td>2708 M²CAM</td>
+<td>Adaptive multilevel genome matching</td>
+<td>Dataset evaluation differs from measured silicon; baseline mapping absent</td>
+</tr>
+<tr>
+<td>271 CAL-DSE</td>
+<td>Causal graph-guided CPU search</td>
+<td>Hypervolume is not CPU performance; causal validation unspecified</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Fifty-second batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2713 PQC RISC-V</td>
+<td>Modular CV-X-IF scalar crypto ALU</td>
+<td>Post-synthesis area; standards/release claims not independently verified</td>
+</tr>
+<tr>
+<td>2717 Sparse 3D operators</td>
+<td>Fusion, approximation and mixed precision</td>
+<td>Operator gains differ from end-to-end gains; quality convention unknown</td>
+</tr>
+<tr>
+<td>272 ZK-Flex</td>
+<td>Multi-precision POLY/EC co-design</td>
+<td>Area efficiency is not area reduction; proof boundary unspecified</td>
+</tr>
+<tr>
+<td>2721 DySL-VLA</td>
+<td>Action-guided distilled layer skipping</td>
+<td>Success length is not success rate or measured acceleration</td>
+</tr>
+<tr>
+<td>2737 Verification RL</td>
+<td>EDA-assisted testbench feedback</td>
+<td>Qualitative gains; generated tests are not complete correctness oracles</td>
+</tr>
+<tr>
+<td>2753 Token-stationary MoE</td>
+<td>Variable-token systolic execution</td>
+<td>Padding avoidance and outperformance lack numeric system evaluation</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Fifty-third batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2756 Lin-search</td>
+<td>Pruned iterative-deepening CNOT synthesis</td>
+<td>Small exact benchmarks differ from larger rewriting gains</td>
+</tr>
+<tr>
+<td>2760 NotSoTiny</td>
+<td>Living RTL benchmark curation</td>
+<td>Refresh/deduplication does not prove contamination absence</td>
+</tr>
+<tr>
+<td>2762 PANGAEA</td>
+<td>Cross-stage pangenome fusion</td>
+<td>Profiled bandwidth differs from three efficiency metrics</td>
+</tr>
+<tr>
+<td>2771 PLONK-Hammer</td>
+<td>Faulty-proof privacy study</td>
+<td>Qualitative leakage with unspecified threat/evaluation conditions</td>
+</tr>
+<tr>
+<td>2773 FlashHD</td>
+<td>Hierarchical in-flash HDC filtering</td>
+<td>Full recall and gains unquantified; exactness conditions absent</td>
+</tr>
+<tr>
+<td>2778 ExCave</td>
+<td>Shared inversion and background caching</td>
+<td>Qualitative image/runtime claims only</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Fifty-fourth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>278 CellE</td>
+<td>Equality-saturated cell mining</td>
+<td>Mean/max comparators and exhaustive-search domain unspecified</td>
+</tr>
+<tr>
+<td>2780 CRYSTALS protection</td>
+<td>Small-modulus detection/correction</td>
+<td>Detection percentages are not correction coverage</td>
+</tr>
+<tr>
+<td>279 SiTA</td>
+<td>Sparse readout-mitigation tensor processing</td>
+<td>Mitigation speed is not whole quantum-program speed</td>
+</tr>
+<tr>
+<td>2793 CircuitDiff</td>
+<td>RTL/netlist diffusion representations</td>
+<td>Qualitative prediction; announced release not checked</td>
+</tr>
+<tr>
+<td>2794 SwitchMT</td>
+<td>Adaptive spiking task scheduling</td>
+<td>Qualitative learning gains, no measured hardware efficiency</td>
+</tr>
+<tr>
+<td>2804 Undocumented instructions</td>
+<td>Discovery/classification/security workflow</td>
+<td>Classifier accuracy differs from security recall; sets may overlap</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Fifty-fifth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2805 Cal Orchestrator</td>
+<td>Drift-aware BO and RL/ILP scheduling</td>
+<td>Qualitative testbed gains and uninspected release</td>
+</tr>
+<tr>
+<td>2806 LHGstore</td>
+<td>Degree-adaptive learned indexing</td>
+<td>Throughput differs from qualitative analytics gains</td>
+</tr>
+<tr>
+<td>2817 EHPC</td>
+<td>Volatile-RRAM probabilistic optimization</td>
+<td>Fabricated demo, simulated timing and floorplan metrics differ</td>
+</tr>
+<tr>
+<td>282 HiBand</td>
+<td>Array co-execution and reconfigurable NoC</td>
+<td>GPU-style reference is not necessarily a measured commercial GPU</td>
+</tr>
+<tr>
+<td>2824 ISA-PM</td>
+<td>Small-width flexible ECPM</td>
+<td>ATP does not separately establish latency or area reduction</td>
+</tr>
+<tr>
+<td>2829 STLGen</td>
+<td>Structured NL2-to-STL conversion</td>
+<td>Trajectory consistency is not exhaustive semantic equivalence</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Fifty-sixth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2832 IsoLock</td>
+<td>Isomorphic MUX interconnect locking</td>
+<td>Key metric/proof domain unspecified; not universal security</td>
+</tr>
+<tr>
+<td>2838 Floquet PPV</td>
+<td>Biorthogonal subspace projection</td>
+<td>Qualitative numerical improvements only</td>
+</tr>
+<tr>
+<td>284 PRS</td>
+<td>Diversified parallel SAT</td>
+<td>PAR2 differs from latency; 64-core ratio reference missing</td>
+</tr>
+<tr>
+<td>2845 AdaGScale</td>
+<td>View-adaptive tile intersection bounds</td>
+<td>Nonzero PSNR loss; bounds differ from accumulation size</td>
+</tr>
+<tr>
+<td>285 HydraCEC</td>
+<td>Task-graph parallel sweeping</td>
+<td>Competitor and scaling comparisons have different references</td>
+</tr>
+<tr>
+<td>2851 Synchoros</td>
+<td>Wire-aware CGRA energy estimation</td>
+<td>Undefined accuracy is not a worst-case error guarantee</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Fifty-seventh batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2871 AkiraRust</td>
+<td>FSM-guided semantic repair</td>
+<td>Correctness oracle and timing scope unknown</td>
+</tr>
+<tr>
+<td>2880 UVMarvel</td>
+<td>Protocol/IR-guided UVM generation</td>
+<td>Code coverage is not verification completeness</td>
+</tr>
+<tr>
+<td>2884 Voyager</td>
+<td>Configurable HLS and compiler generation</td>
+<td>Utilization/PPA comparisons need resource and quality parity</td>
+</tr>
+<tr>
+<td>2886 ATLAS</td>
+<td>Asset/threat-to-assertion generation</td>
+<td>33 correct properties among 39 detected cases, not verified fixes</td>
+</tr>
+<tr>
+<td>2887 HyperEFs</td>
+<td>Adaptive clique resistance estimation</td>
+<td>Stage speedup differs from full partitioning benefit</td>
+</tr>
+<tr>
+<td>2888 MORPH</td>
+<td>RNS and layout co-design for TPU ZKP</td>
+<td>Qualitative kernel gains; full proving boundary absent</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Fifty-eighth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2897 EXRA</td>
+<td>Banked expandable RISC-V registers</td>
+<td>Percentage speed-up convention and hardware overhead category missing</td>
+</tr>
+<tr>
+<td>2914 LUNA</td>
+<td>Integrator/LUT qubit readout</td>
+<td>Classifier gains do not establish full QEC-loop gains</td>
+</tr>
+<tr>
+<td>292 SmoothSpec</td>
+<td>Dynamic draft/target resource partitioning</td>
+<td>Qualitative single-node evaluation only</td>
+</tr>
+<tr>
+<td>293 SkiST</td>
+<td>Low-rank and sparse-timestep fine-tuning</td>
+<td>23.2/40.3 GB example differs from maximum memory reduction</td>
+</tr>
+<tr>
+<td>2945 ReMemTier</td>
+<td>Reversed workload-aware CXL tiering</td>
+<td>Device/protocol roles need clarification; swap versus total time distinct</td>
+</tr>
+<tr>
+<td>2947 REACT</td>
+<td>Error-limiting activation compression</td>
+<td>BER factor and activation storage are not total-system reliability/memory</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Fifty-ninth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2959 ENACT</td>
+<td>Modular neural-field control</td>
+<td>MCU/simulation results do not establish robot safety or worst-case timing</td>
+</tr>
+<tr>
+<td>297 EtherSSD</td>
+<td>In-storage authenticated query execution</td>
+<td>Qualitative speed; trust and device boundaries absent</td>
+</tr>
+<tr>
+<td>2970 GREEN</td>
+<td>GNN-RL cloud scheduling</td>
+<td>100–1000-server scale is explicitly simulated</td>
+</tr>
+<tr>
+<td>2975 iADS</td>
+<td>Adaptive p-bit diffusion noise</td>
+<td>256 fabricated units differ from million-unit calibrated architecture</td>
+</tr>
+<tr>
+<td>2976 REPAIR</td>
+<td>Differential NVM reconfiguration</td>
+<td>Lifetime ratio lacks physical/model and wear endpoints</td>
+</tr>
+<tr>
+<td>2996 HoloCode</td>
+<td>Optical/electronic private encoding</td>
+<td>Component energy claim differs from system energy; privacy unquantified</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Sixtieth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2997 WINNER</td>
+<td>Intermittent trace capture and emission uplink</td>
+<td>Link-energy comparison lacks range/rate and receiver accounting</td>
+</tr>
+<tr>
+<td>3019 SRAM aging</td>
+<td>Reconstructed initial power-up states</td>
+<td>Near-complete recovery unquantified; copies are not established as chips</td>
+</tr>
+<tr>
+<td>3027 POLT</td>
+<td>Pressure-driven rectilinear tessellation</td>
+<td>HPWL and area error do not establish routing or chip-area gains</td>
+</tr>
+<tr>
+<td>3029 CO-MAC</td>
+<td>Center-out stochastic accumulation</td>
+<td>MAC latency differs from whole-model inference latency</td>
+</tr>
+<tr>
+<td>3042 BREW-RC</td>
+<td>Timing-derived ECC<span class="ck-gloss"> (error-correcting code: extra bits that find and fix flipped bits)</span> parity reconstruction</td>
+<td>Tested products do not establish universal code recovery</td>
+</tr>
+<tr>
+<td>3050 Graph training</td>
+<td>Graph/hardware-adaptive parallelism</td>
+<td>Sparse-attention and training ratios have different scopes</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Sixty-first batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3059 EPAR</td>
+<td>Electromagnetic-to-Hamiltonian robustness modeling</td>
+<td>Tested trend agreement is not universal gate-error prediction</td>
+</tr>
+<tr>
+<td>3067 Scale-Gest</td>
+<td>Battery-adaptive detector selection and ROI cropping</td>
+<td>Laptop results and mean latency do not establish vehicle safety</td>
+</tr>
+<tr>
+<td>3082 UGLMS-uSMILE</td>
+<td>Live uncertainty-guided ADC testing</td>
+<td>Linearity error is not effective resolution; setup costs unspecified</td>
+</tr>
+<tr>
+<td>3087 Blind calibration</td>
+<td>ConvRec/ResConv ADC error correction</td>
+<td>Test chips do not establish integrated neural calibration hardware</td>
+</tr>
+<tr>
+<td>3091 Shared logic</td>
+<td>Multiple-output Boolean restructuring</td>
+<td>Post-synthesis gains differ from physical implementation outcomes</td>
+</tr>
+<tr>
+<td>3092 SecureRouter</td>
+<td>Encrypted input-adaptive model routing</td>
+<td>Confidentiality, leakage and accuracy claims need protocol evidence</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Sixty-second batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3100 3D FPGA placement</td>
+<td>Layer-aware initialization and annealing</td>
+<td>Four architecture-specific mean/max pairs remain separate</td>
+</tr>
+<tr>
+<td>3120 DUET</td>
+<td>Phase-specific disaggregated packages</td>
+<td>TTFT, throughput and token interval are distinct metrics</td>
+</tr>
+<tr>
+<td>3121 LEXI</td>
+<td>Lossless exponent Huffman coding</td>
+<td>Entropy is not full-value compressed size; communication differs from inference</td>
+</tr>
+<tr>
+<td>3129 HW-Router</td>
+<td>Live hardware-feedback serving</td>
+<td>SLO improvements are percentage points, not relative percentages</td>
+</tr>
+<tr>
+<td>3145 STAMP</td>
+<td>Learned wafer tool-chain signatures</td>
+<td>7000 wafers is dataset size, not classification accuracy</td>
+</tr>
+<tr>
+<td>315 TESLA</td>
+<td>EM-derived handwriting trajectories</td>
+<td>Character recognition and trajectory overlap are different outcomes</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Sixty-third batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3153 Boolean emulator</td>
+<td>Compiler-configured hierarchical lane allocation</td>
+<td>Performance increase is not assumed to be latency reduction</td>
+</tr>
+<tr>
+<td>3154 Datapath gating</td>
+<td>SAT ODC and learned power prediction</td>
+<td>Source's negative reduction remains sign-ambiguous</td>
+</tr>
+<tr>
+<td>320 SAAP</td>
+<td>Hard-spatial analytic partitioning</td>
+<td>Imprecise cut-size claims do not establish routing speed</td>
+</tr>
+<tr>
+<td>3208 Lazer</td>
+<td>Job-aware Bayesian preemption</td>
+<td>Large scheduling ratios require absolute times and baseline mappings</td>
+</tr>
+<tr>
+<td>3214 TopGQ</td>
+<td>Topological grouping and scale absorption</td>
+<td>Quantization time is not inference time</td>
+</tr>
+<tr>
+<td>3237 Light-Bound</td>
+<td>Measured-noise-constrained photonic ViT training</td>
+<td>Hardware-in-loop banks are not a complete optical ViT deployment</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Sixty-fourth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>335 BSPDN-Elite</td>
+<td>Backside clock/signal allocation</td>
+<td>Slack percentages do not establish timing closure</td>
+</tr>
+<tr>
+<td>341 TAG</td>
+<td>Topology-configurable GNN dataflow</td>
+<td>Efficiency differs from energy consumption; resource matching absent</td>
+</tr>
+<tr>
+<td>343 SpecANNS</td>
+<td>Speculative in-storage graph search</td>
+<td>I/O bottleneck share is not achieved latency reduction</td>
+</tr>
+<tr>
+<td>358 Lyra</td>
+<td>Generative FPGA differential verification</td>
+<td>Ambiguous acceleration range retained; coverage is not completeness</td>
+</tr>
+<tr>
+<td>363 Wafer networks</td>
+<td>Hybrid-bonded reticle placement</td>
+<td>Network maxima differ from application gains and may use different layouts</td>
+</tr>
+<tr>
+<td>365 Macro placement</td>
+<td>Practice-masked clustered RL</td>
+<td>Industrial qualitative results differ from public benchmark slack metrics</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Sixty-fifth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>368 TriMoE</td>
+<td>Hot/warm/cold GPU-CPU-NDP expert placement</td>
+<td>Combined architecture and resource matching need full text</td>
+</tr>
+<tr>
+<td>373 LATTE</td>
+<td>Differentiable relocation and legalization</td>
+<td>Author tool checks do not establish independent signoff</td>
+</tr>
+<tr>
+<td>374 Temporal redundancy</td>
+<td>Tolerance-selective repetition and sparse outer products</td>
+<td>Single-bit bounds do not establish space-flight reliability</td>
+</tr>
+<tr>
+<td>375 Crystal-KV</td>
+<td>Answer-weighted eviction and adaptive budgets</td>
+<td>Benefits are qualitative; future-answer leakage must be assessed</td>
+</tr>
+<tr>
+<td>378 DDF</td>
+<td>Timing-anomaly-free dataflow discipline</td>
+<td>Proof is reported, but its assumptions are not yet reviewed</td>
+</tr>
+<tr>
+<td>380 ChiPlanner</td>
+<td>Early timing-aware partition/physical planning</td>
+<td>Slack improvements do not establish timing closure or cost savings</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Sixty-sixth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>387 CODA</td>
+<td>Cooperative register distribution/arbitration</td>
+<td>Register-file power is not whole-GPU power</td>
+</tr>
+<tr>
+<td>389 Toki</td>
+<td>Joint soft-core and host-DMA HBM<span class="ck-gloss"> (high-bandwidth memory: memory dies stacked beside the processor)</span> profiling</td>
+<td>Core count is not measured throughput; artifact claim unverified</td>
+</tr>
+<tr>
+<td>397 Lipcon</td>
+<td>Learned spatial printing compensation</td>
+<td>Geometry gains are qualitative, not assay validation</td>
+</tr>
+<tr>
+<td>399 ChiSER</td>
+<td>Surrogate-guided chiplet search</td>
+<td>Weighted objective differs from separate energy or cost savings</td>
+</tr>
+<tr>
+<td>401 PAGE</td>
+<td>Circuit/architecture PUD GEMV co-design</td>
+<td>COTS baseline, modified circuits and system simulation remain distinct</td>
+</tr>
+<tr>
+<td>406 PS-CAM</td>
+<td>Range-CAM and adaptive-radius neighbor search</td>
+<td>Query-level efficiency ratios require matched baseline/accuracy details</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Sixty-seventh batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>407 AMS automation</td>
+<td>Circuit-level analog cells in digital PnR</td>
+<td>Measured jitter exceeds simulated range; conditions need reconciliation</td>
+</tr>
+<tr>
+<td>440 PGSIM</td>
+<td>Activity/correlation-aware RTL partitioning</td>
+<td>Own-version and Verilator comparisons remain distinct</td>
+</tr>
+<tr>
+<td>441 Cachence</td>
+<td>Temporal/spatial cache allocation</td>
+<td>Accuracy guarantee assumptions and performance metric unspecified</td>
+</tr>
+<tr>
+<td>442 VALVE</td>
+<td>In-storage consistent version traversal</td>
+<td>Qualitative query gains and unreviewed consistency claim</td>
+</tr>
+<tr>
+<td>444 GWrite</td>
+<td>Memory-side replication fan-out</td>
+<td>Software emulation is not native RNIC hardware</td>
+</tr>
+<tr>
+<td>445 HyperAnalog</td>
+<td>Transistor hypergraph representation</td>
+<td>Unresolved model macro and qualitative results retained</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Sixty-eighth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>461 MoE-Balance</td>
+<td>Expert scheduling and chunked transfer overlap</td>
+<td>Throughput and latency ratios are not multiplicative gains</td>
+</tr>
+<tr>
+<td>462 SCIMI</td>
+<td>Temporal semantic cross-domain IDS</td>
+<td>F1 improvement convention and real-time latency unspecified</td>
+</tr>
+<tr>
+<td>484 SmartSwap</td>
+<td>Variable-sequence adaptive swapping</td>
+<td>Model-to-memory size is not physical capacity growth</td>
+</tr>
+<tr>
+<td>513 AsymCheck</td>
+<td>Phase-asymmetric checkpoint partitioning</td>
+<td>Training speed does not establish failure-recovery correctness</td>
+</tr>
+<tr>
+<td>514 Phantom</td>
+<td>Constraint-filtered synthetic PCIe traces</td>
+<td>Unnamed task-specific ratio is not a speed or validity result</td>
+</tr>
+<tr>
+<td>518 FlexiCTS</td>
+<td>CPPR-aware cross-die buffer assignment</td>
+<td>Construction guarantee and all-corner timing require review</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Sixty-ninth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>520 Superconductor minimization</td>
+<td>Polarity/register retiming and interface redesign</td>
+<td>JJ counts differ from area/energy; amplifier evidence is component-level</td>
+</tr>
+<tr>
+<td>523 LeGend</td>
+<td>Reusable global latch embeddings</td>
+<td>Lemma guidance requires validity checks; acceleration unquantified</td>
+</tr>
+<tr>
+<td>529 Onyx</td>
+<td>Locality-balanced PIM transactions</td>
+<td>Real prototype, but performance and correctness evidence remain incomplete</td>
+</tr>
+<tr>
+<td>538 Amoeba</td>
+<td>Runtime tensor-parallel transformation</td>
+<td>Trace throughput does not establish SLOs or migration cost</td>
+</tr>
+<tr>
+<td>544 DRCA</td>
+<td>Dual-rail DRAM bitwise computation</td>
+<td>Failure ratio lacks absolute rates and fault conditions</td>
+</tr>
+<tr>
+<td>550 EPiCell</td>
+<td>Electro-physical graph surrogate</td>
+<td>SPICE errors and median ranking correlations are separate, not silicon validation</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Seventieth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>552 UCME</td>
+<td>Decoupled asynchronous CPU matrix extension</td>
+<td>RTL integration and area/throughput figures do not establish fabrication</td>
+</tr>
+<tr>
+<td>553 PNO-Therm</td>
+<td>PDE-pretrained thermal transfer</td>
+<td>Data-efficiency, training and FEM inference comparisons differ</td>
+</tr>
+<tr>
+<td>561 cuPilot</td>
+<td>Strategy-guided CUDA evolution</td>
+<td>Kernel average is not model speed; artifacts unverified</td>
+</tr>
+<tr>
+<td>574 Multi-GPU FHE</td>
+<td>Tensor fusion and adaptive memory</td>
+<td>Scaling and prior-work ratios have distinct baselines</td>
+</tr>
+<tr>
+<td>577 Hyb-HANAS</td>
+<td>Calibration-aware hybrid NAS</td>
+<td>Method description has no numerical optimization results</td>
+</tr>
+<tr>
+<td>588 Florella</td>
+<td>Sliding reduction and log-based operator reuse</td>
+<td>Approximation needs accuracy checks; density is not energy</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Seventy-first batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>607 COLA</td>
+<td>Adaptive ECC code length and selective read</td>
+<td>MQSim results are qualitative, not field reliability evidence</td>
+</tr>
+<tr>
+<td>609 LLM-hybridSSD</td>
+<td>Domain-tuned management parameter selection</td>
+<td>Workloads do not prove device deployment or endurance gains</td>
+</tr>
+<tr>
+<td>616 Embedded fuzzing</td>
+<td>Stateful peripheral virtual prototypes</td>
+<td>False-positive elimination needs counts and model validation</td>
+</tr>
+<tr>
+<td>617 UniNL</td>
+<td>Nonlinear primitive fusion</td>
+<td>Separate baselines and approximation accuracy remain unresolved</td>
+</tr>
+<tr>
+<td>625 AttestLLM</td>
+<td>Activation watermark and TEE<span class="ck-gloss"> (trusted execution environment: a walled-off area that even the owner cannot read)</span> attestation</td>
+<td>Security and overhead claims are unquantified</td>
+</tr>
+<tr>
+<td>628 Faster-MoA</td>
+<td>Tree pruning and prefill/decode overlap</td>
+<td>Accuracy percentage convention and quality-matched latency need review</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Seventy-second batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>640 AMBER</td>
+<td>Bit-transposed compression and bit-serial compute</td>
+<td>Unnamed compute metric is not assumed throughput</td>
+</tr>
+<tr>
+<td>641 TorR</td>
+<td>Cached hyperdimensional detection</td>
+<td>Qualitative energy/AP; control labels are not measured frame rates</td>
+</tr>
+<tr>
+<td>648 DiffFill</td>
+<td>Learned capacitance and differentiable fill</td>
+<td>Proxy delay is not signoff timing; gains unquantified</td>
+</tr>
+<tr>
+<td>649 DiffTail</td>
+<td>Masked synthesis and process-correlated metrics</td>
+<td>Tail detection claims do not establish yield gains</td>
+</tr>
+<tr>
+<td>651 Laelaps</td>
+<td>NUMA cache/thread/eviction coordination</td>
+<td>Geometric mean and overhead require workload/accounting context</td>
+</tr>
+<tr>
+<td>656 ASG-MOENN</td>
+<td>Power-adaptive sparse-expert predistortion</td>
+<td>Operating dB span differs from linearization or energy improvement</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Seventy-third batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>660 TRINE</td>
+<td>Unified FPGA primitives and token pruning</td>
+<td>Accuracy loss and per-board/baseline mapping remain explicit</td>
+</tr>
+<tr>
+<td>663 EmuDRop</td>
+<td>Reserved-opcode environment distinguishability</td>
+<td>No quantitative detection rates; no evasion code executed</td>
+</tr>
+<tr>
+<td>670 LiveVLM</td>
+<td>Streaming KV retention and retrieval</td>
+<td>Accuracy and real-time results are qualitative</td>
+</tr>
+<tr>
+<td>675 SAEM</td>
+<td>Stage-aware expert management</td>
+<td>Stage detection cost and quality parity need review</td>
+</tr>
+<tr>
+<td>676 CLUE-ECC</td>
+<td>Pooled system/on-die parity</td>
+<td>33.3% storage-versus-saving wording remains unresolved</td>
+</tr>
+<tr>
+<td>680 SPADE</td>
+<td>Adaptive block-sparse video attention</td>
+<td>Attention and full-inference factors are separate</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Seventy-fourth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>681 MistleTunnel</td>
+<td>TLB observation of partial address randomization</td>
+<td>0.39% describes candidate space, not remaining entropy-bit fraction</td>
+</tr>
+<tr>
+<td>684 ZipFloat</td>
+<td>Parallel exponent/bit-matrix compression</td>
+<td>Codec throughput differs from system TTFT and inference</td>
+</tr>
+<tr>
+<td>690 IdealSim</td>
+<td>Idealized critical-path simulation</td>
+<td>Upper bounds are not implemented predictor gains</td>
+</tr>
+<tr>
+<td>692 DiffDEG</td>
+<td>Cross-stage semantic/physical graph learning</td>
+<td>Performance metric and runtime accounting unspecified</td>
+</tr>
+<tr>
+<td>693 MALIWAN</td>
+<td>Board-calibrated GEMM search</td>
+<td>Mapping and GPU baselines, means and maxima stay separate</td>
+</tr>
+<tr>
+<td>698 FreeZone</td>
+<td>SLC-backed write reordering</td>
+<td>IOPS lacks durability, sustained-load and staging-cost conditions</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Seventy-fifth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>701 RAGNMP</td>
+<td>Elimination-tree near-memory mapping</td>
+<td>RAG superiority is qualitative; scope/quality need review</td>
+</tr>
+<tr>
+<td>713 AlphaPlacer</td>
+<td>Expert-guided hierarchical MCTS</td>
+<td>Placement gains and circuit signoff remain unquantified</td>
+</tr>
+<tr>
+<td>720 Vision control</td>
+<td>Counterexample-refined stochastic barriers</td>
+<td>Safety bounds and assumptions require proof inspection</td>
+</tr>
+<tr>
+<td>727 GKP decoder</td>
+<td>Correlation-aware decoder architecture</td>
+<td>12.96 ns is logic synthesis, not optical closed-loop measurement</td>
+</tr>
+<tr>
+<td>732 PCB co-design</td>
+<td>Joint rail/signal resource routing</td>
+<td>DC claims do not establish AC integrity or manufactured outcomes</td>
+</tr>
+<tr>
+<td>733 PIANO</td>
+<td>Learned admittance reduction</td>
+<td>Voltage error statistic unspecified; DC and design-flow speedups differ</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Seventy-sixth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>734 sMoE</td>
+<td>Dependency-aware serverless expert scaling</td>
+<td>Cost depends on billing/load; P95 compliance lacks thresholds</td>
+</tr>
+<tr>
+<td>739 SDP</td>
+<td>Adaptive expert-informed sizing prior</td>
+<td>Optimization speed and unnamed circuit metrics remain separate</td>
+</tr>
+<tr>
+<td>752 CQ-CiM</td>
+<td>Joint embedding compression/quantization</td>
+<td>Method-only description; example hardware is not evaluated coverage</td>
+</tr>
+<tr>
+<td>754 Delay-constrained eSLIM</td>
+<td>SAT local replacement with timing constraints</td>
+<td>Qualitative delay benefit includes area-improvement tradeoff</td>
+</tr>
+<tr>
+<td>760 SP2RINT</td>
+<td>Progressive physical inverse training</td>
+<td>Training speed is not inference speed or fabrication evidence</td>
+</tr>
+<tr>
+<td>776 DiffSP</td>
+<td>Relaxed sequence pairs and MILP legalization</td>
+<td>Geometric legality is not full analog signoff</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Seventy-seventh batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>791 SemCom</td>
+<td>Semantic allocation and fixed entropy models</td>
+<td>Bit-exact decoding is not lossless imagery or flight evidence</td>
+</tr>
+<tr>
+<td>793 RTL-3D</td>
+<td>Learned timing-guided tier partition</td>
+<td>Slack reductions need sign/absolute-value clarification</td>
+</tr>
+<tr>
+<td>795 GSR-GNN</td>
+<td>Reversible sparse circuit-graph training</td>
+<td>Sampled graphs do not establish full-chip scaling</td>
+</tr>
+<tr>
+<td>796 Prism</td>
+<td>Pruned PIM distance computation</td>
+<td>Throughput needs recall/resource-matched comparisons</td>
+</tr>
+<tr>
+<td>797 Flip-Agent</td>
+<td>Agent parameter-fault risk analysis</td>
+<td>Qualitative attack claims; physical fault feasibility unestablished</td>
+</tr>
+<tr>
+<td>799 Glass RDL routing</td>
+<td>Double-sided pixel routing</td>
+<td>Observed routability is not universal feasibility or yield</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Seventy-eighth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>800 E3-CODE</td>
+<td>MILP embedded/hybrid parity</td>
+<td>Lifetime ratios use different overhead configurations</td>
+</tr>
+<tr>
+<td>816 DRIFT</td>
+<td>Fault-aware DVFS and rollback</td>
+<td>Energy and speed gains are alternative modes</td>
+</tr>
+<tr>
+<td>821 Runtime-ADAR</td>
+<td>Ciphertext noise diagnosis and repair</td>
+<td>Recovery percentage and attack denominator need clarification</td>
+</tr>
+<tr>
+<td>827 DR. OPC</td>
+<td>Differentiable mask rasterization</td>
+<td>Error metrics do not establish manufactured yield</td>
+</tr>
+<tr>
+<td>837 CrediX</td>
+<td>Regional credit buffer pooling</td>
+<td>65.6% is synthetic-traffic backpressure, not throughput</td>
+</tr>
+<tr>
+<td>838 SePArate</td>
+<td>Weakly supervised defect segmentation</td>
+<td>Qualitative segmentation is not root-cause evidence</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Seventy-ninth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>843 Quad-gradient sizing</td>
+<td>Library-native timing/power gradients</td>
+<td>Reported improvements are percentage-point differences</td>
+</tr>
+<tr>
+<td>848 TT-SEAL</td>
+<td>Selective TT-core encryption</td>
+<td>Adversarial-transfer robustness is not full confidentiality</td>
+</tr>
+<tr>
+<td>859 SoberDSE</td>
+<td>Learned optimizer selection</td>
+<td>DSE improvement metric and accuracy convention unspecified</td>
+</tr>
+<tr>
+<td>863 PRICE</td>
+<td>Runtime arithmetic-intensity transformations</td>
+<td>Comparable memory reduction lacks numerical size</td>
+</tr>
+<tr>
+<td>868 FSGen</td>
+<td>Fused/sparse generator and estimates</td>
+<td>Distinct unnamed performance/efficiency factors retained</td>
+</tr>
+<tr>
+<td>874 RTL-BenchMT</td>
+<td>Agent-assisted benchmark maintenance</td>
+<td>Method-only description; revisions require independent oracles</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Eightieth batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>875 JSPlace</td>
+<td>Folded column RSFQ placement</td>
+<td>Qualitative geometry gains do not establish clock integrity</td>
+</tr>
+<tr>
+<td>876 TDSnap</td>
+<td>Attested trusted-domain snapshots</td>
+<td>Cold-start speed does not validate snapshot isolation/freshness</td>
+</tr>
+<tr>
+<td>883 RTL-Sequencer</td>
+<td>Linearized logic-cone timing models</td>
+<td>Prediction improvements remain unquantified</td>
+</tr>
+<tr>
+<td>885 Chimera</td>
+<td>TFHE-aware dual-transform FHE hardware</td>
+<td>TFHE numerical gain is distinct from qualitative CKKS parity</td>
+</tr>
+<tr>
+<td>896 Parallel reachability</td>
+<td>Decentralized task pulling</td>
+<td>Qualitative scaling requires soundness and budget checks</td>
+</tr>
+<tr>
+<td>897 MACH</td>
+<td>Memory-aware encrypted-network configuration</td>
+<td>Security level is author-reported; capacity differs from footprint</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Eighty-first batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>900 True-3D placement</td>
+<td>Integrated parasitic-aware timing placement</td>
+<td>Large slack ratios require absolute values/denominators</td>
+</tr>
+<tr>
+<td>906 LEAP</td>
+<td>Learned toggle propagation and power</td>
+<td>PR-AUC differs from accuracy; two speedup baselines retained</td>
+</tr>
+<tr>
+<td>907 DRCGen</td>
+<td>Conditional violation-pattern synthesis</td>
+<td>Diversity is not rule coverage or correctness</td>
+</tr>
+<tr>
+<td>912 Hades</td>
+<td>Application-specific FHE generation</td>
+<td>FPGA realization differs from ASIC<span class="ck-gloss"> (a chip made for one job)</span> design guidance</td>
+</tr>
+<tr>
+<td>920 RT-SNN</td>
+<td>Frame/timestep scheduling and state reuse</td>
+<td>Vehicle case study is not general safety certification</td>
+</tr>
+<tr>
+<td>931 WILL</td>
+<td>Lifespan-aware invalidation skipping</td>
+<td>Programming benefit retains explicit read-performance cost</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Eighty-second batch</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>934 ATOM-3D</td>
+<td>Joint tier/orientation placement</td>
+<td>Unnamed quality metric and runtime reference need clarification</td>
+</tr>
+<tr>
+<td>935 SALUT</td>
+<td>Asynchronous sparse-LU dependency scheduling</td>
+<td>GPU-specific mean throughput/efficiency pairs retained</td>
+</tr>
+<tr>
+<td>946 UNICON</td>
+<td>Log-domain nonlinear primitives</td>
+<td>Operator gains do not establish full-network benefits</td>
+</tr>
+<tr>
+<td>951 CPN</td>
+<td>Structured priors and discrete expected improvement</td>
+<td>R2 and iterations differ from accuracy and runtime</td>
+</tr>
+<tr>
+<td>952 DeltaSight</td>
+<td>Shared cross-stage redundancy decisions</td>
+<td>Sensor and end-to-end efficiency are separate</td>
+</tr>
+<tr>
+<td>954 Module estimation</td>
+<td>Force-based soft-module deformation</td>
+<td>Long-net subset recovery is not all-net accuracy</td>
+</tr>
+</tbody>
+</table>
+<div class="rs-sh"><h2 class="rs-h2">Eighty-third batch — initial description pass complete</h2></div>
+<table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>Mechanism</th>
+<th>Evidence boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>959 FPVA scheduling</td>
+<td>Pressure-path-aware assay planning</td>
+<td>Qualitative planning is not biochemical validation</td>
+</tr>
+<tr>
+<td>962 EnergyHDC</td>
+<td>Energy-adaptive checkpointing</td>
+<td>Distinct checkpoint/inference baselines and quality budgets</td>
+</tr>
+<tr>
+<td>976 GreenLLM</td>
+<td>Phase-specific frequency control</td>
+<td>Energy gain retains increased SLO violations</td>
+</tr>
+<tr>
+<td>983 ATTINA</td>
+<td>Interleaved additive transform acceleration</td>
+<td>Kernel latency and power do not establish complete proof performance</td>
+</tr>
+<tr>
+<td>986 Procyon</td>
+<td>Fine-grained sparse multi-tenancy</td>
+<td>Aggregate throughput does not prove tenant fairness</td>
+</tr>
+<tr>
+<td>989 TAMI-MPC</td>
+<td>TEE-assisted comparison primitives</td>
+<td>Single-round primitives are not single-round inference</td>
+</tr>
+<tr>
+<td>999 GalaxyDiT</td>
+<td>Guidance-aligned computational reuse</td>
+<td>Paired VBench losses and separate PSNR scope retained</td>
+</tr>
+</tbody>
+</table>
+<p>All 494 records have source-separated review packets. Next: resolve primary-source
+depth for synthesis anchors, starting with the ATB numerical comparison; adjudicate
+taxonomy and metric ambiguities, and refresh the cross-conference coverage and
+reading paths. Description-level completion must not bypass independent review.</p><p class="mut">Written as <a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/reports/current-description-coding-v1.md">reports/current-description-coding-v1.md</a> in the course repository.</p>
+
+
+</div>
+</main>
+<footer class="rs-close"><p class="eb">This page, in one line</p><p class="rs-h2" style="max-width:26em">This page shows the file reports/current-description-coding-v1.md from the repository, laid out for reading.</p><div class="ck-next"><a href="reports-cross-conference-direction-v0.html"><span class="rs-k" style="color:var(--peach)">Previous</span><b>Cross-conference direction report — evidence-tiered v0</b></a><a class="r" href="reports-dac-description-repair-v1.html"><span class="rs-k" style="color:var(--peach)">Next</span><b>DAC description extraction repair — 2026-09-06</b></a></div><div class="rs-btns"><a class="ck-btn pri" href="../notes.html">Back to Every research note</a></div><p class="rs-src">Built from 582 paper records coded from ISCA 2026, DAC 2026 and ICCAD 2025 (ICCAD 2026 papers were not yet public). Most records come from official program descriptions; see “How deep the reading went”. The papers belong to their authors.</p><p class="ck-footlinks"><a href="https://github.com/mehtama1234/semiconductor-conferences">Source on GitHub</a><a href="../earlier-index.html">The big picture</a><a href="../course-map.html">Every page</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></p></footer>
+</div>
+<script src="../kit/charts.js"></script>
+<script src="../kit/course.js"></script>
+<script src="../kit/site.js"></script>
+</body>
+</html>

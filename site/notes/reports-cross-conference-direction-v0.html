@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3a2e26">
+<title>Cross-conference direction report — evidence-tiered v0 · Semiconductor conference atlas</title>
+<meta name="description" content="This page shows the file reports/cross-conference-direction-v0.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Semiconductor conference atlas">
+<meta property="og:title" content="Cross-conference direction report — evidence-tiered v0 · Semiconductor conference atlas">
+<meta property="og:description" content="This page shows the file reports/cross-conference-direction-v0.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.">
+<meta property="og:url" content="https://mehtama1234.github.io/semiconductor-conferences/notes/reports-cross-conference-direction-v0.html">
+<meta property="og:image" content="https://mehtama1234.github.io/semiconductor-conferences/presentation/slides/01-cover.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Semiconductor conference atlas: 582 papers from ISCA, DAC and ICCAD, sorted into 10 themes and six directions to watch.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mehtama1234.github.io/semiconductor-conferences/notes/reports-cross-conference-direction-v0.html">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../kit/tokens.css">
+<link rel="stylesheet" href="../kit/boards.css">
+<link rel="stylesheet" href="../kit/course.css">
+<link rel="stylesheet" href="../kit/slides.css">
+<link rel="stylesheet" href="../kit/math/katex.min.css">
+<link rel="stylesheet" href="../kit/site.css">
+<script>try{var t=localStorage.getItem('course-kit-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body data-kit="boards">
+<a class="ck-skip" href="#main">Skip to the content</a>
+<div class="root">
+<header class="rs-hero"><div class="rs-top"><a class="rs-brand" href="../earlier-index.html"><i>Si</i>Semiconductor conference atlas</a><span class="rs-r"><nav class="ck-nav" aria-label="Main sections of the site"><a href="../earlier-index.html">The big picture</a><a href="../themes.html">Themes</a><a href="../subthemes.html">Subthemes</a><a href="../deep-reads.html">Deep reads</a><a href="../directions.html">What to watch</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></nav><button type="button" class="ck-theme" aria-label="Change colour theme">Theme: auto</button></span></div><div class="rs-hg"><div><p class="eb">Research note</p><h1 class="rs-h1" id="page-title">Cross-conference direction report — evidence-tiered v0</h1><p class="rs-lede">This page shows the file reports/cross-conference-direction-v0.md from the repository, laid out for reading. The words, numbers and sources are as the file has them.</p></div><ol class="ck-cards" aria-label="The numbers this page turns on"><svg viewBox="0 0 520 380" aria-hidden="true" preserveAspectRatio="none"><path d="M236 78 C 260 84, 260 128, 284 134"/></svg><li class="ck-card"><p class="k">1 · Sections</p><b>3 parts</b><span>each heading states its point</span></li><li class="ck-card"><p class="k">2 · Reading time</p><b>4 min</b><span>893 words at 200 a minute</span></li></ol></div></header>
+<main id="main" class="ck-main" tabindex="-1">
+<nav class="rs-selbar" aria-label="About this page"><span class="rs-sel"><b>You are here</b><a href="../course-map.html">Every page</a> › <a href="../notes.html">Every research note</a></span><span class="rs-crumb">Research note</span></nav><div class="ck-doc"> 
+
+
+<p>This is the first synthesis across the project’s three conference workspaces. It
+is deliberately provisional because the evidence is asymmetric:</p>
+<ul>
+<li>DAC has 543 official descriptions and 49 evidence-cited adjudications.</li>
+<li>ISCA has 173 official 2026 program records, DOI reconciliation for 171, fifteen
+  primary, institutional-abstract, or company-source-backed adjudications, and five secondary-only papers still
+  pending primary verification.</li>
+<li>ICCAD has official 2026 CFP scope, a 276-paper 2025 fallback inventory, and
+  eight primary/preprint/author-PDF-backed fallback adjudications.</li>
+</ul>
+<p>The machine-readable matrix is <code>data/cross-conference-matrix-v0.json</code>.</p>
+<div class="rs-sh"><h2 class="rs-h2">2026-09-07 coverage correction</h2></div>
+<p>The earlier secondary-only count remains three papers outside the selected
+sample. The six-record boundary in <code>reports/isca-secondary-evidence-boundary-2026-09-07.md</code>
+includes three records that also have primary or artifact evidence; indexed
+excerpts remain pending primary verification and do not change the primary sample.</p>
+<div class="rs-sh"><h2 class="rs-h2">What can responsibly be said now</h2></div>
+<h3>1. The field is joining algorithm, architecture, and design-flow decisions</h3>
+<p>The clearest shared direction is not simply “more AI.” The collected records show
+research moving across boundaries: LLMs<span class="ck-gloss"> (large language model: an AI model that reads and writes text)</span> and RL<span class="ck-gloss"> (reinforcement learning: learning by trial, from rewards)</span> are being used inside design tools;
+accelerator<span class="ck-gloss"> (a chip or block built to do one kind of work fast)</span> architecture is being shaped around workload structure; and compiler,
+memory, packaging, timing, and reliability decisions are being optimized together. DAC provides the largest official-description sample, while ISCA and ICCAD now
+contribute selected primary-preprint cases.</p><p>The evidence supports a
+cross-conference case pattern, not a prevalence estimate.</p>
+<h3>2. Data movement is becoming a first-class design object</h3>
+<p>The evidence repeatedly treats movement—not only arithmetic—as the bottleneck:
+KV-cache address locality, MoE inter-GPU traffic, wafer-scale mapping, CXL<span class="ck-gloss"> (Compute Express Link: a standard link that lets chips share memory)</span>
+near-memory ANN search, CIM<span class="ck-gloss"> (compute in memory: arithmetic done inside the memory array)</span> hierarchy, and package power integrity all make data
+placement and communication part of the algorithm/architecture contract. The
+newest ISCA and DAC cases make the mechanism more specific: expert-selection
+traffic, collectives, KV-cache placement, DRAM<span class="ck-gloss"> (the main memory chips, large but slower to reach)</span> row activation, and memory
+technology are being co-designed with execution.</p>
+<h3>3. Optimization is becoming multi-level and constraint-aware</h3>
+<p>The adjudicated DAC records include exact cost objectives, differentiable graph
+partitioning, Bayesian optimization, reinforcement learning, hierarchical
+surrogates, and LLM-generated HLS<span class="ck-gloss"> (high-level synthesis: turning ordinary program code into hardware)</span>. These methods are paired with real constraints:
+timing, PPA<span class="ck-gloss"> (power, performance and area: the three main costs of a chip design)</span>, metal density, thermal behavior, fault models, or silicon
+realizability.</p><p>This suggests a more specific research direction than generic
+“AI for EDA<span class="ck-gloss"> (electronic design automation: the software that designs and checks chips)</span>”: learned or generative methods are being embedded inside constrained
+engineering loops, where topology, proof structure, search budget, thermal
+state, and PPA are part of the objective.</p>
+<h3>4. Reliability, security, and thermal behavior are being pulled earlier into design</h3>
+<p>NPU<span class="ck-gloss"> (neural processing unit: a chip built to run AI models)</span> fault handling, EM/IR prediction, adversarial MoE offloading, formal circuit
+analysis, Lit Silicon’s thermal-straggler model, remote ML-KEM leakage, and
+ICCAD’s security/reliability scope show that the system is being optimized
+together with its failure, thermal, and attack surfaces. These remain distinct
+analytic subtrees, but they increasingly share cross-layer assumptions.</p>
+<h3>5. Packaging and memory are converging around thermal and bandwidth constraints</h3>
+<p>Tasa, LegoTherm, MBA, REFLEX, AHASD, and the ISCA memory cases connect physical
+integration, thermal behavior, memory placement, and workload scheduling. This
+does not establish that one packaging approach will win; it shows that thermal
+and bandwidth<span class="ck-gloss"> (how many bytes a link can move per second)</span> constraints are being evaluated together rather than as isolated
+post-layout checks.</p>
+<h3>6. Memory protection is becoming a cross-layer design capability</h3>
+<p>The detailed ISCA memory cluster makes this direction more precise. COSM treats
+CPU<span class="ck-gloss"> (the general-purpose processor that runs ordinary programs)</span>/PIM<span class="ck-gloss"> (processing in memory: logic placed inside the memory chip)</span> concurrency as a bank- and bus-contention scheduling problem; Cerberus
+coordinates ECC<span class="ck-gloss"> (error-correcting code: extra bits that find and fix flipped bits)</span> layers across the memory stack; PuDGhost measures interference
+from unintended rows and columns on real DRAM chips; and the ECC-enabled PIM
+record co-designs correction with bank utilization.</p><p>HBM-CASO is retained as a
+secondary-only queue item until a primary source is recovered.</p>
+<p>DAC provides complementary accelerator-side cases: Strix spans NPU
+microarchitecture, ISA<span class="ck-gloss"> (instruction set: the list of commands a processor understands)</span>, and programming for fault mitigation; the BFP reliability
+record separates mantissa and exponent protection; and EM/IR and thermal records
+bring physical constraints into the same design loop. ICCAD’s 2025 fallback Tasa
+case connects memory bandwidth, 3D integration, thermal behavior, and LLM
+inference<span class="ck-gloss"> (running a trained AI model to get answers)</span>, while its 2026 scope explicitly includes reliability and advanced
+integration.</p>
+<p>The responsible conclusion is a capability statement: memory and accelerator
+systems increasingly require coordinated reasoning across physical effects,
+protection mechanisms, runtime scheduling, and workload behavior. The evidence
+does not establish which ECC, PIM, or packaging strategy will dominate, nor does
+it establish venue-wide prevalence.</p>
+<div class="rs-sh"><h2 class="rs-h2">What remains unproven</h2></div>
+<p>This report does not rank conferences, count research prevalence across unequal
+corpora, establish industry adoption, or claim that any direction is rising or
+declining. The next required work is to expand primary/full-text extraction
+beyond the selected ISCA and ICCAD cases, adjudicate the remaining DAC queue,
+and perform adversarial LLM/human review of every evidence-backed
+classification.</p><p>Historical comparable editions are also required before
+temporal claims are allowed.</p><p class="mut">Written as <a href="https://github.com/mehtama1234/semiconductor-conferences/blob/main/reports/cross-conference-direction-v0.md">reports/cross-conference-direction-v0.md</a> in the course repository.</p>
+
+
+</div>
+</main>
+<footer class="rs-close"><p class="eb">This page, in one line</p><p class="rs-h2" style="max-width:26em">This page shows the file reports/cross-conference-direction-v0.md from the repository, laid out for reading.</p><div class="ck-next"><a href="reports-cross-conference-direction-atlas-v1.html"><span class="rs-k" style="color:var(--peach)">Previous</span><b>Cross-conference direction atlas v1</b></a><a class="r" href="reports-current-description-coding-v1.html"><span class="rs-k" style="color:var(--peach)">Next</span><b>DAC 2026 description coding expansion — 2026-09-06</b></a></div><div class="rs-btns"><a class="ck-btn pri" href="../notes.html">Back to Every research note</a></div><p class="rs-src">Built from 582 paper records coded from ISCA 2026, DAC 2026 and ICCAD 2025 (ICCAD 2026 papers were not yet public). Most records come from official program descriptions; see “How deep the reading went”. The papers belong to their authors.</p><p class="ck-footlinks"><a href="https://github.com/mehtama1234/semiconductor-conferences">Source on GitHub</a><a href="../earlier-index.html">The big picture</a><a href="../course-map.html">Every page</a><a href="../presentation/index.html">Slides</a><a href="../video/index.html">Video</a><a href="../share/index.html">Share</a></p></footer>
+</div>
+<script src="../kit/charts.js"></script>
+<script src="../kit/course.js"></script>
+<script src="../kit/site.js"></script>
+</body>
+</html>
