@@ -6,7 +6,7 @@ recurring mechanism into a testable research proposition.
 
 The machine-readable registry is [`data/long-term-direction-atlas-v1.json`](../../data/long-term-direction-atlas-v1.json), generated from the existing direction evidence and challenge ledgers by [`scripts/build_direction_atlas.py`](../../scripts/build_direction_atlas.py).
 
-## Reading contract
+## Read each direction in the same five steps
 
 For each direction, read in this order:
 

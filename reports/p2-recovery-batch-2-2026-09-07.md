@@ -17,7 +17,7 @@ paper-level technical evidence.
 | 9 | `dac-2026-research2945` | Rememtier: Rethinking Memory Tiering for CXL-Based SSD via Large Granularity Memory Access | CXL/SSD hardware, tier capacities, access granularity, migration policy, workloads, tail latency, and baseline tiering system |
 | 10 | `dac-2026-research3129` | HW-Router: Hardware-Aware Routing for Scalable Multi-LLM Serving | Model pool, routing objective, request mix, accelerator topology, quality/SLO constraints, and baseline router |
 
-## Routing boundary
+## These papers were picked for variety and risk, not for how common they are
 
 These IDs are selected for mechanism diversity and claim risk, not prevalence.
 Official descriptions remain discovery evidence until a source with conditions is

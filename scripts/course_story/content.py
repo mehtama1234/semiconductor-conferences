@@ -242,8 +242,12 @@ def notes_index(items):
     rows, groups = [], {}
     for md in _all_markdown():
         groups.setdefault(md.rsplit("/", 1)[0] if "/" in md else "(top folder)", []).append(md)
-    out = [f'<p>{len(_all_markdown())} Markdown files. Each row names the file and the page that shows it. '
-           'Files under theme-editorial and subtheme-editorial are not pages of their own. The build puts their text into the theme or subtheme page of the same name.</p>']
+    mds = _all_markdown()
+    folded = sum(1 for m in mds if any(m.startswith(d + "/") for d in FOLDED))
+    in_reports = sum(1 for m in mds if m.startswith("reports/"))
+    out = [f'<p>{len(mds)} Markdown files. The reports folder holds {in_reports} of them. Each row names the file and the page that shows it.</p>'
+           f'<p>{len(mds) - folded} files have a page of their own. {len(note_files())} of those pages are the notes pages, added for files that had no page before. '
+           f'The other {folded} files are under theme-editorial and subtheme-editorial. They are not pages of their own. The build puts their text into the theme or subtheme page of the same name.</p>']
     for folder, mds in groups.items():
         trs = []
         for md in mds:
