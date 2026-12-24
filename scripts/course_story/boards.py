@@ -1,4 +1,4 @@
-"""The research site on the board kit (kit/, vendored from course-concept-library at 9fcb0c2; see kit/VENDORED).
+"""The research site on the board kit (kit/, vendored from the house kit library; see kit/VENDORED).
 Ported from the topology course repo's scripts/course_story/boards.py (generic parts only).
 
 Two jobs:

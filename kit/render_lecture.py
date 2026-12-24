@@ -33,21 +33,119 @@ def _front(text):
     return meta, text
 
 
+LIST_ITEM = re.compile(r"^(\s*)([-*+]|\d{1,3}[.)])\s+(.*)$")
+IMAGE_LINE = re.compile(r'^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)$')
+SECTION_KINDS = ("why", "start", "open", "idea", "connects", "check", "checks", "sources")
+TABLE_RULE = re.compile(r"^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?$")
+
+
+def _cells(row):
+    row = row.strip()
+    if row.startswith("|"): row = row[1:]
+    if row.endswith("|"): row = row[:-1]
+    return [c.strip() for c in row.split("|")]
+
+
+def item_text(it):
+    """A list item is a string, or {'text', 'children'} when a list is nested under it."""
+    return it["text"] if isinstance(it, dict) else it
+
+
+def _list_run(lines, i):
+    """Read one list from lines[i]: items at any depth, by indent. Returns (block, next index).
+    An item with a deeper list under it becomes {'text': ..., 'children': <list block>}."""
+    root, stack = None, []                              # stack: (indent, block)
+    while i < len(lines):
+        ln = lines[i].expandtabs(4)
+        m = LIST_ITEM.match(ln)
+        if m and not ln.strip().startswith("**"):
+            ind, kind, text = len(m.group(1)), ("olist" if m.group(2)[0].isdigit() else "list"), m.group(3)
+            while len(stack) > 1 and ind < stack[-1][0]:
+                stack.pop()
+            if root is None:
+                root = {"type": kind, "items": []}; stack.append((ind, root))
+            elif ind > stack[-1][0] and stack[-1][1]["items"]:
+                items = stack[-1][1]["items"]
+                if isinstance(items[-1], str): items[-1] = {"text": items[-1]}
+                child = items[-1].setdefault("children", {"type": kind, "items": []})
+                stack.append((ind, child))
+            elif len(stack) == 1 and kind != root["type"]:
+                break                                   # a bulleted list then a numbered one: two lists
+            stack[-1][1]["items"].append(text)
+            i += 1
+        elif stack and ln.strip() and ln[:1] == " ":
+            items = stack[-1][1]["items"]               # an indented line carries on the item above
+            if isinstance(items[-1], dict): items[-1]["text"] += " " + ln.strip()
+            else: items[-1] += " " + ln.strip()
+            i += 1
+        elif stack and not ln.strip() and i + 1 < len(lines) and lines[i + 1][:1] in (" ", "\t") and lines[i + 1].strip():
+            i += 1                                      # a blank line inside a loose list
+        else:
+            break
+    return root, i
+
+
 def _blocks(lines):
-    """Body lines of one section -> list of block dicts, plus point and moments."""
-    out, point, moments, i, para, bullets = [], None, [], 0, [], []
+    """Body lines of one section -> list of block dicts, plus point and moments.
+    Reads the kit's ::: blocks and ordinary Markdown: # to ###### headings, - * + bullets, 1. numbered lists (nested
+    by indent), ``` code fences, $$ display maths $$, ![images](src), | pipe | tables |, > quotes and --- rules.
+    Nothing is left on the page as raw Markdown."""
+    out, point, moments, i, para = [], None, [], 0, []
 
     def flush():
-        nonlocal para, bullets
+        nonlocal para
         if para:
             out.append({"type": "p", "text": " ".join(para)}); para = []
-        if bullets:
-            out.append({"type": "list", "items": bullets}); bullets = []
 
     while i < len(lines):
         ln = lines[i]
         s = ln.strip()
-        if s.startswith(":::") and len(s) > 3:
+        if s.startswith("```"):
+            flush()
+            lang, body = s[3:].strip(), []
+            i += 1
+            while i < len(lines) and not lines[i].strip().startswith("```"):
+                body.append(lines[i].rstrip()); i += 1
+            out.append({"type": "code", "lang": lang, "text": "\n".join(body)})
+        elif s.startswith("$$"):
+            flush()
+            tex = s[2:]
+            if tex.rstrip().endswith("$$") and len(tex.strip()) > 2:
+                tex = tex.rstrip()[:-2]
+            else:
+                body = [tex]
+                i += 1
+                while i < len(lines) and "$$" not in lines[i]:
+                    body.append(lines[i].strip()); i += 1
+                if i < len(lines): body.append(lines[i].strip().partition("$$")[0])
+                tex = " ".join(b for b in body if b)
+            out.append({"type": "eq", "tex": tex.strip()})
+        elif IMAGE_LINE.match(s):
+            flush()
+            m = IMAGE_LINE.match(s)
+            out.append({"type": "img", "alt": m.group(1), "src": m.group(2), "caption": m.group(3) or ""})
+        elif re.match(r"^#{1,6}\s+\S", s):
+            flush()
+            hashes, _, text = s.partition(" ")
+            out.append({"type": "h", "level": max(2, len(hashes)), "text": text.strip().rstrip("#").strip()})
+        elif s.startswith("|") and i + 1 < len(lines) and TABLE_RULE.match(lines[i + 1].strip()):
+            flush()
+            head, rows = _cells(s), []
+            i += 2
+            while i < len(lines) and lines[i].strip().startswith("|"):
+                rows.append(_cells(lines[i])); i += 1
+            out.append({"type": "table", "head": head, "rows": rows, "plain": True})
+            continue
+        elif s.startswith(">"):
+            flush()
+            quote = []
+            while i < len(lines) and lines[i].strip().startswith(">"):
+                quote.append(lines[i].strip()[1:].strip()); i += 1
+            out.append({"type": "quote", "text": " ".join(q for q in quote if q)})
+            continue
+        elif re.match(r"^(-{3,}|\*{3,}|_{3,})$", s):
+            flush()
+        elif s.startswith(":::") and len(s) > 3:
             flush()
             kind, _, title = s[3:].partition(" ")
             body = []
@@ -74,13 +172,14 @@ def _blocks(lines):
             flush(); point = s[6:].strip()
         elif s.startswith("moment:"):
             flush(); t, _, txt = s[7:].partition("|"); moments.append({"time": t.strip(), "text": txt.strip()})
-        elif s.startswith("- "):
-            if para: flush()
-            bullets.append(s[2:])
+        elif LIST_ITEM.match(ln.expandtabs(4)) and not s.startswith("**"):
+            flush()
+            block, i = _list_run(lines, i)
+            out.append(block)
+            continue
         elif not s:
             flush()
         else:
-            if bullets: flush()
             para.append(s)
         i += 1
     flush()
@@ -91,14 +190,18 @@ def parse_markdown(text):
     """The analysis/lectures/NN.md format -> the lecture contract (a dict)."""
     meta, body = _front(text)
     doc = {"lecture": int(meta.get("lecture", 0) or 0), "question": meta.get("question", ""), "answer": meta.get("answer", ""),
+           **({"opening": meta["opening"]} if meta.get("opening") else {}),
            "ideas": [], "sources": []}
     sections, cur = [], None
     for ln in body.splitlines():
         m = re.match(r"^# (\w+)(?::\s*(.*))?$", ln)
-        if m:
+        if m and m.group(1) in SECTION_KINDS:
             cur = {"kind": m.group(1), "heading": (m.group(2) or "").strip(), "lines": []}; sections.append(cur)
-        elif cur is not None:
-            cur["lines"].append(ln)
+        elif cur is None:
+            t = re.match(r"^#\s+(\S.*?)\s*#*$", ln)     # a "# Title" line before the first section is the page title
+            if t and "title" not in doc: doc["title"] = t.group(1)
+        else:
+            cur["lines"].append(ln)                       # any other "# Heading" stays in its section as a heading
     for sec in sections:
         kind = sec["kind"]
         if kind == "checks":
@@ -111,7 +214,7 @@ def parse_markdown(text):
         elif kind == "connects":
             items = []
             for b in blocks:
-                for it in b.get("items", []):
+                for it in map(item_text, b.get("items", [])):
                     m = re.match(r"\[(.+?)\]\((.+?)\)\s*\|\s*(.*)", it)
                     items.append({"title": m.group(1), "href": m.group(2), "text": m.group(3)} if m else {"title": it, "href": None, "text": ""})
             doc["connections"] = {"heading": sec["heading"], "items": items}
@@ -124,25 +227,30 @@ def parse_markdown(text):
             doc["check"] = {"heading": sec["heading"], "items": qa}
         elif kind == "sources":
             for b in blocks:
-                doc["sources"] += b.get("items", [])
+                doc["sources"] += [item_text(it) for it in b.get("items", [])]
     m = re.search(r"https://www\.youtube\.com/watch\?v=[\w-]+", "\n".join(doc["sources"]))
     if m: doc["source_url"] = m.group(0)
     m = re.search(r'"([^"]*Lecture \d+: ([^"]+))"', "\n".join(doc["sources"]))
-    if m: doc["title"] = m.group(2).strip()
+    if m and "title" not in doc: doc["title"] = m.group(2).strip()
     return doc
 
 # ----------------------------------------------------------------------------- small helpers
 
 def inline(text, links=None):
-    """Bold, italic, code and links. Everything else is escaped."""
+    """Bold, italic, code, links, images, and maths in \\( \\) or $ $. Everything else is escaped."""
     maths = []
     def keep(m):
         maths.append(kitmath.inline_html(m.group(1))); return f"\x00{len(maths) - 1}\x00"
     text = re.sub(r"\\\((.+?)\\\)", keep, text)
+    text = re.sub(r"(?<![\\$\w])\$(?=\S)([^$\n]+?)(?<=\S)\$(?![\w$])", keep, text)   # $x^2$; "$5 and $10" stays money
     t = esc(text, quote=False)
+    t = re.sub(r'!\[([^\]]*)\]\(([^)\s]+)\)', lambda m: '<img src="%s" alt="%s" loading="lazy">' % (m.group(2).replace('"', "&quot;"), m.group(1).replace('"', "&quot;")), t)
     t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
     t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+    t = re.sub(r"(?<!\w)__(.+?)__(?!\w)", r"<strong>\1</strong>", t)
     t = re.sub(r"(?<![\w*])\*([^*\s][^*]*?)\*(?![\w*])", r"<em>\1</em>", t)
+    t = re.sub(r"(?<![\w_])_([^_\s][^_]*?)_(?![\w_])", r"<em>\1</em>", t)
+    t = re.sub(r"&lt;(https?://[^\s&]+)&gt;", lambda m: f"[{m.group(1)}]({m.group(1)})", t)
 
     def link(m):
         href = m.group(2)
@@ -198,9 +306,13 @@ def glyph(name):
 # House evidence labels: the only labels a figure may carry. Illustrative is for drawings without numbers.
 EVIDENCE = {"measured": ("Measured", "t-me"), "simulated": ("Simulated", "t-si"), "planning estimate": ("Planning estimate", "t-es"),
             "assumed": ("Assumed", "t-as"), "not known": ("Not known", "t-mi"), "illustrative": ("Illustrative", "t-il")}
-# Earlier chip words with one clear house label. The others (from the lecture, worked out, our check, our reading,
-# verified) have no agreed house label yet: they still render, and the build prints a note once per word.
-LEGACY = {"illustration": "illustrative", "missing": "not known"}
+# Earlier chip words and the house label each now renders as. Numbers we counted or measured ourselves are
+# Measured; our own arithmetic on stated inputs is a Planning estimate; a lecture's example figures are Assumed.
+# The words left (our reading, verified) have no agreed house label yet: they still render, and the build prints
+# a note once per word.
+LEGACY = {"illustration": "illustrative", "missing": "not known",
+          "counted": "measured", "from the data": "measured", "from the run": "measured", "our check": "measured",
+          "worked out": "planning estimate", "from the lecture": "assumed"}
 CHIPS = {"from the lecture": "t-le", "worked out": "t-wo", "our check": "t-oc", "verified": "t-ve", "our reading": "t-oc"}
 _warned = set()
 
@@ -228,8 +340,26 @@ def cards_html(cards):
     return f'<ol class="ck-cards" aria-label="The numbers this page turns on">{svg}{lis}</ol>'
 
 
-def hero_html(brand, mark, right, eyebrow, h1, lede="", cards=None, extra="", home="index.html", long=False):
-    side = cards_html(cards) if isinstance(cards, list) else (cards or "")
+def hero_figure_html(d):
+    """The first screen's one drawn figure: a drawing on a paper card, its evidence label and a one-line caption.
+    d: {"glyph": name} or {"svg": "<svg ...>"} or {"chart": spec}, with "chip" and "caption"."""
+    if not d: return ""
+    if d.get("chart"):
+        spec = json.dumps(d["chart"], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+        body = f'<div data-chart><script type="application/json">{spec}</script></div>'
+    elif d.get("glyph"):
+        body = glyph(d["glyph"])
+    else:
+        svg = d.get("svg", "")
+        body = svg.replace("<svg", '<svg class="ck-art"', 1) if svg and "class=" not in svg[: svg.find(">")] else svg
+    cap = f'<figcaption>{chip(d.get("chip", ""))}<span>{inline(d["caption"])}</span></figcaption>' if d.get("caption") or d.get("chip") else ""
+    return f'<figure class="ck-hero-fig"><div class="ck-hero-pic">{body}</div>{cap}</figure>'
+
+
+def hero_html(brand, mark, right, eyebrow, h1, lede="", cards=None, extra="", home="index.html", long=False, figure=None):
+    """The first screen: brand bar, kicker, the title, an opening of two or three sentences (lede), and one side slot.
+    The side slot holds the number cards, or one drawn figure (figure=, see hero_figure_html), or any HTML."""
+    side = hero_figure_html(figure) if figure else (cards_html(cards) if isinstance(cards, list) else (cards or ""))
     grid = "rs-hg" if side else "rs-hg solo"
     return (f'<header class="rs-hero"><div class="rs-top"><a class="rs-brand" href="{esc(home)}"><i>{esc(mark)}</i>{esc(brand)}</a>'
             f'<span class="rs-r">{esc(right)}<button type="button" class="ck-theme" aria-label="Change colour theme">Theme: auto</button></span></div>'
@@ -237,10 +367,20 @@ def hero_html(brand, mark, right, eyebrow, h1, lede="", cards=None, extra="", ho
             + (f'<p class="rs-lede">{lede}</p>' if lede else "") + extra + f"</div>{side}</div></header>")
 
 
+def crumb_html(crumb):
+    """The breadcrumb: a string, or a list of {"label", "href"} from the top down (the last one is this page).
+    Each link is a 44 px tap target with 14 px text (course.css)."""
+    if not crumb: return ""
+    if isinstance(crumb, str): return f'<span class="rs-crumb">{esc(crumb)}</span>'
+    parts = [(f'<a href="{esc(c["href"])}">{esc(c["label"])}</a>' if c.get("href") and k < len(crumb) - 1 else f'<span aria-current="page">{esc(c["label"])}</span>')
+             for k, c in enumerate(crumb)]
+    return '<span class="rs-crumb">' + '<span aria-hidden="true"> / </span>'.join(parts) + "</span>"
+
+
 def strip_html(items, crumb=""):
     if not items: return ""
     sels = "".join(f'<span class="rs-sel"><b>{esc(i["label"])}</b>{inline(i["value"])}</span>' for i in items)
-    return f'<nav class="rs-selbar" aria-label="About this page">{sels}' + (f'<span class="rs-crumb">{esc(crumb)}</span>' if crumb else "") + "</nav>"
+    return f'<nav class="rs-selbar" aria-label="About this page">{sels}' + crumb_html(crumb) + "</nav>"
 
 
 def section_head(eyebrow, heading, intro="", tag="h2"):
@@ -265,7 +405,21 @@ def block_html(b, links=None):
     t = b["type"]
     if t == "html": return b["html"]          # local: a block the course generator has already laid out with kit classes
     if t == "p": return f"<p>{inline(b['text'], links)}</p>"
-    if t == "list": return "<ul>" + "".join(f"<li>{inline(i, links)}</li>" for i in b["items"]) + "</ul>"
+    if t == "md": return "".join(block_html(x, links) for x in _blocks(b["text"].splitlines())[0])
+    if t == "h":
+        tag = "h3" if b.get("level", 3) <= 3 else "h4"
+        return f'<{tag} class="ck-ph">{inline(b["text"], links)}</{tag}>'
+    if t in ("list", "olist"):
+        tag = "ul" if t == "list" else "ol"
+        li = lambda i: f"<li>{inline(item_text(i), links)}{block_html(i['children'], links) if isinstance(i, dict) and i.get('children') else ''}</li>"
+        return f"<{tag}>" + "".join(li(i) for i in b["items"]) + f"</{tag}>"
+    if t == "img":
+        cap = f"<figcaption>{inline(b['caption'], links)}</figcaption>" if b.get("caption") else ""
+        return f'<figure class="ck-img"><img src="{esc(b["src"])}" alt="{esc(b.get("alt", ""))}" loading="lazy">{cap}</figure>'
+    if t == "code":
+        lang = f' data-lang="{esc(b["lang"])}"' if b.get("lang") else ""
+        return f'<pre class="ck-code"{lang}><code>{esc(b["text"], quote=False)}</code></pre>'
+    if t == "quote": return f'<blockquote class="ck-bq"><p>{inline(b["text"], links)}</p></blockquote>'
     if t == "steps": return '<ol class="ck-steps">' + "".join(f"<li><div>{inline(i, links)}</div></li>" for i in b["items"]) + "</ol>"
     if t == "eq": return kitmath.eq_html(b.get("text"), tex=b.get("tex"))
     if t == "scene": return scene_block(b)
@@ -273,7 +427,8 @@ def block_html(b, links=None):
     if t == "careful": return f'<p class="ck-careful"><b>Be careful</b>{inline(b["text"], links)}</p>'
     if t == "table":
         head = "".join(f'<th scope="col">{inline(c)}</th>' for c in b["head"])
-        rows = "".join("<tr>" + "".join((f'<th scope="row" style="background:none;color:var(--ink);text-transform:none;letter-spacing:0;font:600 15px/1.4 var(--font-body)">{inline(c)}</th>' if j == 0 else f"<td>{inline(c)}</td>") for j, c in enumerate(r)) + "</tr>" for r in b["rows"])
+        first = (lambda c: f"<td>{inline(c, links)}</td>") if b.get("plain") else (lambda c: f'<th scope="row" class="ck-rh">{inline(c, links)}</th>')
+        rows = "".join("<tr>" + "".join((first(c) if j == 0 else f"<td>{inline(c, links)}</td>") for j, c in enumerate(r)) + "</tr>" for r in b["rows"])
         return f'<div class="ck-tw"><table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
     if t == "figure": return panel_html({"panel": "Figure", "chip": "from the lecture", "svg": b["svg"], "caption": b["caption"]})
     return ""
@@ -307,8 +462,6 @@ def panel_html(d):
         spec = json.dumps(d["chart"], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
         fallback = esc(d["chart"].get("title", "")) + (". " + esc(d["chart"]["desc"]) if d["chart"].get("desc") else "")
         body = f'<div data-chart><script type="application/json">{spec}</script><noscript><p class="ck-cap">{fallback}</p></noscript></div>'
-    elif d.get("html"):                       # local: a step-through or switch built by the course (several drawings and their notes)
-        body = d["html"]
     elif d.get("glyph"):
         body = f'<div class="ck-tile" style="--w:{d.get("width", 300)}px">{glyph(d["glyph"])}</div>'
     elif d.get("svg"):
@@ -316,6 +469,8 @@ def panel_html(d):
         if "class=" not in svg[: svg.find(">")]:
             svg = svg.replace("<svg", '<svg class="ck-art"', 1)
         body = f'<div class="ck-tile" style="background:transparent;padding:4px 0;--w:{d.get("width", 520)}px">{svg}</div>' if not d.get("tile") else f'<div class="ck-tile" style="--w:{d.get("width", 300)}px">{svg}</div>'
+    elif d.get("html"):                       # local: a step-through or switch built by the course (several drawings and their notes)
+        body = d["html"]
     cap = f'<figcaption class="ck-cap">{inline(d["caption"])}</figcaption>' if d.get("caption") else ""
     return (f'<figure class="rs-media"><div class="rs-mh"><span>{inline(d.get("panel", "Drawing"))}</span>{chip(d.get("chip", ""))}</div>'
             f'<div class="rs-mb">{body}{cap}</div></figure>')
@@ -378,24 +533,39 @@ def page_shell(title, description, body, kit="../kit", extra_head=""):
 # ----------------------------------------------------------------------------- the lecture page
 
 def render_lecture(doc, kit="../kit", course=None, links=None, nav=None):
-    """doc: the lecture contract. course: {'title','mark','short'}. links: href -> href or None.
+    """doc: the lecture contract. course: {'title','mark','short', 'unit', 'units'}. links: href -> href or None.
+    course['unit'] names one page ('Session', 'Chapter', 'Talk'; default 'Lecture') and course['units'] the plural
+    (default: unit + 's'); doc['unit'] does the same for one page.
     nav: {'prev': {'href','title','text'}, 'next': {...}, 'index': href}."""
     course = course or {}
     nav = nav or {}
     n = doc.get("lecture", 0)
+    word = doc.get("unit") or course.get("unit") or "Lecture"
+    words = course.get("units") or (word + "s")
+    label = f"{word} {n}" if n else word                 # "Lecture 3", or "Talk" when the page has no number
     short, rest = (doc["answer_short"], doc.get("answer_rest", "")) if doc.get("answer_short") else short_answer(doc["answer"])
     h1 = f'{esc(doc["question"])} <i>{esc(short)}</i>'
     lede = ("… " + esc(rest)) if rest else ""
+    if doc.get("opening"):
+        # the opening slot: two or three plain sentences under the title, before anything else
+        lede = inline(doc["opening"], links)
+        count = len(re.findall(r"[.!?](\s|$)", doc["opening"].strip()))
+        if not 2 <= count <= 3:
+            print(f"note: lecture {n} opening has {count} sentences; the first screen is built for two or three", file=sys.stderr)
     ideas = doc.get("ideas", [])
-    title = doc.get("title") or f"Lecture {n}"
-    parts = [hero_html(course.get("title", "Course"), course.get("mark", "c."), f"Lecture {n} · {title}",
-                       f"Lecture {n} · one question, {len(ideas)} ideas", h1, lede, doc.get("cards"),
-                       home=nav.get("home", "index.html"), long=len(doc["question"]) + len(short) > 120)]
+    title = doc.get("title") or label
+    figure = doc.get("figure")
+    parts = [hero_html(course.get("title", "Course"), course.get("mark", "c."), f"{label} · {title}",
+                       f"{label} · one question, {len(ideas)} ideas", h1, lede, None if figure else doc.get("cards"),
+                       home=nav.get("home", "index.html"), long=len(doc["question"]) + len(short) > 120, figure=figure)]
     parts.append('<main id="main" style="display:contents">')
-    parts.append(strip_html(doc.get("context"), f"Lecture {n}" + (f" of {course['count']}" if course.get("count") else "")))
+    if figure and doc.get("cards"):
+        # the figure took the side slot: the number cards move into a strip just under the first screen
+        parts.append(strip_html([{"label": c["label"], "value": c["value"] + (f" · {c['note']}" if c.get("note") else "")} for c in doc["cards"]]))
+    parts.append(strip_html(doc.get("context"), label + (f" of {course['count']}" if course.get("count") else "")))
     why, start = doc.get("why"), doc.get("start")
     if why or start:
-        left = (section_head("Why this lecture", why["heading"]) + '<div class="ck-prose" style="margin-top:16px">' + "".join(block_html(b, links) for b in why["blocks"]) + "</div>") if why else ""
+        left = (section_head(f"Why this {word.lower()}", why["heading"]) + '<div class="ck-prose" style="margin-top:16px">' + "".join(block_html(b, links) for b in why["blocks"]) + "</div>") if why else ""
         right = (f'<aside class="card" aria-label="Where we start"><p class="rs-k">Where we start</p><h3>{esc(start["heading"])}</h3>'
                  + "".join(block_html(b, links) for b in start["blocks"]) + "</aside>") if start else ""
         parts.append(f'<section class="ck-concept ck-intro"><div>{left}</div><div>{right}</div></section>')
@@ -429,15 +599,15 @@ def render_lecture(doc, kit="../kit", course=None, links=None, nav=None):
     nx = ""
     if nav.get("prev"): nx += f'<a href="{esc(nav["prev"]["href"])}"><span class="rs-k" style="color:var(--peach)">Previous</span><b>{esc(nav["prev"]["title"])}</b><span>{esc(nav["prev"].get("text", ""))}</span></a>'
     if nav.get("next"): nx += f'<a class="r" href="{esc(nav["next"]["href"])}"><span class="rs-k" style="color:var(--peach)">Next</span><b>{esc(nav["next"]["title"])}</b><span>{esc(nav["next"].get("text", ""))}</span></a>'
-    idx = f'<div class="rs-btns"><a class="ck-btn" href="{esc(nav["index"])}">All lectures</a></div>' if nav.get("index") else ""
-    parts.append(f'<footer class="rs-close"><p class="eb">Lecture {n}, in one line</p><p class="rs-h2" style="max-width:26em">{esc(doc["answer"])}</p>'
+    idx = f'<div class="rs-btns"><a class="ck-btn" href="{esc(nav["index"])}">All {words.lower()}</a></div>' if nav.get("index") else ""
+    parts.append(f'<footer class="rs-close"><p class="eb">{label}, in one line</p><p class="rs-h2" style="max-width:26em">{esc(doc["answer"])}</p>'
                  + (f'<div class="ck-next">{nx}</div>' if nx else "") + idx + "</footer>")
-    return page_shell(f"Lecture {n}: {title}", doc["question"], "\n".join(parts), kit)
+    return page_shell(f"{label}: {title}", doc["question"], "\n".join(parts), kit)
 
 
 def apply_visuals(doc, vis):
     """Merge a visuals file into the contract: cards, context, answer_short and one drawing per idea."""
-    for k in ("cards", "context", "answer_short", "answer_rest", "title", "scene"):
+    for k in ("cards", "context", "answer_short", "answer_rest", "title", "scene", "figure", "opening"):
         if k in vis: doc[k] = vis[k]
     for key, d in (vis.get("ideas") or {}).items():
         i = int(key) - 1
@@ -455,6 +625,7 @@ def main(argv=None):
     ap.add_argument("--kit", default="../kit", help="relative path from the page to the kit folder")
     ap.add_argument("--course", default="Course", help="course name for the top line")
     ap.add_argument("--mark", default="c.", help="one letter and a full stop for the brand square")
+    ap.add_argument("--unit", default="Lecture", help="the word for one page: Lecture, Session, Chapter, Talk ...")
     ap.add_argument("--visuals", help="JSON with cards, context and one drawing per idea")
     ap.add_argument("--json", action="store_true", help="print the contract as JSON and stop")
     a = ap.parse_args(argv)
@@ -463,7 +634,7 @@ def main(argv=None):
     if a.visuals: apply_visuals(doc, json.loads(Path(a.visuals).read_text()))
     if a.json:
         print(json.dumps(doc, ensure_ascii=False, indent=1)); return
-    page = render_lecture(doc, a.kit, {"title": a.course, "mark": a.mark})
+    page = render_lecture(doc, a.kit, {"title": a.course, "mark": a.mark, "unit": a.unit})
     if a.out: Path(a.out).write_text(page)
     else: sys.stdout.write(page)
 
