@@ -358,8 +358,10 @@ def auto_cards(root, extra=None):
     if len(lect) >= 2: cards.append({"label": "Lectures", "value": f"{len(lect)} linked", "note": f"lecture {lect[0]} to lecture {lect[-1]}"})
     if n_h >= 3 and len(cards) < 3: cards.append({"label": "Sections", "value": f"{n_h} parts", "note": "each heading states its point"})
     if n_rows >= 4 and len(cards) < 3: cards.append({"label": "Table", "value": f"{n_rows} rows", "note": "one per case"})
-    cards.append({"label": "Reading time", "value": f"{max(1, round(words / 200))} min", "note": f"{words:,} words at 200 a minute"})
-    return cards[:4]
+    cards.append({"label": "Reading time", "value": f"{max(1, round(words / 200))} min", "note": f"{words:,} words at 200 a minute · Planning estimate"})
+    # the other cards count what the page holds; a card from extra keeps its own words
+    own = len(extra or [])
+    return [dict(c, note=c["note"] + " · Measured") if own <= i and "·" not in c["note"] else c for i, c in enumerate(cards)][:4]
 
 
 def page(kit, rel, title, description, body, og_extra="", head_extra=""):

@@ -360,8 +360,8 @@ def course_data(kit):
 T1, T2, T3 = TOP3
 SHORT_THEME = {t['theme_id']: t['label'].lower().replace(', and', ' and') for t in TAX['themes']}
 SENTENCES = [
-    ("1 · The direction", "Chip design is becoming a loop: propose, check, learn, try again.",
-     f"Six directions recur across the {N_REC} papers. Most are about feeding checks, measurements and physical limits back into the next design choice.",
+    ("1 · The direction", "Chip design now works in rounds: propose, check, learn, try again.",
+     f"Six directions recur across the {N_REC} papers. Most use the results of checks, measurements and physical limits to make the next design choice.",
      "directions.html", "The six directions"),
     ("2 · The counts", "Accelerators, memory and reliability have the most papers.",
      f"Largest of {N_THEME} themes: {SHORT_THEME[T1['theme_id']]} ({T1['record_count']}), {SHORT_THEME[T2['theme_id']]} ({T2['record_count']}), {SHORT_THEME[T3['theme_id']]} ({T3['record_count']}).",
@@ -395,11 +395,11 @@ def landing(kit):
     from course_story import boards, visuals as V
     R, esc = boards.R, boards.esc
     me = sys.modules[__name__]
-    cards = [{"label": "Papers", "value": str(N_REC), "note": "ISCA, DAC and ICCAD"},
-             {"label": "Themes", "value": str(N_THEME), "note": f"{N_SUB} subthemes"},
-             {"label": "From DAC", "value": f"{N_DAC} of {N_REC}", "note": "the design-software conference"},
-             {"label": "Read in full", "value": str(N_FULL), "note": f"{N_DESC} from short descriptions"}]
-    h1 = f'{esc(QUESTION)} <i>Toward a loop: propose a design, check it with tools, learn, try again.</i>'
+    cards = [{"label": "Papers", "value": str(N_REC), "note": "ISCA, DAC and ICCAD · Measured"},
+             {"label": "Themes", "value": str(N_THEME), "note": f"{N_SUB} subthemes · Measured"},
+             {"label": "From DAC", "value": f"{N_DAC} of {N_REC}", "note": "the design-software conference · Measured"},
+             {"label": "Read in full", "value": str(N_FULL), "note": f"{N_DESC} from short descriptions · Measured"}]
+    h1 = f'{esc(QUESTION)} <i>It now works in rounds: propose a design, check it with tools, learn, try again.</i>'
     lede = (f"ISCA, DAC and ICCAD are three research conferences. Together they publish much of the new research on how chips and computers are designed, checked and built. "
             f"This atlas sorts {N_REC} of their papers by the problem each one works on, and explains each problem in plain words.")
     extra = ('<div class="rs-btns" style="margin-top:22px"><a class="ck-btn pri" href="themes.html">Start with the themes</a>'
@@ -410,17 +410,17 @@ def landing(kit):
                            {"label": "Each term", "value": "is explained where it first appears"}], "The big picture")]
     three = "".join(f'<article class="card"><p class="rs-k">{a}</p><h3>{h}</h3><p>{e}</p><p class="ck-links"><a href="{href}">{link} →</a></p></article>' for a, h, e, href, link in SENTENCES)
     parts.append('<section class="ck-sec" id="three">' + R.section_head("The whole story", "What is the whole story in three sentences?", "Each sentence stands on its own. The line under it gives the numbers behind it.") + f'<div class="ck-grid g3">{three}</div></section>')
-    parts.append('<section class="ck-sec">' + R.section_head("What recurs", "Design is becoming a loop: measure, learn, decide, recheck",
-                 "Many papers feed a check, a measurement or a physical limit back into the next design choice. The fair question is what each turn of the loop costs.")
+    parts.append('<section class="ck-sec">' + R.section_head("What recurs", "Design now works in rounds: measure, learn, decide, check again",
+                 "Many papers use a check, a measurement or a physical limit to make the next design choice. So ask what each round costs.")
                  + V.scene_panel(V.d_wheel("home-wheel"), "Four steps and a meter", "Illustrative", "A fast predictor is only useful if the final design still passes the slow, accurate check. A fair claim counts every simulation, the recheck included.")["html"] + "</section>")
     parts.append('<section class="ck-sec">' + R.section_head("Why data movement matters", "More arithmetic units help only when the data arrives in time",
-                 "An accelerator is a chip built to do one kind of work fast. Its compute units sit idle when memory cannot feed them.")
-                 + V.scene_panel(V.s_accel("home-accel"), "An accelerator, from memory to result", "Illustrative", "Numbers travel from big, far memory (DRAM) through small, near buffers (SRAM) into a grid of units. Pale units are waiting.")["html"]
+                 "An accelerator is a chip built to do one kind of work fast. Its arithmetic units wait, doing nothing, when memory cannot deliver numbers fast enough.")
+                 + V.scene_panel(V.s_accel("home-accel"), "An accelerator, from memory to result", "Illustrative", "Numbers move from big, distant memory (DRAM) through small, nearby buffers (SRAM) into a grid of units. Pale units are waiting.")["html"]
                  + R.panel_html({"panel": "Try it: when memory, not arithmetic, sets the speed", "chip": "Assumed", "chart": V.roofline_chart(),
-                                 "caption": "Worked out from one formula: speed = the smaller of peak and bandwidth × operations per byte. Peak 100 and bandwidth 10 are made-up units, not a real chip."}) + "</section>")
+                                 "caption": "Calculated from one formula: speed = the smaller of peak and bandwidth × operations per byte. Peak 100 and bandwidth 10 are made-up units, not a real chip."}) + "</section>")
     th = [(t["label"], t["record_count"]) for t in THEMES]
-    parts.append('<section class="ck-sec">' + R.section_head("Where the papers go", f"Accelerators, memory and reliability have the most papers",
-                 f"Together the top three themes hold {T1['record_count'] + T2['record_count'] + T3['record_count']} of {N_REC} papers. A count shows where this sample's papers went. It is not market share or importance.")
+    parts.append('<section class="ck-sec">' + R.section_head("How many papers in each theme", f"Accelerators, memory and reliability have the most papers",
+                 f"Together the top three themes hold {T1['record_count'] + T2['record_count'] + T3['record_count']} of {N_REC} papers. A count shows how this sample's papers are spread. It is not market share or importance.")
                  + '<div class="ck-pagefig">' + R.panel_html({"panel": f"Papers in each of the {N_THEME} themes", "chip": "Measured",
                     "chart": V.bars("Papers per theme", f"{T1['label']} leads with {T1['record_count']}.", th, em=th[0][0]),
                     "caption": f"Counted from data/taxonomy-expanded-v1.json. Each of the {N_REC} records sits in one theme."})
@@ -434,10 +434,10 @@ def landing(kit):
                  "A program description gives the problem and the claimed method, but rarely the test conditions. So every direction here is a question to test.")
                  + V.scene_panel(V.depth_ladder("home-depth", N_DESC, N_ABS, N_FULL, N_DEEP), "How deep the reading went", "Measured", f"Counted from the source of each record: {N_DESC} program descriptions, {N_ABS} abstracts or reports, {N_FULL} full papers or preprints. {N_DEEP} papers have a deep-read page.")["html"] + "</section>")
     rows = "".join(f'<a class="ck-row" href="{h}"><span class="rs-n">{i + 1}</span><b>{q}</b><span>{re.sub("<[^>]+>", "", d).replace(" →", "")}</span></a>' for i, (_, k2, q, d) in enumerate(DOORS) for h in [re.search(r'href="([^"]+)"', d).group(1)])
-    parts.append('<section class="ck-sec">' + R.section_head("Where next", "Which question do you have?") + f'<div class="ck-rows">{rows}</div></section>')
+    parts.append('<section class="ck-sec">' + R.section_head("What to read next", "Which question do you have?") + f'<div class="ck-rows">{rows}</div></section>')
     parts.append('<section class="ck-sec"><div class="ck-grid g2"><article class="card"><h3>Built from the repository’s own paper records</h3><p>Every number here is counted from the coded records when the site is built. Each paper card keeps its source link, what the source shows and what it leaves open.</p></article>'
                  '<article class="card warn"><h3>Not an official conference page, and not a ranking</h3><p>A paper count is not market share, adoption or importance. The sample is selected, and most records come from short descriptions.</p></article></div></section>')
-    close = boards.close_band(me, LANDING, "The big picture, in one line", "Chip design is turning into a loop: propose, check, learn and try again. Most of the evidence is still short descriptions.", None, ("themes.html", "The ten themes"), [("themes.html", "Start with the themes"), ("presentation/index.html", "Slides"), ("video/index.html", "Video")])
+    close = boards.close_band(me, LANDING, "The big picture, in one line", "Chip design now works in rounds: propose, check, learn and try again. Most of the evidence is still short descriptions.", None, ("themes.html", "The ten themes"), [("themes.html", "Start with the themes"), ("presentation/index.html", "Slides"), ("video/index.html", "Video")])
     page = boards.shell(me, LANDING, f"{NAME} · what ISCA, DAC and ICCAD say about where chip design is going",
                         f"{QUESTION} {N_REC} papers from ISCA 2026, DAC 2026 and ICCAD 2025 sorted into {N_THEME} themes and {N_SUB} subthemes, with six directions to watch.", hero, "\n".join(parts), close)
     (kit.site / LANDING).write_text(page, encoding="utf-8")
