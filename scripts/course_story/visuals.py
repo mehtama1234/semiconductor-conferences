@@ -1067,19 +1067,19 @@ def page_visuals(rel):
                 for k, v in s["source_tier_counts"].items():
                     tiers[depth(k)] += v
         n_deep = len(list((ROOT / "dac/reports").glob("*-primary-*.md")))
-        cards = [{"label": "Paper records", "value": str(n), "note": "ISCA, DAC, ICCAD"},
-                 {"label": "Descriptions only", "value": str(tiers["desc"]), "note": f"of {n} records"},
-                 {"label": "Full papers", "value": str(tiers["full"]), "note": "or preprints"},
-                 {"label": "Deep reads", "value": str(n_deep), "note": "checked in depth"}]
+        cards = [{"label": "Paper records", "value": str(n), "note": "ISCA, DAC, ICCAD · Measured"},
+                 {"label": "Descriptions only", "value": str(tiers["desc"]), "note": f"of {n} records · Measured"},
+                 {"label": "Full papers", "value": str(tiers["full"]), "note": "or preprints · Measured"},
+                 {"label": "Deep reads", "value": str(n_deep), "note": "checked in depth · Measured"}]
         return {"cards": cards, "panels": [scene_panel(depth_ladder("g" + uid, tiers["desc"], tiers["abs"], tiers["full"], n_deep), "How deep the reading went", "Measured",
                 f"Counted from data/taxonomy-expanded-v1.json and dac/reports/: {tiers['desc']} records from program descriptions, {tiers['full']} from full papers or preprints.")]}
     if rel in ("guide/expanded-taxonomy-v1.html", "themes.html", "subthemes.html", "explorer.html"):
         th = sorted(TAX["themes"], key=lambda x: -x["record_count"])
         items = [(x["label"], x["record_count"]) for x in th]
-        cards = [{"label": "Themes", "value": str(TAX["theme_count"]), "note": "broad subjects"},
-                 {"label": "Subthemes", "value": str(TAX["observed_subtheme_count"]), "note": "narrower problems"},
-                 {"label": "Largest theme", "value": f"{th[0]['record_count']} papers", "note": th[0]["label"]},
-                 {"label": "Smallest theme", "value": f"{th[-1]['record_count']} papers", "note": th[-1]["label"]}]
+        cards = [{"label": "Themes", "value": str(TAX["theme_count"]), "note": "broad subjects · Measured"},
+                 {"label": "Subthemes", "value": str(TAX["observed_subtheme_count"]), "note": "narrower problems · Measured"},
+                 {"label": "Largest theme", "value": f"{th[0]['record_count']} papers", "note": th[0]["label"] + " · Measured"},
+                 {"label": "Smallest theme", "value": f"{th[-1]['record_count']} papers", "note": th[-1]["label"] + " · Measured"}]
         return {"cards": cards, "panels": [{"panel": f"Papers in each of the {TAX['theme_count']} themes", "chip": "Measured",
                 "chart": bars("Papers per theme", f"{th[0]['label']} leads with {th[0]['record_count']}.", items, em=items[0][0]),
                 "caption": f"Counted from data/taxonomy-expanded-v1.json. Each of the {TAX['record_count']} records sits in one theme."}]}
@@ -1091,21 +1091,22 @@ def page_visuals(rel):
         per = Counter(m.split("/")[0] if "/" in m else "top folder" for m in mds)
         per = Counter({("reports" if k == "reports" else k): v for k, v in per.items()})
         items = sorted(per.items(), key=lambda kv: -kv[1])
-        cards = [{"label": "Markdown files", "value": str(len(mds)), "note": "in the repository"},
-                 {"label": "Shown on this site", "value": str(len(mds) - folded), "note": "one page each"},
-                 {"label": "Added as notes", "value": str(made), "note": "had no page before"},
-                 {"label": "Folded in", "value": str(folded), "note": "editorial text inside theme and subtheme pages"}]
+        cards = [{"label": "Markdown files", "value": str(len(mds)), "note": "in the repository · Measured"},
+                 {"label": "Shown on this site", "value": str(len(mds) - folded), "note": "one page each · Measured"},
+                 {"label": "Added as notes", "value": str(made), "note": "had no page before · Measured"},
+                 {"label": "Folded in", "value": str(folded), "note": "editorial text inside theme and subtheme pages · Measured"}]
         return {"cards": cards, "panels": [{"panel": "Markdown files in each top folder", "chip": "Measured",
                 "chart": bars("Markdown files per folder", f"{items[0][0]} holds {items[0][1]} of {len(mds)}.", items, em=items[0][0]),
                 "caption": f"Counted from the repository when the site is built: {len(mds)} Markdown files outside kit/ and site/."}]}
     if rel in ("directions.html", "comparisons.html", "guide/field-directions-and-hypotheses-v1.html", "guide/direction-review-gate-v1.html"):
-        items = [(DIRS[d]["label"], len(DIRS[d]["evidence"])) for d in DIR_ORDER]
-        cards = [{"label": "Directions", "value": "6", "note": "each a hypothesis"},
-                 {"label": "Most evidence", "value": f"{max(v for _, v in items)} papers", "note": max(items, key=lambda kv: kv[1])[0]},
-                 {"label": "Least evidence", "value": f"{min(v for _, v in items)} papers", "note": min(items, key=lambda kv: kv[1])[0]},
-                 {"label": "Independent reviews", "value": "0", "note": "for every direction"}]
+        from course_story import content as C
+        items = [(C.DIR_SHORT.get(d, DIRS[d]["label"]), len(DIRS[d]["evidence"])) for d in DIR_ORDER]
+        cards = [{"label": "Directions", "value": "6", "note": "each a hypothesis · Measured"},
+                 {"label": "Most evidence", "value": f"{max(v for _, v in items)} papers", "note": max(items, key=lambda kv: kv[1])[0] + " · Measured"},
+                 {"label": "Least evidence", "value": f"{min(v for _, v in items)} papers", "note": min(items, key=lambda kv: kv[1])[0] + " · Measured"},
+                 {"label": "Independent reviews", "value": "0", "note": "for every direction · Measured"}]
         return {"cards": cards, "panels": [scene_panel(d_wheel("w" + uid), "What recurs: design as a loop", "Illustrative",
-                "Most directions feed a check, a measurement or a physical limit back into the next design choice."),
+                "Most directions use a check, a measurement or a physical limit to make the next design choice."),
                 {"panel": "Evidence papers behind each direction", "chip": "Measured",
                  "chart": bars("Evidence papers per direction", "A paper can back more than one direction.", items),
                  "caption": "Counted from data/long-term-direction-atlas-v1.json."}]}
